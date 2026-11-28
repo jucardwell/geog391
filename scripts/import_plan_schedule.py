@@ -60,8 +60,11 @@ def main(src):
         in_class = r["in_class"].replace("In-class, closed book", "In class, closed book")
         if in_class.startswith("Partner tutorial"):
             pass
-        elif tut in FRIENDLY:
+        elif tut in FRIENDLY and not re.search(r"part \d", in_class):
             in_class = FRIENDLY[tut]
+        elif tut in FRIENDLY:
+            m = re.search(r"part (\d)(?::\s*([^(]*))?", in_class)
+            in_class = f"Partner tutorial, part {m.group(1)}" + (f": {m.group(2).strip()}" if m.group(2) else "")
         elif tut:
             in_class = re.sub(r"^\S+_tutorial|^New \w+ tutorial", "Partner tutorial", in_class)
         in_class = in_class.replace(" (A/B)", "")
