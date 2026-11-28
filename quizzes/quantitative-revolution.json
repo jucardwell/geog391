@@ -104,7 +104,7 @@
    "q": "Gravity models propose that interaction between two places is...",
    "options": [
     "the same everywhere",
-    "proportional to the size of the places and inversely proportional to the distance between them",
+    "proportional to the product of the sizes of the two places and inversely proportional to the distance between them",
     "determined by climate",
     "random"
    ],
@@ -112,15 +112,15 @@
    "why": "The idea borrows from Newton. Ravenstein had already noticed in the 1880s that most migrants travel short distances."
   },
   {
-   "q": "Why does the reading say Hägerstrand's spatial diffusion work matters for this course?",
+   "q": "Donna Haraway's \"god trick\" describes...",
    "options": [
-    "It invented the census",
-    "It was one of the first uses of simulation (Monte Carlo methods) in geography",
-    "It created central place theory",
-    "It ended the Quantitative Revolution"
+    "a statistical shortcut for large datasets",
+    "the claim that a researcher can see everything objectively, from nowhere, with no position of their own",
+    "a model of how innovations spread",
+    "the use of religious maps in early geography"
    ],
    "answer": 1,
-   "why": "You'll use Monte Carlo simulation later in the course, for example to test point patterns against randomness."
+   "why": "Feminist geographers questioned whether researchers could stand outside the systems they study. Haraway (1988) called that claim to a view from nowhere the god trick."
   },
   {
    "q": "Which assumption did the early spatial models share?",
