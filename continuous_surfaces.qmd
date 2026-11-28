@@ -47,7 +47,7 @@ rmse <- function(cv) sqrt(mean(cv$residual^2))
 heat_df_key <- data.frame(x = st_coordinates(heat)[, 1], y = st_coordinates(heat)[, 2], value = heat$value)
 ```
 
-This tutorial runs over two class days. Day 1 covers inverse distance weighting (IDW) and Day 2 covers ordinary kriging. Each day has its own walkthrough, partner practice and index card.
+This tutorial runs over two class days. Day 1 covers inverse distance weighting (IDW) and Day 2 covers ordinary kriging. Each day has its own walkthrough, partner practice and exit ticket.
 
 ## Day 1 Walkthrough: Inverse Distance Weighting {#walkthrough}
 
@@ -183,7 +183,7 @@ When you finish, bring your map and RMSE to Day 1 Together.
 | 3 (Partner B) | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which power you would use and why, using both the maps and the RMSE.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which power you would use and why, using both the maps and the RMSE.
 :::
 
 ## Day 2 Walkthrough: Ordinary Kriging {#walkthrough-2}
@@ -291,7 +291,7 @@ When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Tog
 | Best IDW from Day 1 | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -325,7 +325,7 @@ Power 3 has the lower RMSE, so it predicts the stations better, even though its 
 | Kriging, exponential | `r par_txt(fit_exp)[1]` | `r par_txt(fit_exp)[2]` | `r par_txt(fit_exp)[3]` | `r fmt(exp_rmse)` |
 | IDW, power 3 | | | | `r fmt(jan_idw[2])` |
 
-Your fitted values can differ a little if `fit.variogram()` starts from different values. Given both shapes, `fit.variogram()` picks the `r c(Sph = "spherical", Exp = "exponential")[as.character(fit_auto$model[2])]` model. The exponential model and IDW with power 3 are nearly tied, and both beat the spherical model. Kriging adds the variance map, which is highest in the gaps between stations and near the edges of the state, farthest from any station. A good card recommends the exponential kriging surface (or IDW with power 3 if they prefer its simplicity) and names one of those areas as least certain.
+Your fitted values can differ a little if `fit.variogram()` starts from different values. Given both shapes, `fit.variogram()` picks the `r c(Sph = "spherical", Exp = "exponential")[as.character(fit_auto$model[2])]` model. The exponential model and IDW with power 3 are nearly tied, and both beat the spherical model. Kriging adds the variance map, which is highest in the gaps between stations and near the edges of the state, farthest from any station. A good exit ticket recommends the exponential kriging surface (or IDW with power 3 if they prefer its simplicity) and names one of those areas as least certain.
 
 ```{r, eval = FALSE}
 jan_temp <- st_read("https://drive.google.com/uc?export=download&id=1Mtc7SXpWAx-atL5u1aFUuZli0wTMVTcT")

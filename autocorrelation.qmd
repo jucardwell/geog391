@@ -48,7 +48,7 @@ lisa_colors <- c("High-High" = "#B2182B", "Low-Low" = "#2166AC", "High-Low" = "#
                  "Low-High" = "#92C5DE", "Not significant" = "#E5E5E5")
 ```
 
-This tutorial runs over two class days. Day 1 covers neighbors and global Moran's I, and Day 2 covers local Moran's I (LISA). Each day has its own walkthrough, partner practice and index card.
+This tutorial runs over two class days. Day 1 covers neighbors and global Moran's I, and Day 2 covers local Moran's I (LISA). Each day has its own walkthrough, partner practice and exit ticket.
 
 ## Day 1 Walkthrough: Global Moran's I {#walkthrough}
 
@@ -179,7 +179,7 @@ When you finish, bring your Moran's I, its p-value and your scatterplot to Day 1
 | SAT scores at schools (Partner B) | 6 nearest | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences comparing the strength of autocorrelation in the two variables and explaining why they differ.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences comparing the strength of autocorrelation in the two variables and explaining why they differ.
 :::
 
 ## Day 2 Walkthrough: Local Moran's I (LISA) {#walkthrough-2}
@@ -277,7 +277,7 @@ When you finish, bring your counts and your map to Day 2 Together.
 | SAT scores at schools (Partner B) | | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences naming where each variable's High-High and Low-Low clusters are.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences naming where each variable's High-High and Low-Low clusters are.
 :::
 
 ## Answer Key {#answer-key .answer-key}

@@ -219,7 +219,7 @@ When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size,
 | B | 8 | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3, and why.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3, and why.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -276,7 +276,7 @@ The names below are examples. Any short name that matches the profile is fine.
 | `r prow(p8, 7, names8[7])` |
 | `r prow(p8, 8, names8[8])` |
 
-A good card says something like this. With k = 8, the renters without cars become their own small cluster of `r min(km8$size)` tracts, and the young professional apartments near Uptown separate from mixed renter neighborhoods, so k = 8 is more useful for a transit agency, which needs to find the tracts where many households have no car. The owner neighborhoods also split into older and family suburbs. With k = 4, each type is larger and easier to describe, so k = 4 is more useful for a short public report. More clusters always lower `tot.withinss`, so the choice depends on the purpose, not on the number alone.
+A good exit ticket says something like this. With k = 8, the renters without cars become their own small cluster of `r min(km8$size)` tracts, and the young professional apartments near Uptown separate from mixed renter neighborhoods, so k = 8 is more useful for a transit agency, which needs to find the tracts where many households have no car. The owner neighborhoods also split into older and family suburbs. With k = 4, each type is larger and easier to describe, so k = 4 is more useful for a short public report. More clusters always lower `tot.withinss`, so the choice depends on the purpose, not on the number alone.
 
 ```{r, eval = FALSE}
 meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>

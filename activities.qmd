@@ -4,7 +4,7 @@ toc: true
 toc-depth: 2
 ---
 
-Every activity ends with one index card per pair or group. Write all of your names on the card and hand it in before you leave.
+Every activity ends with one exit ticket per pair or group. Write all of your names on the exit ticket and hand it in before you leave.
 
 ## Friday, January 8: Facilitated Discussion on AI {#jan-8}
 
@@ -18,7 +18,7 @@ Read the [Course AI Policy](course_information.qmd#course-ai-policy) and its ins
 2. Each group shares one answer with the class, and we discuss it together.
 3. We look at the instruction template and talk through how each of its rules changes what an AI tool gives you.
 
-**Index card:** one way you plan to use AI in this course, one risk of using code you did not write, and one question you still have about AI in this course.
+**Exit ticket:** one way you plan to use AI in this course, one risk of using code you did not write, and one question you still have about AI in this course.
 
 ## Monday, January 11: Kwan and Schwanen Discussion {#jan-11}
 
@@ -31,7 +31,7 @@ Read [The Quantitative Revolution](reading-quantitative-revolution.qmd) and Kwan
     - Pick one early law or model from the reading (Tobler's First Law, the gravity model or central place theory). How would a critical quantitative geographer use it differently than a geographer in the 1960s?
 3. Each group shares one point of disagreement with the class.
 
-**Index card:** one claim from Kwan and Schwanen that your group agrees with and one that you question, each in one or two sentences, and one question you still have about the article.
+**Exit ticket:** one claim from Kwan and Schwanen that your group agrees with and one that you question, each in one or two sentences, and one question you still have about the article.
 
 ## Wednesday, January 13: Geographer's First Spatial Pattern {#jan-13}
 
@@ -49,7 +49,7 @@ The maps:
 - [ELA proficiency by North Carolina school district](https://statetestscoreresults.substack.com/p/north-carolina-2025-assessment-results)
 - [Afternoon urban heat islands in Durham](https://compass.durhamnc.gov/en/compass/AFTERNOON-HEAT-ISLANDS/tract/)
 
-**Index card:** for one map, the pattern in one sentence, one process that matches the scale of the data, one process that does not, and one way a process could be non-stationary.
+**Exit ticket:** for one map, the pattern in one sentence, one process that matches the scale of the data, one process that does not, and one way a process could be non-stationary.
 
 ## Friday, January 15: Spatial Data Exploration {#jan-15}
 
@@ -67,7 +67,7 @@ Before using any spatial dataset, ask who produced it and why, how it is organiz
 - What are the spatial and temporal patterns of reported road closures on state-maintained roads?
 - How do the timing and location of road closures differ during flash floods compared with typical conditions?
 
-**Index card:** for each scenario, the research question the dataset fits best, the question it fits worst, and the main reason it fails that question (for example a scale mismatch, missing roads or people, or resolution).
+**Exit ticket:** for each scenario, the research question the dataset fits best, the question it fits worst, and the main reason it fails that question (for example a scale mismatch, missing roads or people, or resolution).
 
 ## Wednesday, January 27: Geographer's First Stochastic Process {#jan-27}
 
@@ -82,7 +82,7 @@ The maps:
 - Active wildfires in North Carolina, from the [NIFC current wildfire map](https://www.nifc.gov/fire-information/maps).
 - Crime incidents in Chapel Hill last month, from the Town of Chapel Hill's [Police Incident Reports Written](https://catalog.data.gov/dataset/police-incident-reports-written) dataset.
 
-**Index card:** for each map, one source of structure and one source of randomness.
+**Exit ticket:** for each map, one source of structure and one source of randomness.
 
 ## Friday, February 5: Designing a Sample {#feb-5}
 
@@ -93,7 +93,7 @@ The Town of Chapel Hill wants to estimate two things about its households: the a
 3. For the bus stop share, use n = 1.96² × p(1 − p) ÷ E² with p = 0.5 to find the sample size for a margin of error of 5 percentage points.
 4. Name one source of bias that a larger sample would not fix, and how your design could reduce it.
 
-**Index card:** your design and why, the three sample sizes, and the source of bias with your fix.
+**Exit ticket:** your design and why, the three sample sizes, and the source of bias with your fix.
 
 ## Friday, February 19: Natural Samples and the Limits of Inference {#feb-19}
 
@@ -111,7 +111,7 @@ Both studies analyze every unit they could observe rather than a random sample. 
     - Name one confounding variable the authors did or did not account for.
     - How might a different spatial unit change the result?
 
-**Index card:** for each article, the main association in one sentence, whether it supports a causal claim and why, and one confounder.
+**Exit ticket:** for each article, the main association in one sentence, whether it supports a causal claim and why, and one confounder.
 
 ## Monday, February 22: Hypothesize the Process {#feb-22}
 
@@ -126,7 +126,7 @@ The maps:
 - Earthquakes in the continental US over the past 30 days, from the [USGS earthquake map](https://earthquake.usgs.gov/earthquakes/map/).
 - Locations of collared wolves in Yellowstone National Park from 1995 to 2015, shown in class.
 
-**Index card:** for each map, clustered, random or dispersed, and one first-order or second-order process, labeled as which.
+**Exit ticket:** for each map, clustered, random or dispersed, and one first-order or second-order process, labeled as which.
 
 ## Friday, February 26: Connecting Units 1 and 2 {#feb-26}
 
@@ -149,13 +149,13 @@ Use all of these terms and at least five more of your own:
 
 Leave your map on the table, then walk around and read two other groups' maps.
 
-**Index card:** three of your labeled connections, written as concept, phrase, concept, and one connection from another group's map that changed how you think about a concept.
+**Exit ticket:** three of your labeled connections, written as concept, phrase, concept, and one connection from another group's map that changed how you think about a concept.
 
 ## Monday, March 1: Case Study 2 Prep {#mar-1}
 
 With a partner, work the Practice Questions in the [Case Study 2 study guide](case_studies.qmd#case-study-2). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
+**Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
 ## Wednesday, March 17: Reading a Regression Table {#mar-17}
 
@@ -168,34 +168,34 @@ Ryan, Sugg, Runkle and Matthews (2023), [Spatial Analysis of Greenspace and Ment
 3. Why did the authors use a spatial error model in rural zip codes? What would go wrong with OLS there?
 4. The authors write that greenspace "benefits" mental health. Is that a causal claim? What would you need to support it?
 
-**Index card:** your interpretation for question 1, and your answer to question 4.
+**Exit ticket:** your interpretation for question 1, and your answer to question 4.
 
 ## Wednesday, March 24: Case Study 3 Prep {#mar-24}
 
 With a partner, work the Practice Questions in the [Case Study 3 study guide](case_studies.qmd#case-study-3). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
+**Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
 ## Wednesday, April 14: Case Study 4 Prep {#apr-14}
 
 With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
+**Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
 ## Monday, April 19: Final Project Work Day, Data and Methods {#apr-19}
 
 Choose your two cities and your primary city with your partner before class, using the city groups in the final project guidelines. In class, load the project data in R, filter it to your two cities, make the descriptive statistics table and the ICE map for each city, and run Moran's I and LISA for ICE.
 
-**Index card:** your two cities with the primary city marked, the mean ICE and Moran's I for each city, and one sentence describing each city's LISA map.
+**Exit ticket:** your two cities with the primary city marked, the mean ICE and Moran's I for each city, and one sentence describing each city's LISA map.
 
 ## Wednesday, April 21: Final Project Work Day, Analysis {#apr-21}
 
 With your partner, run the OLS model for each city with standardized predictors, test the residuals with Moran's I, and fit a spatial error model where you need one. I check in with each pair during class.
 
-**Index card:** the strongest predictor in each city with its coefficient, whether each city needed a spatial error model, and one sentence comparing the two cities.
+**Exit ticket:** the strongest predictor in each city with its coefficient, whether each city needed a spatial error model, and one sentence comparing the two cities.
 
 ## Friday, April 23: Final Project Work Day, Presentation Draft {#apr-23}
 
 With your partner, draft your presentation around your three main takeaways. In the second half of class, trade drafts with another pair and give each other feedback.
 
-**Index card:** the names of the pair you reviewed, one strength of their draft, and one specific change you suggest.
+**Exit ticket:** the names of the pair you reviewed, one strength of their draft, and one specific change you suggest.

@@ -211,7 +211,7 @@ When you finish, bring your numbers and your map to Part 3.
 | Rural (Partner B) | | | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences answering item 3, naming one place where the local slope is much higher or lower than the OLS slope.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences answering item 3, naming one place where the local slope is much higher or lower than the OLS slope.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -246,7 +246,7 @@ row_txt <- function(k) paste(fmt(coef(k$ols)[2]), fmt(summary(k$ols)$r.squared),
 
 The bandwidth is `r ka$bw` tracts for the urban model and `r kb$bw` tracts for the rural model. Each additional percentage point of adults with a bachelor's degree goes with about \$`r fmt(1000 * coef(ka$ols)[2], 0)` more in median home value in urban tracts and \$`r fmt(1000 * coef(kb$ols)[2], 0)` more in rural tracts.
 
-A good card says something like this. The two OLS slopes are close, so splitting the state into urban and rural tracts barely changes the global answer. Within each group, though, the local slopes range widely, from `r fmt(ka$q[1])` to `r fmt(ka$q[3])` in urban tracts and from `r fmt(kb$q[1])` to `r fmt(kb$q[3])` in rural tracts, and the AICc falls by about `r fmt(ka$aicc_ols - ka$aicc_gwr, 0)` (urban) and `r fmt(kb$aicc_ols - kb$aicc_gwr, 0)` (rural) when the slope can vary. So one regression is not enough for North Carolina: the link between education and home values changes from place to place, not only between urban and rural areas. The urban county with the highest median local slope is `r top_county(ka)`, and the rural county with the highest is `r top_county(kb)`. Every significant local slope is positive,, and the steepest are on the coast and in the mountains. Local slopes come from overlapping neighborhoods and many tests, so the map shows where to look more closely, not a separate cause in each tract.
+A good exit ticket says something like this. The two OLS slopes are close, so splitting the state into urban and rural tracts barely changes the global answer. Within each group, though, the local slopes range widely, from `r fmt(ka$q[1])` to `r fmt(ka$q[3])` in urban tracts and from `r fmt(kb$q[1])` to `r fmt(kb$q[3])` in rural tracts, and the AICc falls by about `r fmt(ka$aicc_ols - ka$aicc_gwr, 0)` (urban) and `r fmt(kb$aicc_ols - kb$aicc_gwr, 0)` (rural) when the slope can vary. So one regression is not enough for North Carolina: the link between education and home values changes from place to place, not only between urban and rural areas. The urban county with the highest median local slope is `r top_county(ka)`, and the rural county with the highest is `r top_county(kb)`. Every significant local slope is positive,, and the steepest are on the coast and in the mountains. Local slopes come from overlapping neighborhoods and many tests, so the map shows where to look more closely, not a separate cause in each tract.
 
 ```{r, eval = FALSE}
 rurality <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson") |>

@@ -165,7 +165,7 @@ When you finish, bring your mean of the sample means, both standard errors and y
 | n = 50 (Partner B) | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, fill in the six numbers from the table, and add two or three sentences explaining why the n = 50 histogram looks normal when the tornado lengths themselves are not.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the six numbers from the table, and add two or three sentences explaining why the n = 50 histogram looks normal when the tornado lengths themselves are not.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -188,7 +188,7 @@ Population: mean `r fmt(p_mean)` miles, standard deviation `r fmt(p_sd)` miles. 
 
 The n = 50 standard error is `r fmt(sd(means_5) / sd(means_50), 1)` times smaller than the n = 5 one. The formula predicts √10, which is about 3.2.
 
-A good card says something like this. Tornado path lengths are very right-skewed, because most tornadoes are short and a few travel more than 100 miles. With samples of 5, one long tornado can pull a sample's mean far to the right, so the sample means are still right-skewed. With samples of 50, those long tornadoes average out, so the sample means pile up symmetrically around the population mean. That is the Central Limit Theorem: the sampling distribution of the mean becomes approximately normal as n grows, even when the population is not normal.
+A good exit ticket says something like this. Tornado path lengths are very right-skewed, because most tornadoes are short and a few travel more than 100 miles. With samples of 5, one long tornado can pull a sample's mean far to the right, so the sample means are still right-skewed. With samples of 50, those long tornadoes average out, so the sample means pile up symmetrically around the population mean. That is the Central Limit Theorem: the sampling distribution of the mean becomes approximately normal as n grows, even when the population is not normal.
 
 ```{r, eval = FALSE}
 torn <- st_read("https://drive.google.com/uc?export=download&id=1K5yFnDthJGKnWPragZPmQyCDpf8seSEI")
