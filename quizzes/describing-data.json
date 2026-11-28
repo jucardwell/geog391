@@ -154,7 +154,7 @@
    "why": "Many methods assume roughly normal data or residuals, and a log transformation pulls in a long right tail."
   },
   {
-   "q": "Going from NC zip codes to counties, which statistic changes the most for percent poverty?",
+   "q": "Going from NC census tracts to counties, which statistic changes the most for percent poverty?",
    "options": [
     "The mean",
     "The standard deviation and the range",

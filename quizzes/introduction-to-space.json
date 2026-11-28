@@ -130,7 +130,7 @@
    "why": "If a relationship differs across space, a single global model can miss it. Geographically weighted regression estimates the relationship locally instead."
   },
   {
-   "q": "Poverty rates have a standard deviation of 13.82 across NC zip codes but 6.58 across counties. This illustrates...",
+   "q": "Poverty rates have a standard deviation of 10.48 across NC census tracts but 4.90 across counties. This illustrates...",
    "options": [
     "the zone effect of the MAUP",
     "the scale effect of the MAUP",

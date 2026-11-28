@@ -13,7 +13,7 @@
 2. Interpret a GWR bandwidth, a summary of local coefficients, a local coefficient map with significance, and an AICc and R-squared comparison with OLS.
 3. Explain why variables are standardized before k-means clustering, and choose k from an elbow plot ([Beyond One Model](reading-beyond-one-model.qmd)).
 4. Name clusters from a profile table and a map, and explain the cautions of geodemographic labels.
-5. Explain why spatial dependence makes interpolation possible, and compare Thiessen polygons, IDW and kriging ([Continuous Surfaces reading](reading-continuous-surfaces.qmd), [Continuous Surfaces tutorial](continuous_surfaces.qmd)).
+5. Explain why spatial dependence makes interpolation possible, and explain how the power changes an IDW surface ([Continuous Surfaces reading](reading-continuous-surfaces.qmd), [Continuous Surfaces tutorial](continuous_surfaces.qmd)).
 6. Interpret an empirical semivariogram and a fitted model: nugget, partial sill, sill and range.
 7. Interpret a kriging prediction map and a kriging variance map, and explain what kriging gives that IDW cannot.
 8. Explain leave-one-out cross-validation, use RMSE to compare surfaces, and explain how covariates can improve a surface.
@@ -37,12 +37,11 @@
 - Name clusters from their average profiles compared with the overall average, then map them.
 - Results depend on the variables, k and the units (MAUP). Remember the ecological fallacy, and that labels are the analyst's choice and can stereotype places.
 
-**Thiessen polygons and IDW**
+**IDW**
 
-- Thiessen (Voronoi) polygons give every location the value of its nearest sample point. The surface jumps at polygon edges.
 - IDW: each prediction is a weighted average of nearby values, with weights that fall with distance.
 - Power: higher power gives nearby points much more weight (more local detail and spots around points). Lower power gives a smoother surface pulled toward the overall average.
-- Both are deterministic: they give no measure of uncertainty, and IDW never predicts beyond the highest or lowest sample value.
+- IDW is deterministic: it gives no measure of uncertainty, and it never predicts beyond the highest or lowest sample value.
 
 **Semivariogram**
 
@@ -71,7 +70,7 @@
 2. A local coefficient map shows a strong positive coefficient around the Triangle and Charlotte and a coefficient that is not significant in the northeast. Suggest one reason for the difference, and one caution in reading the map.
 3. A k-means analysis uses median household income (in dollars) and percent renters without standardizing. Explain what goes wrong. Then explain how you would choose k from an elbow plot.
 4. A cluster has the highest median income, the lowest percent renters and the longest commutes. Give it a name, and explain one risk of using that name in a public report.
-5. You have nitrate concentrations from 40 monitoring wells in a rural agricultural region. Explain why Tobler's First Law makes it possible to estimate nitrate between the wells. Then compare a Thiessen polygon surface with an IDW surface with a power of 1 and one with a power of 4.
+5. You have nitrate concentrations from 40 monitoring wells in a rural agricultural region. Explain why Tobler's First Law makes it possible to estimate nitrate between the wells. Then compare an IDW surface with a power of 1 and one with a power of 4, and explain why they differ.
 6. Suppose a fitted semivariogram for the nitrate data has a nugget of 0.8, a partial sill of 2.4 and a range of 6,000 metres. Interpret each value.
 7. Explain why the kriging variance is highest at the edges of the region and lowest at the wells, and how a planner could use this map to add new wells.
 8. Suppose leave-one-out cross-validation gives an RMSE of 1.9 mg/L for IDW (power 2) and 1.4 mg/L for ordinary kriging, and the safety limit is 10 mg/L. Explain what these numbers mean, which surface you would choose, and how fertilizer use near each location could improve the predictions.

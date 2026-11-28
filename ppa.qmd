@@ -43,6 +43,28 @@ schools <- st_read("https://drive.google.com/uc?export=download&id=1i-C2PF3ajbpH
 
 #numbers quoted in the text below come from here, so they stay right if the data changes
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
+
+#describe where an L(r) - r envelope result is above or below the envelope
+l_runs <- function(r, flag) {
+  if (!any(flag)) return(character(0))
+  grp <- cumsum(c(TRUE, diff(flag) != 0))
+  out <- c()
+  for (g in unique(grp[flag])) {
+    rr <- r[grp == g & flag]
+    out <- c(out, paste(fmt(min(rr), 1), "to", fmt(max(rr), 1), "miles"))
+  }
+  out
+}
+l_desc <- function(env) {
+  ok <- env$r > 0
+  up <- l_runs(env$r[ok], (env$obs > env$hi)[ok])
+  dn <- l_runs(env$r[ok], (env$obs < env$lo)[ok])
+  parts <- c()
+  if (length(up)) parts <- c(parts, paste("clustered (above the envelope) at", paste(up, collapse = " and ")))
+  if (length(dn)) parts <- c(parts, paste("dispersed (below the envelope) at", paste(dn, collapse = " and ")))
+  if (!length(parts)) return("inside the envelope at every distance, so consistent with the null model")
+  paste0(paste(parts, collapse = ", "), ", and inside the envelope at the other distances")
+}
 ```
 
 ## Part 1: Walkthrough {#walkthrough}
@@ -144,6 +166,39 @@ st_ce <- clarkevans.test(station_pp, correction = "none", alternative = "two.sid
 
 The two tests answer different questions. The VMR is `r fmt(var(as.vector(st_q)) / mean(as.vector(st_q)), 1)` (p = `r fmt(st_qt$p.value, 3)`), so stations are not spread evenly across the three counties. The ANN ratio is `r fmt(st_ce$statistic)` (p = `r fmt(st_ce$p.value, 2)`), so the distance from each station to its nearest neighbor is about what CSR would give, or a little larger.
 
+### Step 5: L-Function (Second Order Across Distances)
+
+::: {.why}
+ANN only looks at the single nearest neighbor. The L-function counts all of the neighbors within distance r, for many values of r, so it can show clustering at one distance and dispersion at another. We plot it as L(r) − r, which makes the expected line flat at 0. The gray envelope is the range of L(r) − r in 99 simulated patterns. A line above the envelope means more neighbors within r than the null model gives (clustered at that distance), below means fewer (dispersed), and inside means consistent with the null model.
+
+Because the stations have uneven intensity (Steps 2 and 3), we run it twice. Against CSR, the uneven intensity alone makes the pattern look clustered. Against an inhomogeneous Poisson process simulated from the kernel density, we ask whether stations are clustered or dispersed beyond what the uneven intensity explains.
+:::
+
+```{r, fig.alt = c("L-function of the fire stations plotted as L(r) minus r against distance in miles, compared with complete spatial randomness. The dashed expected line is flat at zero inside a gray simulation envelope, and the observed line is drawn in black.", "L-function of the fire stations plotted as L(r) minus r against distance in miles, compared with an inhomogeneous Poisson process from the kernel density. The dashed expected line is flat at zero inside a gray simulation envelope, and the observed line is drawn in black.")}
+set.seed(391)
+
+#compare against CSR, plotted as L(r) - r so the expected line is flat at 0
+station_l_csr <- envelope(station_pp, fun = Lest, nsim = 99,
+                          correction = "border",
+                          transform = expression(. - r))
+plot(station_l_csr, legend = FALSE,
+     main = "Fire stations: L-function against CSR",
+     xlab = "Distance r (miles)", ylab = "L(r) - r (miles)")
+
+#compare against an inhomogeneous Poisson process from the kernel density
+set.seed(391)
+station_kde <- density(station_pp)
+station_l_inhom <- envelope(station_pp, fun = Linhom, nsim = 99,
+                            simulate = expression(rpoispp(station_kde)),
+                            funargs = list(lambda = station_kde, correction = "border"),
+                            transform = expression(. - r))
+plot(station_l_inhom, legend = FALSE,
+     main = "Fire stations: L-function against the inhomogeneous model",
+     xlab = "Distance r (miles)", ylab = "L(r) - r (miles)")
+```
+
+In both plots the black line is the observed L(r) − r, the dashed red line is the expected value (0) and the gray band is the envelope. Against CSR, the stations are `r l_desc(station_l_csr)`. Against the inhomogeneous model, they are `r l_desc(station_l_inhom)`.
+
 ## Part 2: Partner Practice {#partner-practice}
 
 Both partners use all of North Carolina as the window. Partner A analyzes the `r nrow(nc_hosp)` licensed hospitals from [NC OneMap](https://www.nconemap.gov/datasets/hospitals), and Partner B analyzes the `r nrow(schools)` public high schools that reported an average SAT score. Each task tells you in parentheses which walkthrough step to reuse.
@@ -168,8 +223,9 @@ schools <- st_read("https://drive.google.com/uc?export=download&id=1i-C2PF3ajbpH
 2. Map the kernel density with the points on top. *(Step 2)*
 3. Run `set.seed(391)`, then a quadrat test with `nx = 6, ny = 2`, and find the VMR. *(Step 3)*
 4. Run `set.seed(391)`, then find the ANN ratio and its p-value. *(Step 4)*
+5. Run `set.seed(391)`, then the L-function against an inhomogeneous Poisson process from your kernel density, plotted as L(r) − r. Write down the distances where the line is above or below the envelope. *(Step 5)*
 
-When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio and ANN p-value to Part 3.
+When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, ANN p-value and L-function result to Part 3.
 :::
 
 ::: {.partner .partner-b}
@@ -179,8 +235,9 @@ When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio an
 2. Map the kernel density with the points on top. *(Step 2)*
 3. Run `set.seed(391)`, then a quadrat test with `nx = 6, ny = 2`, and find the VMR. *(Step 3)*
 4. Run `set.seed(391)`, then find the ANN ratio and its p-value. *(Step 4)*
+5. Run `set.seed(391)`, then the L-function against an inhomogeneous Poisson process from your kernel density, plotted as L(r) − r. Write down the distances where the line is above or below the envelope. *(Step 5)*
 
-When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio and ANN p-value to Part 3.
+When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, ANN p-value and L-function result to Part 3.
 :::
 ::::
 
@@ -188,12 +245,13 @@ When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio an
 
 1. Fill in the table.
 2. Compare your density maps. Where is each pattern most intense?
-3. Both patterns have uneven intensity, but only one is clustered by the nearest-neighbor test. Write one hypothesis for each pattern about the process that places hospitals or schools where they are.
+3. Compare your L-function plots. Once the uneven intensity is accounted for, at what distances is each pattern clustered or dispersed?
+4. Write one hypothesis for each pattern about the process that places hospitals or schools where they are.
 
-| Pattern | Points | VMR | Quadrat p-value | ANN ratio | ANN p-value |
-|---|---|---|---|---|---|
-| Hospitals (Partner A) | | | | | |
-| High schools (Partner B) | | | | | |
+| Pattern | Points | VMR | Quadrat p-value | ANN ratio | ANN p-value | L-function (inhomogeneous) |
+|---|---|---|---|---|---|---|
+| Hospitals (Partner A) | | | | | | |
+| High schools (Partner B) | | | | | | |
 
 ::: {.deliver}
 Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences describing the first-order and second-order structure of each pattern, with one process hypothesis for each.
@@ -208,7 +266,11 @@ run_all <- function(pp) {
   set.seed(391); q <- quadratcount(pp, nx = 6, ny = 2)
   qt <- quadrat.test(pp, nx = 6, ny = 2, method = "MonteCarlo", nsim = 999)
   set.seed(391); ce <- clarkevans.test(pp, correction = "none", alternative = "two.sided", method = "MonteCarlo", nsim = 999)
-  list(n = npoints(pp), vmr = var(as.vector(q)) / mean(as.vector(q)), qp = qt$p.value, r = ce$statistic, rp = ce$p.value)
+  set.seed(391); kde <- density(pp)
+  le <- envelope(pp, fun = Linhom, nsim = 99, simulate = expression(rpoispp(kde)),
+                 funargs = list(lambda = kde, correction = "border"),
+                 transform = expression(. - r), verbose = FALSE)
+  list(n = npoints(pp), vmr = var(as.vector(q)) / mean(as.vector(q)), qp = qt$p.value, r = ce$statistic, rp = ce$p.value, l = l_desc(le))
 }
 ka <- run_all(make_pp(nc_hosp))
 kb <- run_all(make_pp(schools))
@@ -219,9 +281,14 @@ kb <- run_all(make_pp(schools))
 | Hospitals | `r ka$n` | `r fmt(ka$vmr, 1)` | `r fmt(ka$qp, 3)` | `r fmt(ka$r)` | `r fmt(ka$rp, 3)` |
 | High schools | `r kb$n` | `r fmt(kb$vmr, 1)` | `r fmt(kb$qp, 3)` | `r fmt(kb$r)` | `r fmt(kb$rp, 3)` |
 
-Monte Carlo p-values can shift slightly with a different seed or R version, and 0.002 is the smallest possible value with 999 simulations.
+L-function against the inhomogeneous model, plotted as L(r) − r:
 
-A good card says something like this. Both patterns have strong first-order structure: intensity is highest around Charlotte, the Triad and the Triangle, where most people live, and both quadrat tests reject CSR. At the second order they differ. Hospitals have an ANN ratio close to 1, so once you account for their number, each hospital is about as far from its nearest neighbor as a random pattern would give. One hypothesis is that hospitals serve whole counties or regions, which spaces them out. High schools are clustered (ANN ratio about `r fmt(kb$r)`), because cities need many schools close together, and districts build them where students live.
+- Hospitals: `r ka$l`.
+- High schools: `r kb$l`.
+
+Monte Carlo p-values and envelopes can shift slightly with a different seed or R version, and 0.002 is the smallest possible value with 999 simulations.
+
+A good card says something like this. Both patterns have strong first-order structure: intensity is highest around Charlotte, the Triad and the Triangle, where most people live, and both quadrat tests reject CSR. At the second order they differ. Hospitals have an ANN ratio close to 1, so once you account for their number, each hospital is about as far from its nearest neighbor as a random pattern would give. One hypothesis is that hospitals serve whole counties or regions, which spaces them out. High schools are clustered (ANN ratio about `r fmt(kb$r)`), because cities need many schools close together, and districts build them where students live. The L-function adds the distances. Against the inhomogeneous model, a line above the envelope means the pattern is clustered at that distance even after the uneven intensity is accounted for, and a line below it means the points keep apart at that distance.
 
 ```{r, eval = FALSE}
 nc_outline <- st_union(nc_counties)
@@ -247,6 +314,16 @@ mean(nndist(hosp_pp)) / (0.5 / sqrt(npoints(hosp_pp) / area.owin(Window(hosp_pp)
 clarkevans.test(hosp_pp, correction = "none", alternative = "two.sided",
                 method = "MonteCarlo", nsim = 999)
 
+set.seed(391)
+hosp_kde <- density(hosp_pp)
+hosp_l <- envelope(hosp_pp, fun = Linhom, nsim = 99,
+                   simulate = expression(rpoispp(hosp_kde)),
+                   funargs = list(lambda = hosp_kde, correction = "border"),
+                   transform = expression(. - r))
+plot(hosp_l, legend = FALSE,
+     main = "Hospitals: L-function against the inhomogeneous model",
+     xlab = "Distance r (miles)", ylab = "L(r) - r (miles)")
+
 #### Partner B: high schools ####
 schools <- st_read("https://drive.google.com/uc?export=download&id=1i-C2PF3ajbpHTlavh3m1QbWNObpobprZ")
 
@@ -266,4 +343,14 @@ set.seed(391)
 mean(nndist(school_pp)) / (0.5 / sqrt(npoints(school_pp) / area.owin(Window(school_pp))))
 clarkevans.test(school_pp, correction = "none", alternative = "two.sided",
                 method = "MonteCarlo", nsim = 999)
+
+set.seed(391)
+school_kde <- density(school_pp)
+school_l <- envelope(school_pp, fun = Linhom, nsim = 99,
+                   simulate = expression(rpoispp(school_kde)),
+                   funargs = list(lambda = school_kde, correction = "border"),
+                   transform = expression(. - r))
+plot(school_l, legend = FALSE,
+     main = "High schools: L-function against the inhomogeneous model",
+     xlab = "Distance r (miles)", ylab = "L(r) - r (miles)")
 ```
