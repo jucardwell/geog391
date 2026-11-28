@@ -1,0 +1,143 @@
+---
+title: "Final Project: Segregation in Two Formerly Redlined Cities"
+---
+
+## Scenario
+
+A team of urban planners and policy analysts is interested in understanding how patterns of social segregation vary across U.S. cities. They are particularly interested in how the combination of historical processes, such as redlining, and contemporary urban spatial processes, such as housing markets and neighborhood development, shape these patterns of segregation.
+
+Thankfully, they know a well-trained (thanks Dr. Cardwell!) pair of quantitative geographers at UNC Chapel Hill who are up for the task. They have asked you and your partner to conduct a comparative spatial analysis of two formerly redlined U.S. metropolitan cities to better understand similarities and differences in patterns of social segregation and the processes that shape them.
+
+## Objective
+
+Develop a well-structured analytical report that describes and visualizes spatial patterns of social segregation across two meaningfully different formerly redlined U.S. cities, evaluates how historical and contemporary spatial processes contribute to these patterns using regression analysis, and compares results across cities by interpreting differences in relationships and spatial structure in the context of each city.
+
+## Data
+
+All required data can be read into R using the following code:
+
+```{r, eval = FALSE}
+data <- st_read("https://drive.google.com/uc?export=download&id=1hxz7coJASXKz-yGC1Z7yVQPsqf8mIBzE")
+```
+
+## Tasks
+
+### Select Cities
+
+To begin, you and your partner choose two formerly redlined cities to analyze. To make sure the cities are meaningfully different, you cannot choose two cities from the same group.
+
+| Group 1: Large Coastal / High-Density | Group 2: Large Sunbelt / Fast-Growing | Group 3: Legacy Industrial | Group 4: Mid-Sized / Smaller Metros |
+|:-:|:-:|:-:|:-:|
+| San Diego-Carlsbad, CA | Denver-Aurora-Lakewood, CO | Chicago-Naperville-Elgin, IL-I | Indianapolis-Carmel-Anderson, |
+| Los Angeles-Long Beach, CA | Miami-Fort Lauderdale-West Pal | St. Louis, MO-IL | Omaha-Council Bluffs, NE-IA |
+| San Francisco-Oakland-Hayward | Tampa-St. Petersburg-Clearwate | Detroit-Warren-Dearborn, MI | Kansas City, MO-KS |
+| Boston-Cambridge-Newton, MA-NH | Atlanta-Sandy Springs-Roswell | Cleveland-Elyria, OH | Louisville/Jefferson County, K |
+| New York-Newark-Jersey City, N | Dallas-Fort Worth-Arlington, T | Buffalo-Cheektowaga-Niagara Fa | New Orleans-Metairie, LA |
+| Seattle-Tacoma-Bellevue, WA | Houston-The Woodlands-Sugar La | Rochester, NY | Baltimore-Columbia-Towson, MD |
+| | San Antonio-New Braunfels, TX | Pittsburgh, PA | Minneapolis-St. Paul-Bloomingt |
+| | Virginia Beach-Norfolk-Newport | Milwaukee-Waukesha-West Allis, | Philadelphia-Camden-Wilmington |
+| | | | Albany-Schenectady-Troy, NY |
+| | | | Akron, OH |
+| | | | Toledo, OH |
+| | | | Columbus, OH |
+| | | | Portland-Vancouver-Hillsboro, |
+| | | | Providence-Warwick, RI-MA |
+
+The names in the table match the `METRO_NAME` column exactly, including the ones that are cut off. Create two separate R objects for your two cities by filtering the larger dataset like:
+
+```{r, eval = FALSE}
+boston <- data |> filter(METRO_NAME == "Boston-Cambridge-Newton, MA-NH")
+```
+
+### Describe and Visualize Social Segregation
+
+Social segregation is the geographic separation of populations by various sociodemographic characteristics, including racial and ethnic identity and economic characteristics. High social segregation often results in unequal distribution of resources and representation, as well as persistent segregation over time. For your analysis, you will use a metric called the [Index of Concentration at the Extremes](https://www.cdph.ca.gov/Programs/OHE/CDPH%20Document%20Library/Index_of_Concentration_at_the_Extremes_Data_and_Methods_Narrative_ADA.pdf) (ICE) to describe and visualize social segregation in your two cities. The ICE measures the degree to which the population in a given area is concentrated at the extremes of selected segregatory characteristics (race, ethnicity, and income). The index ranges from -1 to 1 where 1 indicates all high-income, non-Hispanic white households and -1 indicates all low-income, people of color households.
+
+For each of your two cities, you should:
+
+- Create and interpret a descriptive statistics table of ICE across the city.
+- Create a well-designed map of ICE across the city and describe the pattern. You should incorporate background research on the city into your interpretation. **Any research should be cited in a consistent citation style.**
+- Diagnose and interpret global spatial structure and local spatial structure using Moran's I and LISA indicators. Map your LISA results.
+
+### Hypothesize on Spatial Processes
+
+Like any spatial pattern, social segregation is shaped by a combination of spatial and non-spatial processes that unfold over time. Because cities develop through distinct historical and economic trajectories, these processes often operate differently across places. In particular, spatial relationships are highly nonstationary, meaning that the strength and nature of these processes may vary between your two selected cities. At the same time, some drivers of segregation are well-established and tend to exhibit broadly consistent associations with segregation across cities. However, while these relationships are generally present, their strength can differ substantially depending on local context.
+
+#### Known Processes
+
+For this analysis, you will evaluate two processes that are known to influence social segregation:
+
+- **Redlining (historical process):** Historical housing policies and development patterns have been shown to contribute to present day social segregation. One example is the 1930s practice of [redlining](https://dsl.richmond.edu/panorama/redlining/introduction), which graded neighborhoods as A (most favorable) to D (least favorable). The least favorable neighborhoods were predominantly areas where Black residents lived. Over time, neighborhoods with higher grades saw continued investment, whereas formerly redlined areas were neglected, which has resulted in a strong present day association with social segregation. We will use a metric created by [University of Michigan researchers](https://www.openicpsr.org/openicpsr/project/141121/version/V3/view) that assigns a continuous value from 1 to 4 based on the summed proportion of HOLC residential security grades multiplied by a weighting factor based on area within each census tract. A value closer to 1 means that most or all of that census tract was graded as A, whereas a value closer to 4 means that most or all of that census tract was graded as D.
+- **Housing markets (contemporary process):** High concentrations of high-value or low-value homes are associated with the spatial sorting of populations based on income and wealth. These dynamics reinforce patterns of inequality and contribute to the clustering of advantage and disadvantage across space. We will use median home value at the census tract level as a measure of housing market structure.
+
+#### Additional Process
+
+You must also generate and justify a hypothesis about one of the following processes:
+
+- **Neighborhood Environmental Conditions**, measured by a composite index constructed from measures of air pollution and proximity to infrastructure, including ozone exceedance days, particulate matter exceedance days, diesel particulate matter concentration, air toxics cancer risk, and proximity to railways and airports
+- **Urban Accessibility (Walkability)**, measured by the National Walkability Index
+
+You should choose the process that you expect to have the strongest and most meaningful relationship with segregation in your primary city based on background research.
+
+#### Developing Your Hypotheses
+
+Start by selecting a primary city (from your selected two) and supplementing your earlier background research by identifying and summarizing at least 2–3 credible sources (e.g., academic articles, planning reports, or reputable data sources) that describe patterns of segregation, housing, or inequality in your city.
+
+Based on this research, describe whether you expect the relationships between redlining and ICE and home value and ICE to be relatively stronger or weaker in your primary city, and explain why. Note that I am not asking you to hypothesize *whether* redlining and housing markets are related to segregation, or the direction of the relationship. We know that they are.
+
+For your selected additional process, describe:
+
+- the expected direction of the relationship with ICE (positive or negative)
+- the expected strength of the relationship (strong, moderate, or weak)
+- why this process is likely to be important in your primary city, based on your research
+
+### Model Spatial Processes
+
+Now that you have selected your spatial processes, these will serve as the predictor variables in a model of social segregation. For each city, you will model ICE as a function of redlining, housing markets, and your selected third process.
+
+Starting with your primary city, you will run an OLS regression with ICE as the outcome variable and redlining, median home value, and your selected variable as predictors. Standardize your predictor variables (redlining, median home value, and your selected variable) within each city before running your regression. This ensures that each coefficient represents the change in ICE associated with a one standard deviation increase in that variable within the city (i.e., a value of 1 corresponds to one standard deviation above the city mean). This allows you to directly compare coefficients, where larger values (in absolute terms) indicate stronger relationships with segregation. You should use this code:
+
+```{r, eval = FALSE}
+standardized_boston <- boston |>
+  mutate(
+    redlining_z = scale(redlining),
+    home_value_z = scale(median_home_value),
+    var3_z = scale(var3)
+  )
+```
+
+Interpret the results by focusing on:
+
+- The direction and relative strength of each coefficient
+- Which processes appear to be most influential
+- Whether your results align with your hypotheses
+
+Next, assess the spatial structure of the residuals by calculating Moran's I. If the residuals exhibit spatial autocorrelation, this suggests that additional spatial structure is not captured by your model. If needed, run a spatial error model and compare the results to your OLS model. Interpret whether accounting for spatial structure changes your conclusions about the relationships between variables.
+
+Repeat this process for your second city using the same model specification. Finally, compare your results across the two cities. This is the most important part of your analysis. Focus on differences in:
+
+- The strength and direction of relationships
+- Which variables are most influential
+- The presence or absence of spatial autocorrelation
+
+Relate these differences back to your earlier research and interpretation of each city. Use this comparison to explain how and why these processes may operate differently across space, and how this demonstrates spatial nonstationarity.
+
+## Report
+
+Your report should be a well-designed .Rmd (and knitted .html) that clearly communicates your analytical process and findings. The report should follow the structure of the assignment and include all required tables, maps, and model outputs. Each section of your report should include:
+
+- A clear explanation of what you did
+- A concise interpretation of what the results show
+- A discussion of what the results mean in the context of your cities
+
+Your report should integrate your background research throughout. Rather than presenting research as a separate section, you should use it to:
+
+- Support your hypotheses
+- Help explain observed spatial patterns
+- Interpret differences between your two cities
+
+Your final section should clearly compare your two cities and explain how and why the relationships you observed differ. This comparison should connect your statistical results to the historical and contemporary context of each city.
+
+## Presentation
+
+On the last day of class, you and your partner give a 5-minute presentation that succinctly presents results in a meaningful way. The presentation should be developed around key takeaways and interpretation, not a walk-through of the report.

@@ -5,3 +5,7 @@ page-layout: full
 ---
 
 {{< include _generated/homework.md >}}
+
+## Final Project
+
+[Final Project: Segregation in Two Formerly Redlined Cities](final_project.qmd), presented on the last day of class.

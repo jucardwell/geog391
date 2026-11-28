@@ -31,6 +31,7 @@ READ = [(r"^(?:NEW )?Quantitative Revolution \+ Kwan$", "quantitative-revolution
         (r"^(?:NEW )?Beyond One Model, (.*)$", r"beyond-one-model#\1"),
         (r"^Continuous Surfaces: (.*)$", r"continuous-surfaces#\1"),
         (r"^Continuous Surfaces.*$", "continuous-surfaces"),
+        (r"^(link:.+)$", r"\1"),
         (r"^(.+)$", r"text:\1")]
 
 def main(src):
@@ -78,7 +79,7 @@ def main(src):
                     reading = re.sub(pat, rep, r["reading"]); break
         concept = {"Final project": "Project"}.get(r["unit"], r["unit"])
         out.append({"n": r["num"], "date": date, "end_date": end, "week": r["week"],
-                    "unit_no": "" if kind == "final" else str(unit), "concept": concept, "kind": kind,
+                    "unit_no": "" if kind == "final" else str(min(unit, 4)), "concept": concept, "kind": kind,
                     "topic": topic, "in_class": in_class, "readings": reading, "tutorial": tut,
                     "lab": "", "due": r["due"], "note": note})
         if kind == "case":
