@@ -305,3 +305,6 @@ main ul, main ol { margin-bottom: 0.9rem; }
 // Extra links under a schedule cell (slides, study guide, tutorial), one per line.
 .row-links { display: block; }
 .row-links a { display: block; }
+
+// AI instruction template on Course Information: wrap long lines instead of scrolling
+pre.ai-template, .ai-template pre, div.ai-template pre { white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; font-family: "Calibri", "Carlito", sans-serif; font-size: 1rem; }
