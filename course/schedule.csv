@@ -41,7 +41,7 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 ,2027-04-12,,15,4,,off,No class,,,,,,
 36,2027-04-14,,15,4,Unit 4,prep,Case Study 4 prep,Practice case in pairs,,,,HW 9,
 37,2027-04-16,,15,4,Unit 4,case,Case Study 4,"In class, closed book",,,,,
-38,2027-04-19,,16,4,Project,concept,Final project work day: data and methods,Pairs map ICE and run Moran's I and LISA,link:Final project instructions|final_project.html,,,HW 8; Project proposal,
+38,2027-04-19,,16,4,Project,concept,Final project work day: data and methods,Pairs map ICE and run Moran's I and LISA,link:Final project instructions|final_project.html,,,HW 8,
 39,2027-04-21,,16,4,Project,concept,Final project work day: analysis,"Pairs run the models, check-ins",,,,,
 40,2027-04-23,,16,4,Project,concept,Final project work day: presentation draft,"Pairs draft the presentation, peer feedback",,,,,
 41,2027-04-26,,17,4,Project,concept,Final project presentations,Pairs present (5 minutes each),,,,Final project,

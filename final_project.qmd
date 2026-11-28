@@ -122,6 +122,10 @@ Repeat this process for your second city using the same model specification. Fin
 
 Relate these differences back to your earlier research and interpretation of each city. Use this comparison to explain how and why these processes may operate differently across space, and how this demonstrates spatial nonstationarity.
 
+### Optional Extension: GWR
+
+If you want to look at nonstationarity within a city, not only between your two cities, fit a geographically weighted regression for one or both cities with the same outcome and predictors. Map the local coefficients, mark where they are significant, and compare the GWR with your OLS model using AICc. Explain what the local coefficients add to your comparison of the two cities.
+
 ## Report
 
 Your report should be a well-designed .Rmd (and knitted .html) that clearly communicates your analytical process and findings. The report should follow the structure of the assignment and include all required tables, maps, and model outputs. Each section of your report should include:
