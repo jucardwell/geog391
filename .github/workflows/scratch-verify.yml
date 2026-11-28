@@ -35,15 +35,18 @@ jobs:
       - name: Render draft tutorials
         run: |
           python scripts/build_course.py
+          mv scripts/lock_keys.py /tmp/lock_keys.py
           for f in gwr clustering; do
-            if [ -f $f.qmd ]; then quarto render $f.qmd 2>&1 | tail -40 || true; fi
+            if [ -f $f.qmd ]; then quarto render $f.qmd -M embed-resources:true 2>&1 | grep -E "Error|error|Warning|a11y|Output created" || true; fi
           done
+          mv /tmp/lock_keys.py scripts/lock_keys.py
       - name: Save outputs to the branch
         run: |
           mkdir -p scratch/out
-          cp -r _site/gwr* _site/clustering* scratch/out/ 2>/dev/null || true
+          cp _site/gwr.html _site/clustering.html scratch/out/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f scratch/out scratch/explore_log.txt || true
+          git add -f scratch/out || true
+          git add -f scratch/explore_log.txt || true
           git commit -m "Scratch outputs [scratch-out]" || exit 0
           git push
