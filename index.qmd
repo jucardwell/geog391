@@ -30,7 +30,7 @@ Geographers use quantitative methods to describe, estimate, and predict spatial 
 By the end of the course, students will:
 
 - Explain how quantitative thinking developed within the discipline of geography and how quantitative methods shape the ways geographers ask and answer spatial questions
-- Analyze what makes spatial data distinctive, including spatial dependence, heterogeneity, and scale, and how these features complicate and extend traditional statistical methods
+- Explain what makes spatial data different from the data traditional statistics assumes, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
 - Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
 - Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
 - Evaluate and interpret spatial patterns in point events, attribute values, relationships between variables, and continuous surfaces
@@ -45,7 +45,7 @@ By the end of the course, students will:
 - Describe the origins of the Quantitative Revolution in geography and how political and academic pressures pushed geography toward a "spatial science"
 - Analyze assumptions built into quantitative reasoning (measurability, objectivity, universality)
 - Critique the Quantitative Revolution using humanistic, radical, feminist, and critical GIS perspectives
-- Interpret early spatial models
+- Explain early spatial laws and models, such as Tobler's First Law, the gravity model and central place theory
 - Explain how spatial dependence, spatial heterogeneity, and distance decay influence the structure and interpretation of spatial data
 
 **Concept 2: Data and Descriptive Statistics**
@@ -57,7 +57,7 @@ By the end of the course, students will:
 
 **Concept 3: Spatial Description**
 
-- Compare map classification schemes and explain how each changes what a map shows
+- Choose a classification scheme that fits a variable and the purpose of a map
 - Compute and interpret spatial descriptive statistics (mean center, standard distance, standard deviational ellipse) and explain how they extend non-spatial descriptive measures
 - Explain how aggregation and the Modifiable Areal Unit Problem affect descriptive statistics for areal data
 
