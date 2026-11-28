@@ -280,11 +280,15 @@ With a partner, work the Practice Questions in the [Case Study 3 study guide](ca
 
 ## Friday, April 2: Geographically Weighted Regression {#apr-2}
 
-The Geographically Weighted Regression tutorial is coming soon.
+Work through the [Geographically Weighted Regression](gwr.qmd) tutorial with your partner.
+
+**Index card:** the table, and two or three sentences answering item 3 of the tutorial, naming one place where the local slope is much higher or lower than the OLS slope.
 
 ## Monday, April 5: Geodemographic Clustering {#apr-5}
 
-The Geodemographic Clustering tutorial is coming soon.
+Work through the [Geodemographic Clustering](clustering.qmd) tutorial with your partner.
+
+**Index card:** the table, and two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3 of the tutorial, and why.
 
 ## Wednesday, April 7: Final Project Kickoff {#apr-7}
 
