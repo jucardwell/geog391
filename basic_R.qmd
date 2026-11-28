@@ -80,7 +80,6 @@ install.packages("spatstat")   #point pattern analysis
 install.packages("gstat")      #interpolation and kriging
 install.packages("GWmodel")    #geographically weighted regression
 install.packages("tigris")     #census boundaries
-install.packages("deldir")     #Voronoi polygons
 install.packages("cols4all")   #color palettes
 ```
 

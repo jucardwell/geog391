@@ -114,7 +114,7 @@ By the end of the course, students will:
 
 **Concept 11: Spatially Continuous Surfaces**
 
-- Compute estimates at unsampled locations using Thiessen polygons and inverse distance weighting (IDW)
+- Compute estimates at unsampled locations using inverse distance weighting (IDW)
 - Interpret the semivariogram (nugget, sill, range) to describe spatial correlation and range of influence
 - Evaluate surfaces interpolated with IDW and kriging, including kriging's estimate of uncertainty
 
