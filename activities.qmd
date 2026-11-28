@@ -84,13 +84,7 @@ The maps:
 
 **Index card:** for each map, one source of structure and one source of randomness.
 
-## Friday, February 5: Case Study 1 Prep {#feb-5}
-
-With a partner, work the Practice Questions in the [Case Study 1 study guide](case_studies.qmd#case-study-1). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
-
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
-
-## Friday, February 12: Designing a Sample {#feb-12}
+## Friday, February 5: Designing a Sample {#feb-5}
 
 The Town of Chapel Hill wants to estimate two things about its households: the average one-way commute time, and the share of households within a ten-minute walk of a bus stop. With a partner, plan the survey.
 
@@ -199,38 +193,26 @@ With a partner, work the Practice Questions in the [Case Study 3 study guide](ca
 
 **Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-## Wednesday, April 7: Final Project Kickoff {#apr-7}
+## Wednesday, April 14: Case Study 4 Prep {#apr-14}
 
-Read the final project guidelines with your partner.
+With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
-1. Choose two formerly redlined cities from different groups in the city table.
-2. Choose your primary city.
-3. Find two credible sources on segregation, housing or inequality in your primary city.
-4. Choose your third process (neighborhood environmental conditions or walkability), and write a hypothesis for its direction and strength in your primary city.
-5. Load the project data in R and filter it to your two cities.
+**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-**Index card:** your two cities with the primary city marked, your third process and hypothesis, your two sources, and the number of census tracts in each city.
+## Monday, April 19: Final Project Work Day, Data and Methods {#apr-19}
 
-## Friday, April 9: Final Project Work Day, Data and Methods {#apr-9}
+Choose your two cities and your primary city with your partner before class, using the city groups in the final project guidelines. In class, load the project data in R, filter it to your two cities, make the descriptive statistics table and the ICE map for each city, and run Moran's I and LISA for ICE.
 
-A guest proctor runs class today. With your partner, finish the descriptive statistics table and the ICE map for both cities, and run Moran's I and LISA for ICE.
+**Index card:** your two cities with the primary city marked, the mean ICE and Moran's I for each city, and one sentence describing each city's LISA map.
 
-**Index card:** the mean ICE and Moran's I for each city, one sentence describing each city's LISA map, and one question you need answered before the analysis day.
-
-## Monday, April 19: Final Project Work Day, Analysis {#apr-19}
+## Wednesday, April 21: Final Project Work Day, Analysis {#apr-21}
 
 With your partner, run the OLS model for each city with standardized predictors, test the residuals with Moran's I, and fit a spatial error model where you need one. I check in with each pair during class.
 
 **Index card:** the strongest predictor in each city with its coefficient, whether each city needed a spatial error model, and one sentence comparing the two cities.
 
-## Wednesday, April 21: Final Project Work Day, Presentation Draft {#apr-21}
+## Friday, April 23: Final Project Work Day, Presentation Draft {#apr-23}
 
 With your partner, draft your presentation around your three main takeaways. In the second half of class, trade drafts with another pair and give each other feedback.
 
 **Index card:** the names of the pair you reviewed, one strength of their draft, and one specific change you suggest.
-
-## Friday, April 23: Case Study 4 Prep {#apr-23}
-
-With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
-
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
