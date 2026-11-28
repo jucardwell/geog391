@@ -162,15 +162,19 @@ def main():
     for r in rows:
         if r["lab"] in labs and not labs[r["lab"]]["workshop"]:
             labs[r["lab"]]["workshop"] = r["label"]
-        m = re.match(r"HW (\d+)", r["due"] or "")
-        if m and m.group(1) in labs:
-            labs[m.group(1)]["due"] = r["label"]
+        for part in (r["due"] or "").split(";"):
+            m = re.match(r"HW (\d+)", part.strip())
+            if m and m.group(1) in labs:
+                labs[m.group(1)]["due"] = r["label"]
 
-    def due_html(due):
+    def due_one(due):
         m = re.match(r"HW (\d+)", due or "")
         if m and hw_href(m.group(1)):
             return f'<a href="{hw_href(m.group(1))}">HW {m.group(1)}</a>'
         return esc(due)
+
+    def due_html(due):
+        return "<br>".join(due_one(d.strip()) for d in (due or "").split(";")) if due else ""
 
     quiz_slugs = {p.stem for p in (ROOT / "quizzes").glob("*.json")}
 
