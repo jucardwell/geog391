@@ -63,7 +63,7 @@ l_desc <- function(env) {
   if (length(up)) parts <- c(parts, paste("clustered (above the envelope) at", paste(up, collapse = " and ")))
   if (length(dn)) parts <- c(parts, paste("dispersed (below the envelope) at", paste(dn, collapse = " and ")))
   if (!length(parts)) return("inside the envelope at every distance, so consistent with the null model")
-  paste0(paste(parts, collapse = ", and "), ", and inside the envelope at the other distances")
+  paste0(paste(parts, collapse = ", "), ", and inside the envelope at the other distances")
 }
 ```
 
