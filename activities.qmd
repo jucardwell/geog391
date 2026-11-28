@@ -6,14 +6,19 @@ toc-depth: 2
 
 Every activity ends with one index card per pair or group. Write all of your names on the card and hand it in before you leave.
 
-## Friday, January 8: Course AI Policy {#jan-8}
+## Friday, January 8: Facilitated Discussion on AI {#jan-8}
 
-Read the [Course AI Policy](index.qmd#course-ai-policy) before class. We will discuss it as a full class.
+Read the [Course AI Policy](index.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.
 
-1. As you read, mark one part of the policy that is clear to you, one part that is unclear, and one situation from your own coursework where you are not sure what the policy allows.
-2. In the discussion, we go through the unclear parts and the situations you raise, and I explain how the policy applies to each one.
+1. In groups of three or four, discuss these questions for ten minutes.
+    - How do you use AI tools for coursework now, and what have they been good or bad at?
+    - What can go wrong when you run R code that you cannot explain line by line?
+    - Why might a course ask you to use only the methods and commands from class, even when AI could suggest others?
+    - What does an AI tool not know about your data, your study area or the question you are asking?
+2. Each group shares one answer with the class, and we discuss it together.
+3. We look at the instruction template and talk through how each of its rules changes what an AI tool gives you.
 
-**Index card:** one part of the policy you would like clarified, and one situation where you are still not sure whether AI use is allowed.
+**Index card:** one way you plan to use AI in this course, one risk of using code you did not write, and one question you still have about AI in this course.
 
 ## Monday, January 11: Kwan and Schwanen Discussion {#jan-11}
 
