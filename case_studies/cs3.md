@@ -2,7 +2,7 @@
 
 ### Format
 
-- In class on Wednesday, March 31.
+- In class on Monday, March 29.
 - Closed book and handwritten. You will not write any code.
 - Eight questions, each worth 2 points.
 - Most questions give you R output and maps from a dataset you have not seen before and ask you to interpret them.
