@@ -66,25 +66,26 @@
    "why": "Raster data is a grid of regularly spaced pixels. It fits continuous phenomena like elevation or temperature, which the field view describes."
   },
   {
-   "q": "Of the three vector primitives (point, line, polygon), which is the only one with an area?",
+   "q": "\"Home values are highest in tracts near downtown Raleigh\" is...",
    "options": [
-    "Point",
-    "Line",
-    "Polygon"
-   ],
-   "answer": 2,
-   "why": "A polygon closes on itself: three or more points where the first and last coordinate pair are the same."
-  },
-  {
-   "q": "A shapefile is actually...",
-   "options": [
-    "a single .shp file",
-    "a set of files, such as .shp, .shx, .dbf and .prj",
-    "a raster format",
-    "an open standard from the Open Geospatial Consortium"
+    "a spatial process",
+    "a spatial pattern",
+    "a confounding factor",
+    "a coordinate system"
    ],
    "answer": 1,
-   "why": "The geometry, index, attribute table and projection live in separate files that must travel together. GeoPackage is the open, single-file alternative."
+   "why": "It describes where high and low values are. A process would explain why location produces that outcome, and it has to be hypothesized and tested."
+  },
+  {
+   "q": "Observations are independent when...",
+   "options": [
+    "they are all measured in the same units",
+    "knowing the value of one tells you nothing about the value of another",
+    "they come from the same dataset",
+    "they are located close together"
+   ],
+   "answer": 1,
+   "why": "Spatial data usually break this assumption: nearby places tend to have similar values, so each observation partly repeats what its neighbors already tell us."
   },
   {
    "q": "A raster with 1 m pixels compared to one with 30 m pixels has...",
