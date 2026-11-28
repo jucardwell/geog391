@@ -6,7 +6,7 @@ data behind "This week" are always rebuilt from the CSV files. Nothing here
 needs to be edited by hand.
 
 Outputs (all git-ignored):
-  _generated/*.md    raw HTML blocks included by index.qmd and case_studies.qmd
+  _generated/*.md    raw HTML blocks included by course_information.qmd, index.qmd (This Week) and case_studies.qmd
   assets/course.js   window.COURSE, read by assets/site.js in the browser
 """
 
