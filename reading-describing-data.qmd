@@ -1,7 +1,5 @@
 ---
 title: "Describing Data"
-author: "Julia Cardwell"
-date: "November 2026"
 reading: describing-data
 ---
 

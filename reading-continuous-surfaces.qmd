@@ -1,6 +1,5 @@
 ---
 title: "Continuous Surfaces"
-author: "Julia Cardwell"
 reading: continuous-surfaces
 ---
 Some phenomena are spatially continuous, meaning they are present at every location rather than confined to discrete points. In many cases, however, data about these continuous variables are only collected at discrete locations (i.e. weather monitoring stations, stream gauges, sample sites). This is called geostatistical data, and it is the final type of data we will work with.

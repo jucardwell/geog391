@@ -1,6 +1,5 @@
 ---
 title: "Spatial Modeling"
-author: "Julia Cardwell"
 reading: spatial-modeling
 ---
 ## Areal Data and Marked Point Patterns

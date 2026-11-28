@@ -1,7 +1,5 @@
 ---
 title: "Sampling and Estimation"
-author: "Julia Cardwell"
-date: "November 2026"
 reading: sampling-and-estimation
 ---
 
