@@ -11,7 +11,7 @@ TUT = [("intro_to_R", "basic_R"), ("intro_descriptive_statistics", "describing_d
        ("autocorrelation_tutorial", "autocorrelation"), ("spatial_modeling_tutorial", "regression"),
        ("GWR tutorial", "gwr"), ("clustering tutorial", "clustering"),
        ("continuous_surfaces_tutorial", "continuous_surfaces")]
-FRIENDLY = {"basic_R": "Class contract and AI policy (20 min); intro to R tutorial in pairs (30 min)", "describing_data": "Partner tutorial: county vs. tract", "tmap": "Partner tutorial: equal interval vs. quantile",
+FRIENDLY = {"basic_R": "Partner tutorial: intro to R and RStudio", "describing_data": "Partner tutorial: county vs. tract", "tmap": "Partner tutorial: equal interval vs. quantile",
             "describing_spatial_data": "Partner tutorial: mean centers of Covid", "probability": "Partner tutorial: binomial vs. normal (Charlotte bad-air days)",
             "estimation_sampling": "Partner tutorial: physical vs. mental health", "ppa": "Partner tutorial: early vs. late crime",
             "regression": "Partner tutorial: lag vs. error", "gwr": "Partner tutorial: urban vs. rural",
@@ -60,8 +60,11 @@ def main(src):
         in_class = r["in_class"].replace("In-class, closed book", "In class, closed book")
         if in_class.startswith("Partner tutorial"):
             pass
-        elif tut in FRIENDLY:
+        elif tut in FRIENDLY and not re.search(r"part \d", in_class):
             in_class = FRIENDLY[tut]
+        elif tut in FRIENDLY:
+            m = re.search(r"part (\d)(?::\s*([^(]*))?", in_class)
+            in_class = f"Partner tutorial, part {m.group(1)}" + (f": {m.group(2).strip()}" if m.group(2) else "")
         elif tut:
             in_class = re.sub(r"^\S+_tutorial|^New \w+ tutorial", "Partner tutorial", in_class)
         in_class = in_class.replace(" (A/B)", "")

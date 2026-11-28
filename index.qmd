@@ -117,7 +117,7 @@ By the end of the course, students will:
 
 ## Course Philosophy
 
-In a rapidly changing educational landscape, our time in class is becoming increasingly valuable. I strongly believe that in-class peer engagement, real-time critical thinking and real-world application of course concepts are the strongest facilitators of learning right now. This class is built around that belief, so in-class work makes up 65% of your grade.
+In a rapidly changing educational landscape, our time in class is becoming increasingly valuable. I strongly believe that in-class peer engagement, real-time critical thinking and real-world application of course concepts are the strongest facilitators of learning right now. This class is built around that belief, so in-class work makes up 70% of your grade.
 
 [Student agency and co-creation paragraph, carried over from the fall courses.]
 
@@ -130,11 +130,13 @@ AI is not used during class. The rest of the policy is written together on Frida
 ```{=html}
 <table class="grade-table"><tbody>
 <tr><td><b>In-class activities and partner tutorials</b><br><span class="muted">Nearly every class, graded on meaningful effort. Three misses allowed.</span></td><td>40%</td></tr>
-<tr><td><b>Case studies (4)</b><br><span class="muted">6.25% each. Closed book and handwritten, with a prep day before each one.</span></td><td>25%</td></tr>
-<tr><td><b>Final project</b><br><span class="muted">Pairs compare two formerly redlined cities, presented in the exam slot.</span></td><td>20%</td></tr>
-<tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>15%</td></tr>
+<tr><td><b>Case studies (4)</b><br><span class="muted">7.5% each. Closed book and handwritten, with a prep day before each one.</span></td><td>30%</td></tr>
+<tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>20%</td></tr>
+<tr><td><b>Final project</b><br><span class="muted">Pairs compare two formerly redlined cities, presented in the exam slot.</span></td><td>10%</td></tr>
 </tbody></table>
 ```
+
+The final exam is a cumulative case study given in the exam slot. Its grade replaces one of your four case study grades.
 
 Reading quizzes are ungraded.
 
@@ -148,4 +150,4 @@ Reading quizzes are ungraded.
 
 ## Late Work and Absences
 
-Contact me as soon as possible if you will miss a deadline. Without an approved extension, late work loses 10% per day, up to a maximum of 30%. In-class work missed for a University Excused Absence can be made up in office hours within two weeks. You can miss three in-class activities with no effect on your grade.
+Contact me as soon as possible if you will miss a deadline. You can always turn in late work, at any point in the semester. Without an approved extension, it loses 10% per day late, and it never loses more than 30%. In-class work missed for a University Excused Absence can be made up in office hours within two weeks. You can miss three in-class activities with no effect on your grade.
