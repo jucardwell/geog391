@@ -127,6 +127,28 @@
    ],
    "answer": 0,
    "why": "Edge corrections compensate for the part of each search circle that falls outside the study area."
+  },
+  {
+   "q": "A plot of L(d) - d is above the simulation envelope at distances from 2 to 8 km. This means...",
+   "options": [
+    "The pattern is dispersed at 2 to 8 km",
+    "The pattern is clustered at 2 to 8 km",
+    "The pattern is consistent with CSR",
+    "The study window is too small"
+   ],
+   "answer": 1,
+   "why": "Above the envelope means more neighbors within that distance than CSR would produce."
+  },
+  {
+   "q": "Using a whole county as the window for events that can only happen inside its city will tend to make the pattern look...",
+   "options": [
+    "More clustered than it is",
+    "More dispersed than it is",
+    "Exactly random",
+    "Unchanged"
+   ],
+   "answer": 0,
+   "why": "Events are packed into a small part of a large window, so they look clustered even if they are random within the city."
   }
  ]
 }

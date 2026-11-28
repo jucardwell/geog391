@@ -150,6 +150,28 @@
    ],
    "answer": 1,
    "why": "Patterns depend on scale, so pick units that fit the hypothesized process and test whether results hold at, say, block group and tract levels."
+  },
+  {
+   "q": "Why should distance-based methods use a projected coordinate system rather than latitude and longitude?",
+   "options": [
+    "Projected systems have no distortion at all",
+    "Latitude and longitude are angles, so a degree does not cover the same distance everywhere",
+    "R cannot read latitude and longitude",
+    "Projected coordinates are always more accurate"
+   ],
+   "answer": 1,
+   "why": "A degree of longitude covers about 69 miles at the equator but only about 56 in North Carolina. Projected systems measure x and y in distance units."
+  },
+  {
+   "q": "A researcher uses ACS median household income for census tracts. These data are...",
+   "options": [
+    "Primary and individual",
+    "Primary and aggregated",
+    "Secondary and aggregated",
+    "Secondary and individual"
+   ],
+   "answer": 2,
+   "why": "Someone else (the Census Bureau) collected the data, and it is summarized for areal units."
   }
  ]
 }

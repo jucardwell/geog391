@@ -128,6 +128,28 @@
    ],
    "answer": 1,
    "why": "The error model puts the spatial structure in the error term, representing unobserved processes: first-order structure."
+  },
+  {
+   "q": "With row-standardized weights, a county's spatial lag of income is...",
+   "options": [
+    "Its own income",
+    "The sum of its neighbors' incomes",
+    "The average income of its neighbors",
+    "Its income minus the state mean"
+   ],
+   "answer": 2,
+   "why": "Each neighbor's weight is 1 divided by the number of neighbors, so the lag is the neighbors' average."
+  },
+  {
+   "q": "A spatial lag model has a positive, significant rho. This suggests...",
+   "options": [
+    "Residuals are independent",
+    "A place's outcome depends on its neighbors' outcomes",
+    "The model should drop all covariates",
+    "There is no spatial autocorrelation"
+   ],
+   "answer": 1,
+   "why": "Rho measures spillover from neighbors' values of the dependent variable."
   }
  ]
 }

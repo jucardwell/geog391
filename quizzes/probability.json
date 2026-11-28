@@ -130,6 +130,28 @@
    ],
    "answer": 1,
    "why": "Geographers often treat the observed arrangement as one outcome of a stochastic process, so they ask whether it reflects a systematic process or chance."
+  },
+  {
+   "q": "Which of these is NOT an assumption of the binomial distribution?",
+   "options": [
+    "A fixed number of trials",
+    "Two possible outcomes per trial",
+    "The same probability of success on every trial",
+    "Values that follow a bell-shaped curve"
+   ],
+   "answer": 3,
+   "why": "The binomial assumes fixed n, two outcomes, constant p and independent trials. A bell shape describes the normal distribution."
+  },
+  {
+   "q": "Annual rainfall is normal with a mean of 46 inches and a standard deviation of 6. What is the z-score of a 36-inch year?",
+   "options": [
+    "-1.67",
+    "-10",
+    "1.67",
+    "-0.6"
+   ],
+   "answer": 0,
+   "why": "z = (36 - 46) / 6 = -1.67, so the year is 1.67 standard deviations below the mean."
   }
  ]
 }

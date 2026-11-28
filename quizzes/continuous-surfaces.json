@@ -131,6 +131,28 @@
    ],
    "answer": 1,
    "why": "Covariates move beyond proximity alone by bringing in factors that shape the surface, such as elevation, land cover or soil."
+  },
+  {
+   "q": "What does a Thiessen polygon surface predict at an unsampled location?",
+   "options": [
+    "The average of all sample points",
+    "The value of the nearest sample point",
+    "A weighted average of nearby points",
+    "A kriging prediction"
+   ],
+   "answer": 1,
+   "why": "Each location gets the value of the sample point whose polygon it falls in, which is its nearest point."
+  },
+  {
+   "q": "In leave-one-out cross-validation, a lower RMSE means...",
+   "options": [
+    "A smoother surface",
+    "More sample points",
+    "Smaller typical prediction errors",
+    "A larger nugget"
+   ],
+   "answer": 2,
+   "why": "RMSE summarizes the errors from predicting each left-out point, in the variable's units."
   }
  ]
 }
