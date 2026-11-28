@@ -1,7 +1,5 @@
 ---
 title: "Introduction to Space"
-author: "Julia Cardwell"
-date: "March 2026"
 reading: introduction-to-space
 ---
 A common headache in classical statistics is the \'[spatial problem](https://courses.ems.psu.edu/geog586/node/641)\': the fact that spatial data inherently violate the fundamental assumption of independent observations. Rather than treating this as a problem, **Quantitative Methods in Geography** focus on leveraging the unique characteristics of spatial data to extract more information from data with a locational component. This chapter conceptually introduces the unique components of spatial data, which will set you up to learn how to use these components to gain deeper insights from this type of data.

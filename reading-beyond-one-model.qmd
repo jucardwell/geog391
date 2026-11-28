@@ -1,7 +1,5 @@
 ---
 title: "Beyond One Model: GWR and Clustering"
-author: "Julia Cardwell"
-date: "November 2026"
 reading: beyond-one-model
 ---
 

@@ -1,7 +1,5 @@
 ---
 title: "Describing Spatial Data"
-author: "Julia Cardwell"
-date: "November 2026"
 reading: describing-spatial-data
 ---
 

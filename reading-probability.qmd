@@ -1,7 +1,5 @@
 ---
 title: "Probability in Geography"
-author: "Julia Cardwell"
-date: "May 2026"
 reading: probability
 ---
 ## Probability in Quantitative Methods in Geography

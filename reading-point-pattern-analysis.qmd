@@ -1,7 +1,5 @@
 ---
 title: "Point Pattern Analysis"
-author: "Julia Cardwell"
-date: "March 2026"
 reading: point-pattern-analysis
 ---
 

@@ -67,17 +67,24 @@
     var groups = [];
     function item(when, body) { return '<li><span class="wl-when">' + esc(when) + '</span><span class="wl-what">' + body + '</span></li>'; }
 
+    // Readings box is always shown. With no reading this week, it names the next one.
     var read = [];
-    wrows.forEach(function (r) {
+    function readingItems(r, when) {
       (r.readings || []).forEach(function (it) {
         var t = esc(it.title) + (it.section ? ', ' + esc(it.section) : '');
         var body = it.href ? '<a href="' + esc(it.href) + '">' + t + '</a>'
           : !it.slug ? t : '<a href="readings.html">' + t + '</a>' + (it.soon ? ' <span class="muted">(coming soon)</span>' : '');
         if (it.slug && it.href && C.quizzes[it.slug]) body += '<a href="' + esc(it.href) + '#reading-quiz">Reading quiz</a>';
-        read.push(item(r.label, body));
+        read.push(item(when, body));
       });
-    });
-    if (read.length) groups.push(['Read Before Class', read]);
+    }
+    wrows.forEach(function (r) { readingItems(r, 'Before ' + r.label); });
+    if (!read.length) {
+      read.push('<li><span class="wl-when"></span><span class="wl-what">No reading this week.</span></li>');
+      var nextRead = rows.filter(function (r) { return r.date > friIso && (r.readings || []).length; })[0];
+      if (nextRead) readingItems(nextRead, 'Before ' + nextRead.label);
+    }
+    groups.push(['Readings', read]);
 
     var tut = [];
     wrows.forEach(function (r) {

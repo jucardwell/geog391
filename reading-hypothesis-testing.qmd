@@ -1,7 +1,5 @@
 ---
 title: "Hypothesis Testing"
-author: "Julia Cardwell"
-date: "November 2026"
 reading: hypothesis-testing
 ---
 
