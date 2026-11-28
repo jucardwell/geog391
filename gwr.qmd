@@ -1,0 +1,287 @@
+---
+title: "Geographically Weighted Regression"
+css: styles/tutorial.css
+---
+
+```{=html}
+<style>
+:root {
+  --t-ink: #242211;
+  --t-title: #6C6606;
+  --t-rule: #C5C184;
+  --t-link: #635D04;
+  --t-plan-bg: #F6F5DB;
+  --t-plan-edge: #7C7402;
+  --t-why-bg: #F5F1FD;
+  --t-why-edge: #966CD7;
+  --t-read-bg: #F8F8EC;
+  --t-read-edge: #ADA864;
+  --t-a-bg: #F2F1CE;
+  --t-b-bg: #F1EBFE;
+  --t-deliver-bg: #EBE3FD;
+  --t-deliver-edge: #6B46A0;
+  --t-code-bg: #F8F7F0;
+  --t-code-edge: #918A21;
+  --t-key-edge: #8156C0;
+  --t-button: #5D5808;
+}
+</style>
+```
+
+```{r setup, include = FALSE}
+library(tidyverse)
+library(sf)
+library(tmap)
+library(GWmodel)
+
+#course data (read once for the whole page)
+county_covid <- st_read("https://drive.google.com/uc?export=download&id=15njmLhQMvg4KNpFthR0XyS1LD3reotus", quiet = TRUE) |>
+  st_transform(2264) |>
+  mutate(workplace_drop = -workplace_change)
+rurality <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson", quiet = TRUE) |>
+  st_drop_geometry()
+nc_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson", quiet = TRUE) |>
+  left_join(rurality, by = "GEOID") |>
+  st_transform(32119) |>
+  mutate(home_value = med_house_val / 1000) |>
+  drop_na(home_value, pc_bach)
+
+#numbers quoted in the text below come from here, so they stay right if the data changes
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
+ols_key <- lm(workplace_drop ~ pct_bachelors, data = county_covid)
+bw_key <- bw.gwr(workplace_drop ~ pct_bachelors, data = county_covid, approach = "AICc",
+                 kernel = "bisquare", adaptive = TRUE)
+gwr_key <- gwr.basic(workplace_drop ~ pct_bachelors, data = county_covid, bw = bw_key,
+                     kernel = "bisquare", adaptive = TRUE)
+sdf_key <- gwr_key$SDF
+aicc_ols <- function(m) {
+  k <- length(coef(m)) + 1
+  n <- nobs(m)
+  AIC(m) + 2 * k * (k + 1) / (n - k - 1)
+}
+```
+
+## Part 1: Walkthrough {#walkthrough}
+
+Run each chunk in your own .Rmd. You will reuse this code in Part 2.
+
+### Step 1: Load the Data and Fit the Global Model
+
+::: {.why}
+We'll return to the `r nrow(county_covid)` North Carolina counties from the Regression tutorial. `pct_bachelors` is the percent of adults with a bachelor's degree, from the [American Community Survey](https://www.census.gov/programs-surveys/acs.html), and `workplace_drop` is the drop in visits to workplaces from March to May 2020, from the [Google COVID-19 Community Mobility Reports](https://www.google.com/covid19/mobility/). OLS is a **global** model: it fits one slope for the whole state. In the Regression tutorial its residuals were spatially autocorrelated, which is one sign the relationship may not be the same everywhere.
+:::
+
+```{r, eval = FALSE}
+#load libraries
+library(tidyverse)
+library(sf)
+library(tmap)
+library(GWmodel)
+
+#county education and mobility, projected to NC State Plane (feet)
+county_covid <- st_read("https://drive.google.com/uc?export=download&id=15njmLhQMvg4KNpFthR0XyS1LD3reotus") |>
+  st_transform(2264) |>
+  mutate(workplace_drop = -workplace_change)
+```
+
+```{r}
+ols_model <- lm(workplace_drop ~ pct_bachelors, data = county_covid)
+summary(ols_model)
+```
+
+The global slope is `r fmt(coef(ols_key)[2])`: each additional percentage point of college graduates goes with a `r fmt(coef(ols_key)[2])` point larger drop in workplace visits, everywhere in the state.
+
+### Step 2: Choose the Bandwidth
+
+::: {.why}
+GWR fits a separate regression at every county, using nearby counties weighted by distance. The **bisquare kernel** gives the closest counties the most weight and counties beyond the bandwidth no weight. With `adaptive = TRUE`, the bandwidth is a number of nearest counties rather than a distance. `bw.gwr()` tries many bandwidths and keeps the one with the lowest AICc.
+:::
+
+```{r}
+gwr_bw <- bw.gwr(workplace_drop ~ pct_bachelors, data = county_covid,
+                 approach = "AICc", kernel = "bisquare", adaptive = TRUE)
+gwr_bw
+```
+
+Each local regression uses the `r bw_key` nearest counties.
+
+### Step 3: Fit the GWR
+
+::: {.why}
+`gwr.basic()` fits the local regressions. In the printed output, the **Summary of GWR coefficient estimates** gives the minimum, quartiles and maximum of the local slopes, and the **Diagnostic information** gives the GWR's AICc and R-squared. Compare those with the single OLS slope, and with the OLS AICc printed under **Extra Diagnostic information** in the global regression part of the output. A GWR AICc lower than the OLS AICc by more than about 3 means letting the slope vary improves the model. R-squared almost always rises in a GWR, so use AICc to compare.
+:::
+
+```{r}
+gwr_model <- gwr.basic(workplace_drop ~ pct_bachelors, data = county_covid,
+                       bw = gwr_bw, kernel = "bisquare", adaptive = TRUE)
+gwr_model
+
+```
+
+The local slopes run from `r fmt(min(sdf_key$pct_bachelors))` to `r fmt(max(sdf_key$pct_bachelors))`, with a median of `r fmt(median(sdf_key$pct_bachelors))`, around the single OLS slope of `r fmt(coef(ols_key)[2])`. The AICc falls from `r fmt(aicc_ols(ols_key), 1)` for OLS to `r fmt(gwr_key$GW.diagnostic$AICc, 1)` for GWR, so letting the slope vary improves the model.
+
+### Step 4: Map the Local Coefficients
+
+::: {.why}
+`gwr_model$SDF` holds one row per county with its local coefficient (`pct_bachelors`), its t-value (`pct_bachelors_TV`) and its local R-squared (`Local_R2`). A t-value beyond ±1.96 marks a local slope that is significant at about the 0.05 level. A test is run at every county, so a few counties will pass by chance. Setting the slopes that are not significant to `NA` shows those counties in gray, with their own legend entry.
+:::
+
+```{r, fig.alt = "Map of the local GWR slope for percent with a bachelor's degree by North Carolina county, in purple classes with a legend. The slope is strongest in the northern mountains, such as Watauga, Caldwell, Ashe and Avery, and across the southern Piedmont and Sandhills, and weakest along the northeast coast. Six far western counties, Cherokee, Clay, Macon, Graham, Swain and Jackson, are gray because their slopes are not significant."}
+gwr_results <- gwr_model$SDF |>
+  mutate(slope_if_sig = ifelse(abs(pct_bachelors_TV) > 1.96, pct_bachelors, NA))
+
+tm_shape(gwr_results) +
+  tm_polygons(fill = "slope_if_sig",
+              fill.scale = tm_scale_intervals(style = "pretty", values = "brewer.purples",
+                                              value.na = "grey85", label.na = "Not significant"),
+              fill.legend = tm_legend(title = "Local slope for\npct_bachelors"))
+```
+
+`r sum(abs(sdf_key$pct_bachelors_TV) > 1.96)` of the `r nrow(county_covid)` local slopes are significant. Every local slope is positive, so more college graduates go with a bigger drop in workplace visits everywhere, but the size of that drop per percentage point is about `r fmt(max(sdf_key$pct_bachelors) / min(sdf_key$pct_bachelors), 0)` times larger in the strongest county than in the weakest.
+
+### Step 5: Map the Local R-Squared
+
+::: {.why}
+Local R-squared shows how well the model fits around each county. Low values mark places where `pct_bachelors` explains little and something else drives the drop in workplace visits.
+:::
+
+```{r, fig.alt = "Map of local R-squared from the GWR by North Carolina county, in green classes with a legend. Local R-squared is above 0.9 across most of the Piedmont, including Mecklenburg, Guilford and the Triangle, and lowest in the far western mountains around Cherokee, Clay, Buncombe and Henderson, where it falls below 0.5."}
+tm_shape(gwr_results) +
+  tm_polygons(fill = "Local_R2",
+              fill.scale = tm_scale_intervals(style = "pretty", values = "brewer.greens"),
+              fill.legend = tm_legend(title = "Local R-squared"))
+```
+
+Local R-squared runs from `r fmt(min(sdf_key$Local_R2))` to `r fmt(max(sdf_key$Local_R2))`. The model fits best in the Piedmont and worst in the far western mountains, the same place where the slopes are not significant, so education explains little of the change in workplace visits there.
+
+## Part 2: Partner Practice {#partner-practice}
+
+Both partners model median home value in North Carolina census tracts from the 2019 to 2023 [American Community Survey](https://www.census.gov/programs-surveys/acs.html). `home_value` is the median home value in thousands of dollars, and `pc_bach` is the percent of adults with a bachelor's degree. Tracts are split with the [NC Rural Center](https://www.ncruralcenter.org/) definition in `nc_rural_center`: Partner A uses the `r sum(nc_tracts$nc_rural_center == "Not Rural")` tracts that are not rural, and Partner B uses the `r sum(nc_tracts$nc_rural_center == "Rural")` rural tracts. The data are projected to NC State Plane in meters. Each task tells you in parentheses which walkthrough step to reuse. `bw.gwr()` takes a minute or two on this many tracts.
+
+```{r, eval = FALSE}
+#NC tracts with rurality, projected to NC State Plane (meters) (both partners)
+rurality <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson") |>
+  st_drop_geometry()
+nc_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
+  left_join(rurality, by = "GEOID") |>
+  st_transform(32119) |>
+  mutate(home_value = med_house_val / 1000) |>
+  drop_na(home_value, pc_bach)
+
+#Partner A
+urban_tracts <- nc_tracts |> filter(nc_rural_center == "Not Rural")
+
+#Partner B
+rural_tracts <- nc_tracts |> filter(nc_rural_center == "Rural")
+```
+
+:::: {.partners}
+::: {.partner .partner-a}
+### Partner A: Urban Tracts
+
+1. Fit the OLS model `home_value ~ pc_bach` and write down the slope and R-squared. *(Step 1)*
+2. Choose the bandwidth with `bw.gwr()`. *(Step 2)*
+3. Fit the GWR and write down the minimum, median and maximum local slope, the GWR AICc and the OLS AICc. *(Step 3)*
+4. Map the local slopes with the tracts that are not significant in gray, and count the tracts with a significant slope. *(Step 4)*
+
+When you finish, bring your numbers and your map to Part 3.
+:::
+
+::: {.partner .partner-b}
+### Partner B: Rural Tracts
+
+1. Fit the OLS model `home_value ~ pc_bach` and write down the slope and R-squared. *(Step 1)*
+2. Choose the bandwidth with `bw.gwr()`. *(Step 2)*
+3. Fit the GWR and write down the minimum, median and maximum local slope, the GWR AICc and the OLS AICc. *(Step 3)*
+4. Map the local slopes with the tracts that are not significant in gray, and count the tracts with a significant slope. *(Step 4)*
+
+When you finish, bring your numbers and your map to Part 3.
+:::
+::::
+
+## Part 3: Together {#together}
+
+1. Fill in the table.
+2. Compare the two OLS slopes. Would one statewide OLS model describe urban and rural tracts equally well?
+3. Compare the range of local slopes within each group. Is one regression enough for all of North Carolina?
+
+| Tracts | OLS slope | OLS R-squared | Bandwidth (tracts) | Local slope (min, median, max) | AICc (OLS, GWR) | Tracts with a significant slope |
+|---|---|---|---|---|---|---|
+| Urban (Partner A) | | | | | | |
+| Rural (Partner B) | | | | | | |
+
+::: {.deliver}
+Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences answering item 3, naming one place where the local slope is much higher or lower than the OLS slope.
+:::
+
+## Answer Key {#answer-key .answer-key}
+
+```{r key-values, include = FALSE}
+fit_group <- function(grp) {
+  d <- nc_tracts |> filter(nc_rural_center == grp)
+  ols <- lm(home_value ~ pc_bach, data = d)
+  bw <- bw.gwr(home_value ~ pc_bach, data = d, approach = "AICc", kernel = "bisquare", adaptive = TRUE)
+  g <- gwr.basic(home_value ~ pc_bach, data = d, bw = bw, kernel = "bisquare", adaptive = TRUE)
+  list(n = nrow(d), tract_name = d$tract_name, ols = ols, bw = bw, g = g, sdf = g$SDF,
+       q = quantile(g$SDF$pc_bach, c(0, 0.5, 1)), aicc_gwr = g$GW.diagnostic$AICc,
+       aicc_ols = aicc_ols(ols), nsig = sum(abs(g$SDF$pc_bach_TV) > 1.96))
+}
+ka <- fit_group("Not Rural")
+kb <- fit_group("Rural")
+top_county <- function(k) {
+  k$sdf |> st_drop_geometry() |> mutate(county = str_extract(k$tract_name, "[A-Za-z ]+ County")) |>
+    group_by(county) |> filter(n() >= 5) |> summarize(m = median(pc_bach)) |>
+    slice_max(m, n = 1) |> pull(county) |> str_trim()
+}
+row_txt <- function(k) paste(fmt(coef(k$ols)[2]), fmt(summary(k$ols)$r.squared), k$bw,
+                             paste(fmt(k$q), collapse = ", "),
+                             paste(fmt(k$aicc_ols, 1), fmt(k$aicc_gwr, 1), sep = ", "),
+                             paste0(k$nsig, " of ", k$n), sep = " | ")
+```
+
+| Tracts | OLS slope | OLS R-squared | Bandwidth (tracts) | Local slope (min, median, max) | AICc (OLS, GWR) | Tracts with a significant slope |
+|---|---|---|---|---|---|---|
+| Urban | `r row_txt(ka)` |
+| Rural | `r row_txt(kb)` |
+
+In both groups, each local regression uses about `r ka$bw` to `r kb$bw` nearby tracts. Each additional percentage point of adults with a bachelor's degree goes with about \$`r fmt(1000 * coef(ka$ols)[2], 0)` more in median home value in urban tracts and \$`r fmt(1000 * coef(kb$ols)[2], 0)` more in rural tracts.
+
+A good card says something like this. The two OLS slopes are close, so splitting the state into urban and rural tracts barely changes the global answer. Within each group, though, the local slopes range widely, from `r fmt(ka$q[1])` to `r fmt(ka$q[3])` in urban tracts and from `r fmt(kb$q[1])` to `r fmt(kb$q[3])` in rural tracts, and the AICc falls by about `r fmt(ka$aicc_ols - ka$aicc_gwr, 0)` (urban) and `r fmt(kb$aicc_ols - kb$aicc_gwr, 0)` (rural) when the slope can vary. So one regression is not enough for North Carolina: the link between education and home values changes from place to place, not only between urban and rural areas. The urban county with the highest median local slope is `r top_county(ka)`, and the rural county with the highest is `r top_county(kb)`. Local slopes come from overlapping neighborhoods and many tests, so the map shows where to look more closely, not a separate cause in each tract.
+
+```{r, eval = FALSE}
+rurality <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson") |>
+  st_drop_geometry()
+nc_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
+  left_join(rurality, by = "GEOID") |>
+  st_transform(32119) |>
+  mutate(home_value = med_house_val / 1000) |>
+  drop_na(home_value, pc_bach)
+
+#### Partner A: urban tracts (Partner B: use nc_rural_center == "Rural") ####
+urban_tracts <- nc_tracts |> filter(nc_rural_center == "Not Rural")
+
+#1: OLS
+urban_ols <- lm(home_value ~ pc_bach, data = urban_tracts)
+summary(urban_ols)
+
+#2: bandwidth
+urban_bw <- bw.gwr(home_value ~ pc_bach, data = urban_tracts,
+                   approach = "AICc", kernel = "bisquare", adaptive = TRUE)
+urban_bw
+
+#3: GWR (the OLS AICc is in the global regression part of the output)
+urban_gwr <- gwr.basic(home_value ~ pc_bach, data = urban_tracts,
+                       bw = urban_bw, kernel = "bisquare", adaptive = TRUE)
+urban_gwr
+
+#4: map the local slopes, with the tracts that are not significant in gray
+urban_results <- urban_gwr$SDF |>
+  mutate(slope_if_sig = ifelse(abs(pc_bach_TV) > 1.96, pc_bach, NA))
+sum(!is.na(urban_results$slope_if_sig))
+
+tm_shape(urban_results) +
+  tm_polygons(fill = "slope_if_sig", col_alpha = 0,
+              fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.purples",
+                                              value.na = "grey85", label.na = "Not significant"),
+              fill.legend = tm_legend(title = "Local slope for\npc_bach"))
+```
