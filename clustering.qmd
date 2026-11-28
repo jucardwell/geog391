@@ -1,0 +1,343 @@
+---
+title: "Geodemographic Clustering"
+css: styles/tutorial.css
+---
+
+```{=html}
+<style>
+:root {
+  --t-ink: #2E1D15;
+  --t-title: #9E4500;
+  --t-rule: #E9AF91;
+  --t-link: #913F04;
+  --t-plan-bg: #FFF0E9;
+  --t-plan-edge: #B45004;
+  --t-why-bg: #EBF5FE;
+  --t-why-edge: #008CDD;
+  --t-read-bg: #FDF5F0;
+  --t-read-edge: #D39373;
+  --t-a-bg: #FEEAE0;
+  --t-b-bg: #E3F0FD;
+  --t-deliver-bg: #D5EBFF;
+  --t-deliver-edge: #02629C;
+  --t-code-bg: #FDF5F1;
+  --t-code-edge: #C06E41;
+  --t-key-edge: #0877BB;
+  --t-button: #883C04;
+}
+</style>
+```
+
+```{r setup, include = FALSE}
+library(tidyverse)
+library(sf)
+library(tmap)
+
+#course data (read once for the whole page)
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX", quiet = TRUE) |>
+  st_transform(2264)
+meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson", quiet = TRUE) |>
+  filter(COUNTYFP == "119", total_pop > 200) |>
+  drop_na(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size)
+
+#numbers quoted in the text below come from here, so they stay right if the data changes
+fmt <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ",")
+county_vars <- c("med_hh_inc", "pct_bach", "median_age", "pct_renter")
+z_key <- scale(st_drop_geometry(nc_counties)[, county_vars])
+set.seed(391)
+wss_key <- map_dbl(1:8, function(k) kmeans(z_key, centers = k, nstart = 25)$tot.withinss)
+set.seed(391)
+km_key <- kmeans(z_key, centers = 4, nstart = 25)
+```
+
+## Part 1: Walkthrough {#walkthrough}
+
+Run each chunk in your own .Rmd. You will reuse this code in Part 2.
+
+### Step 1: Load the Data and Choose the Variables
+
+::: {.why}
+We'll group North Carolina's `r nrow(nc_counties)` counties into types using four variables from the 2019 to 2023 [American Community Survey](https://www.census.gov/programs-surveys/acs.html): `med_hh_inc` (median household income in dollars), `pct_bach` (percent of adults with a bachelor's degree), `median_age` (median age in years) and `pct_renter` (percent of households that rent). K-means uses only the variables you give it, so the clusters can only describe income, education, age and renting.
+:::
+
+```{r, eval = FALSE}
+#load libraries
+library(tidyverse)
+library(sf)
+library(tmap)
+
+#NC counties, projected to NC State Plane (feet)
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX") |>
+  st_transform(2264)
+```
+
+```{r}
+county_vars <- c("med_hh_inc", "pct_bach", "median_age", "pct_renter")
+
+#keep only the clustering variables, without the geometry
+county_data <- nc_counties |>
+  st_drop_geometry() |>
+  select(all_of(county_vars))
+
+summary(county_data)
+```
+
+### Step 2: Standardize the Variables
+
+::: {.why}
+K-means measures distance in attribute space. Income is in tens of thousands of dollars and the other variables are in percents or years, so without standardizing, income would decide almost every distance. `scale()` turns each column into z-scores with a mean of 0 and a standard deviation of 1.
+:::
+
+```{r}
+county_z <- scale(county_data)
+
+#each column now has a mean of 0 and a standard deviation of 1
+round(colMeans(county_z), 2)
+round(apply(county_z, 2, sd), 2)
+```
+
+### Step 3: Choose k with an Elbow Plot
+
+::: {.why}
+`kmeans()` starts from random centers, so `set.seed()` makes the result repeatable and `nstart = 25` keeps the best of 25 random starts. `tot.withinss` is the total within-cluster sum of squares: how far places are from their own cluster's center. It always falls as k rises. The elbow is the k after which adding a cluster stops reducing it by much.
+:::
+
+```{r, fig.alt = "Elbow plot of total within-cluster sum of squares against the number of clusters from 1 to 8 for North Carolina counties. The line drops steeply from k = 1 to k = 3 and flattens after about k = 4."}
+set.seed(391)
+county_wss <- map_dbl(1:8, function(k) kmeans(county_z, centers = k, nstart = 25)$tot.withinss)
+
+elbow <- tibble(k = 1:8, wss = county_wss)
+
+ggplot(elbow, aes(x = k, y = wss)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 1:8) +
+  labs(x = "Number of clusters (k)", y = "Total within-cluster sum of squares")
+```
+
+The total within-cluster sum of squares falls from `r fmt(wss_key[1])` with one cluster to `r fmt(wss_key[3])` with three and `r fmt(wss_key[4])` with four. After four, each added cluster removes less, so we use k = 4.
+
+### Step 4: Run K-Means and Profile the Clusters
+
+::: {.why}
+`$cluster` holds each county's cluster number. The numbers are only labels. The profile table gives each cluster's average on the original (not standardized) variables, which is what you use to name the clusters.
+:::
+
+```{r}
+set.seed(391)
+county_km <- kmeans(county_z, centers = 4, nstart = 25)
+
+nc_counties <- nc_counties |> mutate(cluster = factor(county_km$cluster))
+
+nc_counties |>
+  st_drop_geometry() |>
+  group_by(cluster) |>
+  summarize(counties = n(), across(all_of(county_vars), mean))
+```
+
+```{r, include = FALSE}
+prof_key <- nc_counties |> st_drop_geometry() |> group_by(cluster) |>
+  summarize(counties = n(), across(all_of(county_vars), mean))
+```
+
+| Cluster | Counties | Name | Why |
+|---|---|---|---|
+| 1 | `r prof_key$counties[1]` | Younger Working Counties | Lower income (about \$`r fmt(prof_key$med_hh_inc[1], 0)`), few degrees, younger than clusters 3 and 4 |
+| 2 | `r prof_key$counties[2]` | Metro and College Counties | Most degrees (`r fmt(prof_key$pct_bach[2])`%), youngest, most renters |
+| 3 | `r prof_key$counties[3]` | Older Rural Counties | Lowest income, oldest (median age `r fmt(prof_key$median_age[3])`) |
+| 4 | `r prof_key$counties[4]` | Suburban and Resort Counties | Highest income (about \$`r fmt(prof_key$med_hh_inc[4], 0)`), older, fewest renters |
+
+### Step 5: Map the Clusters
+
+::: {.why}
+Add the names as a new column and give each one a fixed color, with a legend so the map can be read without relying on color alone. K-means never sees location, so any geographic pattern on the map comes from the data.
+:::
+
+```{r, fig.alt = "Map of North Carolina counties in four named k-means clusters, with a legend. Metro and College Counties are Wake, Durham, Orange, Mecklenburg, Guilford, Forsyth, Buncombe, Watauga, Pitt and New Hanover. Suburban and Resort Counties ring Charlotte and Raleigh and include the coast at Dare, Carteret, Pender and Brunswick. Older Rural Counties cover most of the mountains and the northeast. Younger Working Counties run through the eastern and southern Coastal Plain and the Piedmont, including Cumberland, Onslow and Robeson."}
+cluster_names <- c("1" = "Younger Working Counties", "2" = "Metro and College Counties",
+                   "3" = "Older Rural Counties", "4" = "Suburban and Resort Counties")
+
+cluster_colors <- c("Younger Working Counties" = "#E69F00", "Metro and College Counties" = "#56B4E9",
+                    "Older Rural Counties" = "#009E73", "Suburban and Resort Counties" = "#CC79A7")
+
+nc_counties <- nc_counties |> mutate(cluster_name = cluster_names[as.character(cluster)])
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "cluster_name",
+              fill.scale = tm_scale_categorical(values = cluster_colors),
+              fill.legend = tm_legend(title = "County type"))
+```
+
+## Part 2: Partner Practice {#partner-practice}
+
+Both partners classify `r nrow(meck_tracts)` census tracts in Mecklenburg County (Charlotte) from the 2019 to 2023 [American Community Survey](https://www.census.gov/programs-surveys/acs.html), using five variables: `pct_renter` (percent of households that rent), `median_age`, `pc_bach` (percent of adults with a bachelor's degree), `pct_no_veh` (percent of households without a vehicle) and `av_hh_size` (average household size). The code below drops tracts with 200 or fewer residents and tracts with missing values. Partner A uses k = 4 and Partner B uses k = 8. Each task tells you in parentheses which walkthrough step to reuse.
+
+```{r, eval = FALSE}
+#Mecklenburg County tracts (both partners)
+meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
+  filter(COUNTYFP == "119", total_pop > 200) |>
+  drop_na(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size)
+
+meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
+```
+
+:::: {.partners}
+::: {.partner .partner-a}
+### Partner A: Four Clusters
+
+1. Keep the five variables and standardize them. *(Steps 1 and 2)*
+2. Make an elbow plot for k = 1 to 10 and write down where you see the elbow. *(Step 3)*
+3. Run `set.seed(391)`, then k-means with k = 4 and `nstart = 25`. Write down `tot.withinss` and the size of the smallest cluster. *(Step 4)*
+4. Make the profile table and give each cluster a short name. *(Step 4)*
+5. Map the named clusters with `values = "brewer.set2"` and a legend. *(Step 5)*
+
+When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names and map to Part 3.
+:::
+
+::: {.partner .partner-b}
+### Partner B: Eight Clusters
+
+1. Keep the five variables and standardize them. *(Steps 1 and 2)*
+2. Make an elbow plot for k = 1 to 10 and write down where you see the elbow. *(Step 3)*
+3. Run `set.seed(391)`, then k-means with k = 8 and `nstart = 25`. Write down `tot.withinss` and the size of the smallest cluster. *(Step 4)*
+4. Make the profile table and give each cluster a short name. *(Step 4)*
+5. Map the named clusters with `values = "brewer.set2"` and a legend. *(Step 5)*
+
+When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names and map to Part 3.
+:::
+::::
+
+## Part 3: Together {#together}
+
+1. Fill in the table.
+2. Put your maps side by side. Which of Partner A's four clusters did Partner B's eight split apart, and which stayed together?
+3. Decide which set of neighborhood types is more useful for a transit agency planning new bus routes, and which is more useful for a short public report on Charlotte's neighborhoods.
+
+| Partner | k | Elbow you saw | tot.withinss | Smallest cluster (tracts) | Cluster names |
+|---|---|---|---|---|---|
+| A | 4 | | | | |
+| B | 8 | | | | |
+
+::: {.deliver}
+Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3, and why.
+:::
+
+## Answer Key {#answer-key .answer-key}
+
+```{r key-values, include = FALSE}
+meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
+meck_z <- scale(st_drop_geometry(meck_tracts)[, meck_vars])
+set.seed(391)
+meck_wss <- map_dbl(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
+set.seed(391); km4 <- kmeans(meck_z, centers = 4, nstart = 25)
+set.seed(391); km8 <- kmeans(meck_z, centers = 8, nstart = 25)
+profile <- function(km) {
+  meck_tracts |> st_drop_geometry() |> mutate(cluster = km$cluster) |>
+    group_by(cluster) |> summarize(tracts = n(), across(all_of(meck_vars), mean))
+}
+p4 <- profile(km4)
+p8 <- profile(km8)
+prow <- function(p, i, name) paste(i, p$tracts[i], name, fmt(p$pct_renter[i]), fmt(p$median_age[i]),
+                                   fmt(p$pc_bach[i]), fmt(p$pct_no_veh[i]), fmt(p$av_hh_size[i], 2), sep = " | ")
+names4 <- c("Family Suburbs", "Renters Without Cars", "Established Owner Neighborhoods", "Young Professional Apartments")
+names8 <- c("Mixed Renter Neighborhoods", "Older Owner Neighborhoods", "Highly Educated Mixed Neighborhoods",
+            "Larger Renter Households", "Young Professional Apartments", "Renters Without Cars",
+            "Affluent Family Suburbs", "Family Suburbs")
+```
+
+The elbow is not sharp. The total within-cluster sum of squares falls from `r fmt(meck_wss[1])` (k = 1) to `r fmt(meck_wss[3])` (k = 3) and `r fmt(meck_wss[4])` (k = 4), then by smaller steps to `r fmt(meck_wss[8])` (k = 8) and `r fmt(meck_wss[10])` (k = 10), so an elbow at 3 or 4 is a reasonable reading.
+
+| Partner | k | tot.withinss | Smallest cluster (tracts) | Share of variation between clusters |
+|---|---|---|---|---|
+| A | 4 | `r fmt(km4$tot.withinss)` | `r min(km4$size)` | `r fmt(100 * km4$betweenss / km4$totss)`% |
+| B | 8 | `r fmt(km8$tot.withinss)` | `r min(km8$size)` | `r fmt(100 * km8$betweenss / km8$totss)`% |
+
+The names below are examples. Any short name that matches the profile is fine.
+
+**Partner A (k = 4)**
+
+| Cluster | Tracts | Example name | % renter | Median age | % bachelor's | % no vehicle | Household size |
+|---|---|---|---|---|---|---|---|
+| `r prow(p4, 1, names4[1])` |
+| `r prow(p4, 2, names4[2])` |
+| `r prow(p4, 3, names4[3])` |
+| `r prow(p4, 4, names4[4])` |
+
+**Partner B (k = 8)**
+
+| Cluster | Tracts | Example name | % renter | Median age | % bachelor's | % no vehicle | Household size |
+|---|---|---|---|---|---|---|---|
+| `r prow(p8, 1, names8[1])` |
+| `r prow(p8, 2, names8[2])` |
+| `r prow(p8, 3, names8[3])` |
+| `r prow(p8, 4, names8[4])` |
+| `r prow(p8, 5, names8[5])` |
+| `r prow(p8, 6, names8[6])` |
+| `r prow(p8, 7, names8[7])` |
+| `r prow(p8, 8, names8[8])` |
+
+A good card says something like this. With k = 8, the renters without cars become their own small cluster of `r min(km8$size)` tracts, and the young professional apartments near Uptown separate from mixed renter neighborhoods, so k = 8 is more useful for a transit agency, which needs to find the tracts where many households have no car. The owner neighborhoods also split into older and family suburbs. With k = 4, each type is larger and easier to describe, so k = 4 is more useful for a short public report. More clusters always lower `tot.withinss`, so the choice depends on the purpose, not on the number alone.
+
+```{r, eval = FALSE}
+meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
+  filter(COUNTYFP == "119", total_pop > 200) |>
+  drop_na(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size)
+
+meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
+
+#1: keep the five variables and standardize them
+meck_z <- meck_tracts |>
+  st_drop_geometry() |>
+  select(all_of(meck_vars)) |>
+  scale()
+
+#2: elbow plot for k = 1 to 10
+set.seed(391)
+meck_wss <- map_dbl(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
+ggplot(tibble(k = 1:10, wss = meck_wss), aes(x = k, y = wss)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 1:10) +
+  labs(x = "Number of clusters (k)", y = "Total within-cluster sum of squares")
+
+#### Partner A: k = 4 (Partner B: change centers to 8 and use the eight names) ####
+#3: k-means
+set.seed(391)
+meck_km <- kmeans(meck_z, centers = 4, nstart = 25)
+meck_km$tot.withinss
+min(meck_km$size)
+
+#4: profile table
+meck_tracts <- meck_tracts |> mutate(cluster = factor(meck_km$cluster))
+meck_tracts |>
+  st_drop_geometry() |>
+  group_by(cluster) |>
+  summarize(tracts = n(), across(all_of(meck_vars), mean))
+
+#5: name and map
+meck_names <- c("1" = "Family Suburbs", "2" = "Renters Without Cars",
+                "3" = "Established Owner Neighborhoods", "4" = "Young Professional Apartments")
+meck_tracts <- meck_tracts |> mutate(cluster_name = meck_names[as.character(cluster)])
+
+tm_shape(meck_tracts) +
+  tm_polygons(fill = "cluster_name",
+              fill.scale = tm_scale_categorical(values = "brewer.set2"),
+              fill.legend = tm_legend(title = "Neighborhood type"))
+
+#Partner B names (k = 8)
+# c("1" = "Mixed Renter Neighborhoods", "2" = "Older Owner Neighborhoods",
+#   "3" = "Highly Educated Mixed Neighborhoods", "4" = "Larger Renter Households",
+#   "5" = "Young Professional Apartments", "6" = "Renters Without Cars",
+#   "7" = "Affluent Family Suburbs", "8" = "Family Suburbs")
+```
+
+```{r, echo = FALSE, fig.alt = "Two maps of Mecklenburg County census tracts in k-means clusters, with legends. With k = 4, Young Professional Apartments and Renters Without Cars sit in and around Uptown and along corridors to the east, Established Owner Neighborhoods fill the south and the area near Lake Norman in the north, and Family Suburbs cover much of the outer east, north and west. With k = 8, the same broad pattern holds, but Renters Without Cars become a small separate group near the center and the owner areas split into older and family suburbs."}
+meck_map <- meck_tracts |>
+  mutate(k4 = factor(names4[km4$cluster], levels = names4), k8 = factor(names8[km8$cluster], levels = names8))
+tmap_arrange(
+  tm_shape(meck_map) + tm_polygons(fill = "k4", fill.scale = tm_scale_categorical(values = "brewer.set2"),
+                                   fill.legend = tm_legend(title = "k = 4")),
+  tm_shape(meck_map) + tm_polygons(fill = "k8", fill.scale = tm_scale_categorical(values = "brewer.set2"),
+                                   fill.legend = tm_legend(title = "k = 8")),
+  ncol = 2)
+```

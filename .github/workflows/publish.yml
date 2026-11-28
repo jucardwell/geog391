@@ -37,6 +37,7 @@ jobs:
             any::tmap
             any::spdep
             any::spatialreg
+            any::GWmodel
             any::sfdep
             any::terra
             any::stars
