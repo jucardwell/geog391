@@ -1,0 +1,26 @@
+suppressMessages({library(sf);library(dplyr);library(GWmodel)})
+county_covid <- st_read("https://drive.google.com/uc?export=download&id=15njmLhQMvg4KNpFthR0XyS1LD3reotus", quiet = TRUE) |>
+  st_transform(2264) |> mutate(workplace_drop = -workplace_change)
+print(names(county_covid)); print(nrow(county_covid))
+t0 <- Sys.time()
+ols <- lm(workplace_drop ~ pct_bachelors, data = county_covid); print(summary(ols))
+bw <- bw.gwr(workplace_drop ~ pct_bachelors, data = county_covid, approach = "AICc", kernel = "bisquare", adaptive = TRUE)
+print(bw)
+g <- gwr.basic(workplace_drop ~ pct_bachelors, data = county_covid, bw = bw, kernel = "bisquare", adaptive = TRUE)
+print(g); print(Sys.time()-t0)
+s <- g$SDF; print(summary(s$pct_bachelors)); print(sum(abs(s$pct_bachelors_TV) > 1.96)); print(summary(s$Local_R2))
+s$NAME <- county_covid$NAME; print(as.data.frame(st_drop_geometry(s))[order(s$pct_bachelors), c("NAME","pct_bachelors","pct_bachelors_TV","Local_R2")])
+nc <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX", quiet = TRUE) |> st_transform(2264)
+bw2 <- bw.gwr(I(med_house_val/1000) ~ pct_bach, data = nc, approach="AICc", kernel="bisquare", adaptive=TRUE); print(bw2)
+print(gwr.basic(I(med_house_val/1000) ~ pct_bach, data = nc, bw=bw2, kernel="bisquare", adaptive=TRUE))
+# tract partners
+tr <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson", quiet=TRUE)
+ru <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson", quiet=TRUE) |> st_drop_geometry()
+tr <- tr |> left_join(ru, by="GEOID") |> st_transform(32119) |> mutate(home_value = med_house_val/1000) |> filter(!is.na(home_value), !is.na(pc_bach))
+for (grp in c("Not Rural","Rural")) {
+  d <- filter(tr, nc_rural_center == grp); t0 <- Sys.time()
+  o <- lm(home_value ~ pc_bach, data = d); cat("\n=====", grp, nrow(d), "\n"); print(coef(o)); print(summary(o)$r.squared)
+  b <- bw.gwr(home_value ~ pc_bach, data = d, approach="AICc", kernel="bisquare", adaptive=TRUE); print(b)
+  gg <- gwr.basic(home_value ~ pc_bach, data = d, bw=b, kernel="bisquare", adaptive=TRUE); print(gg)
+  print(sum(abs(gg$SDF$pc_bach_TV) > 1.96)); print(sum(gg$SDF$pc_bach < 0)); print(Sys.time()-t0)
+}
