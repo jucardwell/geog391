@@ -319,14 +319,14 @@ Individual (or point-level) spatial data is often aggregated to areal units. Thi
 
 While aggregating data is often necessary or useful, it introduces the Modifiable Areal Unit Problem (MAUP), where the choice of spatial units (size or boundaries) can influence statistical results and spatial patterns. These results can change significantly depending on how the boundaries are drawn (zone effect) and how large or small the units are (scale effect).
 
-Consider the summary statistics for percent poverty across North Carolina zip codes vs. counties to see the impact of the scale effect:
+Consider the summary statistics for percent poverty (ACS 2019 to 2023) across North Carolina's 2,672 census tracts vs. its 100 counties to see the impact of the scale effect:
 
 | Aggregation Unit | Mean  | Median | Min   | Max   | St. Dev |
 |------------------|-------|--------|-------|-------|---------|
-| Zip Code         | 25.33 | 23.76  | 0     | 100   | 13.82   |
-| County           | 26.46 | 25.48  | 12.34 | 40.83 | 6.58    |
+| Census Tract     | 13.94 | 11.57  | 0     | 100   | 10.48   |
+| County           | 15.41 | 14.46  | 5.03  | 28.78 | 4.90    |
 
-Aggregating data into larger units can smooth out local variation and reduce variability. For example, comparing the standard deviation at the zip code (13.82) to the county (6.58) shows that smaller units capture more heterogeneity.
+Aggregating data into larger units can smooth out local variation and reduce variability. For example, comparing the standard deviation at the census tract (10.48) to the county (4.90) shows that smaller units capture more heterogeneity.
 
 Because of the MAUP, we need to be careful when interpreting aggregated data, given that patterns observed at one scale or within a particular zoning scheme may not hold at another. Since spatial patterns are often scale-dependent, one way to mitigate the effects of the MAUP is to align the selection of areal units with the hypothesized scale of the underlying process. Robustness can also be assessed by comparing results across similar spatial units-- for example, examining patterns at the census block group level versus the census tract level, or testing slightly different zoning schemes. Additionally, advanced methods such as hierarchical or multiscale modeling can explicitly account for variations across scales, providing a more accurate understanding of spatial dynamics.
 
