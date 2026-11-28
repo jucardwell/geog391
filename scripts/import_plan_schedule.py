@@ -57,9 +57,11 @@ def main(src):
                 topic = f"No class: {why}" if why else "No class"
         if kind == "final":
             date = ""
-        tut = next((f for k, f in TUT if k in r["in_class"]), "") or (prev.get(r["date"], "") if r["in_class"].startswith("Partner tutorial") else "")
+        titles = {x["title"]: x["file"] for x in csv.DictReader(open(ROOT / "course" / "tutorials.csv", encoding="utf-8"))}
+        titles["Regression"] = "regression"
+        tut = next((f for k, f in titles.items() if r["in_class"].startswith(k + " tutorial")), "") or next((f for k, f in TUT if k in r["in_class"]), "") or (prev.get(r["date"], "") if r["in_class"].startswith("Partner tutorial") else "")
         in_class = r["in_class"].replace("In-class, closed book", "In class, closed book")
-        if in_class.startswith("Partner tutorial"):
+        if in_class.startswith("Partner tutorial") or re.match(r"^[A-Z][\w ]* tutorial", in_class):
             pass
         elif tut in FRIENDLY and not re.search(r"part \d", in_class):
             in_class = FRIENDLY[tut]
