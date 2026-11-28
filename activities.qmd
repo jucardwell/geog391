@@ -6,12 +6,6 @@ toc-depth: 2
 
 Every activity ends with one index card per pair or group. Write all of your names on the card and hand it in before you leave.
 
-## Wednesday, January 6: Intro to R and RStudio {#jan-6}
-
-Work through the [Working in R and RStudio](basic_R.qmd) tutorial with your partner.
-
-**Index card:** the number of parks with playground equipment, the number with trails, and the names of the parks that have both.
-
 ## Friday, January 8: Course AI Policy {#jan-8}
 
 Read the [Course AI Policy](index.qmd#course-ai-policy) before class. We will discuss it as a full class.
@@ -70,24 +64,6 @@ Before using any spatial dataset, ask who produced it and why, how it is organiz
 
 **Index card:** for each scenario, the research question the dataset fits best, the question it fits worst, and the main reason it fails that question (for example a scale mismatch, missing roads or people, or resolution).
 
-## Wednesday, January 20: Describing Data {#jan-20}
-
-Work through the [Describing Data](describing_data.qmd) tutorial with your partner.
-
-**Index card:** the eight numbers from the table, and two or three sentences saying which scale the transit agency should use and why.
-
-## Friday, January 22: Mapping with tmap {#jan-22}
-
-Work through the [Mapping with tmap](tmap.qmd) tutorial with your partner.
-
-**Index card:** the class breaks and counts from the table, and two or three sentences saying which map the nonprofit should use and why.
-
-## Monday, January 25: Describing Spatial Data {#jan-25}
-
-Work through the [Describing Spatial Data](describing_spatial_data.qmd) tutorial with your partner.
-
-**Index card:** the table, the distance between the two weighted centers, and two or three sentences saying where the new psychiatric unit should go and why.
-
 ## Wednesday, January 27: Geographer's First Stochastic Process {#jan-27}
 
 A stochastic process has both structure and randomness. Even when we know some of what drives a pattern, many interacting factors, unmeasured influences and chance events make individual outcomes unpredictable. With a partner, answer these two questions for each map below.
@@ -102,24 +78,6 @@ The maps:
 - Crime incidents in Chapel Hill last month, from the Town of Chapel Hill's [Police Incident Reports Written](https://catalog.data.gov/dataset/police-incident-reports-written) dataset.
 
 **Index card:** for each map, one source of structure and one source of randomness.
-
-## Friday, January 29: Probability {#jan-29}
-
-Work through the [Probability and Probability Distributions](probability.qmd) tutorial with your partner.
-
-**Index card:** the four numbers from the table, and two or three sentences saying which estimate the health department should use and why.
-
-## Monday, February 1: Central Limit Theorem {#feb-1}
-
-Work through the [Central Limit Theorem](clt.qmd) tutorial with your partner.
-
-**Index card:** the six numbers from the table, and two or three sentences explaining why the n = 50 histogram looks normal when the tornado lengths themselves are not.
-
-## Wednesday, February 3: Estimation in Sampling {#feb-3}
-
-Work through the [Estimation in Sampling](estimation_sampling.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences explaining why the North Carolina intervals are so much wider.
 
 ## Friday, February 5: Case Study 1 Prep {#feb-5}
 
@@ -137,18 +95,6 @@ The Town of Chapel Hill wants to estimate two things about its households: the a
 4. Name one source of bias that a larger sample would not fix, and how your design could reduce it.
 
 **Index card:** your design and why, the three sample sizes, and the source of bias with your fix.
-
-## Monday, February 15: Hypothesis Testing, Part 1 {#feb-15}
-
-Work through the Day 1 sections of the [Hypothesis Testing](hypothesis_testing.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences describing each result in plain language with its effect size.
-
-## Wednesday, February 17: Hypothesis Testing, Part 2 {#feb-17}
-
-Work through the Day 2 sections of the [Hypothesis Testing](hypothesis_testing.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences explaining each result in plain language using the percentages.
 
 ## Friday, February 19: Choosing and Interpreting Tests {#feb-19}
 
@@ -200,12 +146,6 @@ The maps:
 
 **Index card:** for each map, clustered, random or dispersed, and one first-order or second-order process, labeled as which.
 
-## Friday, February 26: Point Pattern Analysis {#feb-26}
-
-Work through the [Point Pattern Analysis](ppa.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences describing the first-order and second-order structure of each pattern, with one process hypothesis for each.
-
 ## Monday, March 1: Connecting Units 1 and 2 {#mar-1}
 
 In groups of three, draw a concept map on paper that connects the ideas from Units 1 and 2. Put "Spatial Pattern" in the center. Put each concept in a box, connect related concepts with arrows, and write a short phrase on each arrow that explains the relationship.
@@ -235,18 +175,6 @@ With a partner, work the Practice Questions in the [Case Study 2 study guide](ca
 
 **Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-## Monday, March 15: Spatial Autocorrelation, Part 1 {#mar-15}
-
-Work through the Day 1 sections of the [Spatial Autocorrelation](autocorrelation.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences comparing the strength of autocorrelation in the two variables and explaining why they differ.
-
-## Wednesday, March 17: Spatial Autocorrelation, Part 2 {#mar-17}
-
-Work through the Day 2 sections of the [Spatial Autocorrelation](autocorrelation.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences naming where each variable's High-High and Low-Low clusters are.
-
 ## Friday, March 19: Reading a Regression Table {#mar-19}
 
 Before class, read [MLU-Explain: Linear Regression](https://mlu-explain.github.io/linear-regression/).
@@ -260,35 +188,11 @@ Ryan, Sugg, Runkle and Matthews (2023), [Spatial Analysis of Greenspace and Ment
 
 **Index card:** your interpretation for question 1, and your answer to question 4.
 
-## Monday, March 22: Regression, Part 1 {#mar-22}
-
-Work through the Day 1 sections of the [Regression and Spatial Regression](regression.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences saying which predictor explains more and why the residual Moran's I means OLS is not enough.
-
-## Wednesday, March 24: Regression, Part 2 {#mar-24}
-
-Work through the Day 2 sections of the [Regression and Spatial Regression](regression.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.
-
 ## Monday, March 29: Case Study 3 Prep {#mar-29}
 
 With a partner, work the Practice Questions in the [Case Study 3 study guide](case_studies.qmd#case-study-3). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
 **Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
-
-## Friday, April 2: Geographically Weighted Regression {#apr-2}
-
-Work through the [Geographically Weighted Regression](gwr.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences answering item 3 of the tutorial, naming one place where the local slope is much higher or lower than the OLS slope.
-
-## Monday, April 5: Geodemographic Clustering {#apr-5}
-
-Work through the [Geodemographic Clustering](clustering.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3 of the tutorial, and why.
 
 ## Wednesday, April 7: Final Project Kickoff {#apr-7}
 
@@ -307,18 +211,6 @@ Read the final project guidelines with your partner.
 A guest proctor runs class today. With your partner, finish the descriptive statistics table and the ICE map for both cities, and run Moran's I and LISA for ICE.
 
 **Index card:** the mean ICE and Moran's I for each city, one sentence describing each city's LISA map, and one question you need answered before the analysis day.
-
-## Wednesday, April 14: Continuous Surfaces, Part 1 {#apr-14}
-
-Work through the Day 1 sections of the [Continuous Surfaces](continuous_surfaces.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences saying which power you would use and why, using both the maps and the RMSE.
-
-## Friday, April 16: Continuous Surfaces, Part 2 {#apr-16}
-
-Work through the Day 2 sections of the [Continuous Surfaces](continuous_surfaces.qmd) tutorial with your partner.
-
-**Index card:** the table, and two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.
 
 ## Monday, April 19: Final Project Work Day, Analysis {#apr-19}
 
