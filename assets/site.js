@@ -74,7 +74,7 @@
         var t = esc(it.title) + (it.section ? ', ' + esc(it.section) : '');
         var body = it.href ? '<a href="' + esc(it.href) + '">' + t + '</a>'
           : !it.slug ? t : '<a href="readings.html">' + t + '</a>' + (it.soon ? ' <span class="muted">(coming soon)</span>' : '');
-        if (it.slug && it.href && C.quizzes[it.slug]) body += '<a href="' + esc(it.href) + '#reading-quiz">Reading quiz</a>';
+        if (it.slug && it.href && C.quizzes[it.slug]) body += '<a href="' + esc(it.page || it.href) + '#reading-quiz">Reading quiz</a>';
         read.push(item(when, body));
       });
     }

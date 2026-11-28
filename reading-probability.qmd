@@ -2,9 +2,7 @@
 title: "Probability in Geography"
 reading: probability
 ---
-## Probability in Quantitative Methods in Geography
-
-### Overview
+## Overview
 
 All the remaining methods that we are going to use in this course use aspects of probability. At the most basic level, probability is the study of uncertainty and the likelihood that particular events or outcomes will occur. If geographical processes were perfectly predictable, we would have no need for probability. However, pretty much all geographic data and geographic processes have some element of uncertainty.
 
@@ -18,7 +16,7 @@ In geography, uncertainty emerges from several sources:
 
 Probability gives us a formal way to quantify uncertainty rather than just acknowledging that it exists, which allows us to make more informed interpretations of geographical data.
 
-### Probability Distributions
+## Probability Distributions
 
 The foundation of probability analysis is the probability distribution. A probability distribution describes the likelihood of all possible outcomes for a random variable. A random variable is any variable whose outcome involves uncertainty, regardless of the source of that uncertainty.
 
@@ -30,19 +28,56 @@ Discrete distributions describe variables that take on distinct countable values
 
 To understand how probability distributions work, consider the normal distribution shown below. The normal distribution is one of the most widely used theoretical probability distributions. It is characterized by a bell-shaped curve that is symmetric around its mean, with most observations concentrated near the center and fewer observations appearing farther from the mean. When working with a probability distribution, we are often interested in the probability that an observation falls below or above a specific value. In a normal distribution, this probability is represented by the area under the curve to the left or right of that value. By calculating or summing this area, we obtain the probability that a randomly selected observation is less than the specified value.
 
-![](readings/media/probability/media/image1.png){fig-alt=""}
+![](readings/media/probability/media/image1.png){fig-alt="A normal probability density curve with a vertical line to the right of the mean. The area under the curve to the left of the line is shaded, showing the probability that a value falls below that point."}
 
 Probability distributions can take many different shapes because different real-world phenomena produce different patterns of outcomes. Some variables tend to cluster symmetrically around an average value, while others are skewed toward larger or smaller values or contain greater variability. Despite these differences in shape, all probability distributions share the same underlying purpose: describing how probabilities are distributed across the possible values of a random variable.
 
-![](readings/media/probability/media/image2.png){fig-alt=""}
+![](readings/media/probability/media/image2.png){fig-alt="Diagram of common probability distributions and how they are related, including the uniform, Bernoulli, binomial, hypergeometric, geometric, negative binomial, Poisson, exponential, Weibull, log normal, normal, Student's t, chi-squared, gamma and beta distributions, each with a small sketch of its shape."}
 
 Selecting an appropriate probability distribution depends on the characteristics of the data, whether the variable is discrete or continuous, the underlying process being modeled, and the assumptions required by statistical methods. In many of the statistical tests that we are going to use in this class, the choice of probability distribution is already built into the method itself.
 
-### Using Probability
+## The Binomial Distribution
+
+The **binomial distribution** is a discrete distribution that describes the number of "successes" in a fixed number of trials. A success is just the outcome we are counting, which is often something bad, like a flood day or a bad-air day. The binomial distribution has two parameters: the number of trials (n) and the probability of success on each trial (p). It assumes that:
+
+- **Fixed number of trials:** n is set in advance, for instance, the 30 days in a month
+- **Two outcomes:** each trial is either a success or not
+- **Constant probability:** p is the same on every trial
+- **Independence:** the outcome of one trial does not affect the outcome of any other
+
+The probability of exactly k successes is:
+
+$$
+P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+$$
+
+where $\binom{n}{k}$ is the number of ways to choose which k of the n trials are the successes.
+
+For example, suppose that 10% of days at an air quality monitor have PM2.5 above the EPA's daily standard (p = 0.1), and we want to know about a 30-day month (n = 30). The probability of exactly 3 bad-air days is about 0.236, and the probability of 5 or more bad-air days is about 0.175. In R, `dbinom(3, 30, 0.1)` gives the probability of exactly 3 and `1 - pbinom(4, 30, 0.1)` gives the probability of 5 or more.
+
+The assumptions matter. Bad-air days tend to come in runs, because the weather that traps pollution can last for several days, so the days are not truly independent. Bad-air days are also more common in some seasons than others, so p is not really constant across the year. When an assumption is violated, the binomial probabilities can be noticeably different from what actually happens, which is why it is useful to compare a model probability with an empirical one.
+
+## The Normal Distribution
+
+The **normal distribution** is a continuous distribution with two parameters: the mean (μ), which sets its center, and the standard deviation (σ), which sets its spread. Because it is continuous, we calculate the probability of a range of values (the area under the curve), not the probability of one exact value.
+
+Any normal distribution can be converted to the **standard normal distribution** (mean 0, standard deviation 1) using a **z-score**, which measures how many standard deviations a value is from the mean:
+
+$$
+z = \frac{x - \mu}{\sigma}
+$$
+
+For a normal distribution, about 68% of values fall within 1 standard deviation of the mean, about 95% fall within 2 (more precisely, 1.96), and about 99.7% fall within 3.
+
+For example, suppose annual rainfall at a weather station is approximately normal with a mean of 46 inches and a standard deviation of 6 inches. A year with 36 inches of rain has a z-score of (36 − 46) / 6 = −1.67, and the probability of a year that dry or drier is about 0.048. In R, `pnorm(36, mean = 46, sd = 6)` gives the probability of a value at or below 36, and `1 - pnorm(55, mean = 46, sd = 6)` gives the probability of a year with more than 55 inches (about 0.067).
+
+The normal distribution works well for variables that are roughly symmetric, like many temperature and rainfall measurements. It works poorly for strongly skewed variables like income or population density, and for the extremes of a distribution, where real data often have heavier tails than the normal model expects (see kurtosis in the Describing Data reading).
+
+## Using Probability
 
 Probability shows up in different ways in our methods; the section below is intended to provide a very brief conceptual overview of how probability is used in different ways. We'll go more into detail on all of these!
 
-#### Simple Event Probabilities
+### Simple Event Probabilities
 
 In simple event probabilities, we are interested in the chance of an event occurring. For instance, the chance that it rains tomorrow, or the chance that the temperature exceeds 92°F on July 15. Simple event probabilities are the most direct use of probability distributions, where the distribution itself is used to calculate the likelihood of outcomes.
 
@@ -61,7 +96,9 @@ However, empirical distributions often approximate theoretical probability distr
 
 Theoretical distributions are useful because they allow researchers to estimate probabilities for values that may not have been directly observed in the sample and provide a mathematically consistent model of uncertainty. However, these distributions still require parameters (mean and standard deviation) which are usually estimated from empirical data.
 
-#### Estimation in Sampling
+Probabilities can also be **mapped**. If we calculate the same probability at many locations (for instance, the probability of a day below freezing at every weather station in North Carolina, using each station's own mean and standard deviation), we can map the result to see where a risk is higher or lower. These maps show how the chance of an event varies across space, but they inherit the assumptions of the model at each location, and they say nothing about places between the stations.
+
+### Estimation in Sampling
 
 Many geographical datasets are samples rather than complete populations. In this case, the uncertainty in estimation comes specifically from random sampling variability: different random samples would produce somewhat different estimates. Probability allows researchers to estimate population characteristics while accounting for this sampling variability.
 
@@ -69,7 +106,7 @@ For example, let's say we want to estimate the proportion of households with sol
 
 Estimation in sampling commonly uses the z-distribution and t-distribution, both of which are bell-shaped probability distributions used to describe the behavior of sample estimates under repeated sampling.
 
-#### Non-Spatial Hypothesis Testing
+### Non-Spatial Hypothesis Testing
 
 Building on estimation in sampling, non-spatial hypothesis testing uses probability distributions to evaluate whether observed differences or relationships in data are likely to reflect genuine patterns or could plausibly have occurred by random chance (the null hypothesis). The uncertainty in hypothesis testing comes primarily from sampling variability. Even if there were no true difference between groups in the population, random sampling could still produce differences in sample means or proportions.
 
@@ -77,13 +114,13 @@ For example, a one-sample t-test might be used to determine whether the average 
 
 These methods compare observed sample statistics to probability distributions expected under a null hypothesis. Depending on the structure of the test, they typically rely on the t-distribution, chi-square distribution, F-distribution, or normal distribution to determine how likely the observed results would be if the null hypothesis were true.
 
-#### Spatial Pattern Analysis
+### Spatial Pattern Analysis
 
 Spatial pattern analysis asks whether observed spatial arrangements could reasonably have emerged by chance or whether they suggest the influence of an underlying spatial process. The uncertainty in spatial pattern analysis comes from stochastic spatial variation. Even completely random spatial processes can generate apparent clusters, gaps, or trends simply by chance.
 
 Spatial statistical methods compare observed spatial patterns to probability distributions representing random spatial arrangements. These reference distributions are often generated analytically or through randomization methods such as Monte Carlo simulation.
 
-#### Spatial Modeling
+### Spatial Modeling
 
 Spatial modeling extends probability-based reasoning to explain or predict geographical processes. Models such as ordinary least squares (OLS) regression estimate relationships between variables while accounting for uncertainty in the observed data.
 
@@ -103,7 +140,7 @@ OLS regression typically assumes that residual errors follow a Normal distributi
 
 This allows researchers to separate meaningful spatial processes from random spatial variability and produce more reliable statistical inference.
 
-### A Note on Natural Samples in Geography
+## A Note on Natural Samples in Geography
 
 An important distinction in statistics is the difference between a sample and a population. In classical statistical inference, probabilistic methods are primarily used when working with samples because the goal is to make inferences about a larger population that has not been fully observed. If the entire population is known, there is theoretically no sampling uncertainty and no need to estimate population parameters from a subset of observations.
 

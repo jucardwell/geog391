@@ -7,7 +7,7 @@ reading: quantitative-revolution
 
 Geography has not always been a quantitative discipline. For most of its history, geography was a descriptive field, focused on documenting what places were like and how they differed from one another. In the 1950s and 1960s, a group of mostly young geographers pushed the discipline to become more scientific, more theoretical, and much more mathematical. This shift is known as the **Quantitative Revolution**, and the methods that are core to quantitative geography today still trace back to it.
 
-This chapter introduces the eras of geographic thought leading up to the Quantitative Revolution, the models and "laws" that came out of it, the critiques that followed, and its legacy.
+This reading introduces the eras of geographic thought leading up to the Quantitative Revolution, the models and "laws" that came out of it, the critiques that followed, and its legacy.
 
 ## Before the Revolution
 
@@ -57,7 +57,7 @@ A major goal of the Quantitative Revolution was to develop general models and la
 - **Central Place Theory (1933):** Walter Christaller proposed that settlements are arranged in a hierarchy, where larger "central places" provide a wider range of goods and services to a larger surrounding area. Under idealized conditions, this produces a hexagonal pattern of market areas. August Lösch extended this work in 1940.
 - **Gravity models:** Borrowing from Newton, gravity models propose that the interaction between two places (for instance, migration, trade, or shopping trips) is proportional to the size of the places and inversely proportional to the distance between them. Ravenstein's "laws of migration" in the 1880s already noted that most migrants travel short distances, and gravity models made this idea formal.
 - **Spatial diffusion (1953):** Hägerstrand modeled how innovations spread through space, showing that adoption tends to spread outward from initial adopters to nearby people. His work was one of the first to use simulation (Monte Carlo methods) in geography, which we will use later in this course!
-- **Tobler's First Law of Geography (1970):** In a paper simulating urban growth in Detroit, Waldo Tobler stated that "everything is related to everything else, but near things are more related than distant things." You have already seen this in the Introduction to Space reading, and it underlies almost every spatial method in this class.
+- **Tobler's First Law of Geography (1970):** In a paper simulating urban growth in Detroit, Waldo Tobler stated that "everything is related to everything else, but near things are more related than distant things." It underlies almost every spatial method in this class, and you will see it again in the Spatial is Special section of the Introduction to Space reading.
 
 What all of these models have in common is that they treat **distance** and **location** as variables that can be measured and used to explain spatial patterns. They also share a set of simplifying assumptions: a flat, uniform landscape (often called an *isotropic plain*), rational decision-makers who try to minimize cost, and perfect information. These assumptions made the models mathematically tractable, but they also became the main target of the critiques that followed.
 
@@ -81,7 +81,7 @@ Feminist geographers argued that the "rational economic actor" at the center of 
 
 ### Critical GIS
 
-As GIS grew in the 1980s and 1990s, many of these critiques were directed at it as well. The book *Ground Truth: The Social Implications of Geographic Information Systems* (edited by John Pickles, 1995, who was a faculty member in our department for a long time) argued that GIS was not a neutral tool: it reflected the priorities of the militaries, governments, and corporations that funded and used it, and it tended to represent the world in ways that left some people and forms of knowledge out (connect to "authoritative" data sources in the Introduction to Space reading).
+As GIS grew in the 1980s and 1990s, many of these critiques were directed at it as well. The book *Ground Truth: The Social Implications of Geographic Information Systems* (edited by John Pickles, 1995, who was a faculty member in our department for a long time) argued that GIS was not a neutral tool: it reflected the priorities of the militaries, governments, and corporations that funded and used it, and it tended to represent the world in ways that left some people and forms of knowledge out. The Introduction to Space reading returns to this idea when it discusses "authoritative" data sources.
 
 ## Legacy
 
@@ -90,7 +90,7 @@ Today, geography includes quantitative, qualitative, and mixed-methods approache
 - **Spatial analysis and GIS:** The methods and technologies developed in this period became the foundation of spatial analysis and Geographic Information Systems. In 1992, Michael Goodchild argued for **Geographic Information Science** (GIScience) as a field focused on the fundamental questions raised by spatial data, not just on the software.
 - **Spatial statistics:** Many of the methods in this course (spatial autocorrelation, point pattern analysis, spatial regression, interpolation) were developed or refined by geographers and statisticians working in the tradition of the Quantitative Revolution.
 - **Critical quantitative geography:** Many geographers now argue that quantitative methods and critical perspectives are not opposites. Mei-Po Kwan's work on feminist visualization and GIS, for example, showed how quantitative tools could be used to study the everyday lives of women and immigrants. Critical quantitative geographers use numbers and models while also asking who collected the data, what assumptions are built in, and who the results serve.
-- **Computational and data-driven geography:** The explosion of "new school" spatial data (see Introduction to Space) has led to new fields like geographic data science, which in many ways continue the Quantitative Revolution's goals with much larger datasets and much more computing power.
+- **Computational and data-driven geography:** The explosion of "new school" spatial data (covered in the Introduction to Space reading) has led to new fields like geographic data science, which in many ways continue the Quantitative Revolution's goals with much larger datasets and much more computing power.
 
 ## Reading Quiz {.unnumbered}
 

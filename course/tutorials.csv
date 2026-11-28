@@ -3,13 +3,13 @@ basic_R,Working in R and RStudio,R toolkit,ready
 describing_data,Describing Data,Concept 2,ready
 tmap,Mapping with tmap,Concept 3,ready
 describing_spatial_data,Describing Spatial Data,Concept 3,ready
-probability,Probability and Probability Distributions,Concept 4,ready
+probability,Probability,Concept 4,ready
 clt,Central Limit Theorem,Concept 5,ready
 estimation_sampling,Estimation in Sampling,Concept 5,ready
 hypothesis_testing,Hypothesis Testing,Concept 6,ready
 ppa,Point Pattern Analysis,Concept 7,ready
 autocorrelation,Spatial Autocorrelation,Concept 8,ready
 regression,Regression and Spatial Regression,Concept 9,ready
-gwr,Geographically Weighted Regression,New,ready
-clustering,Geodemographic Clustering,New,ready
-continuous_surfaces,Continuous Surfaces,Concept 10,ready
+gwr,Geographically Weighted Regression,Concept 10,ready
+clustering,Geodemographic Clustering,Concept 10,ready
+continuous_surfaces,Continuous Surfaces,Concept 11,ready

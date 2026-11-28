@@ -7,7 +7,7 @@ reading: hypothesis-testing
 
 Confidence intervals (see the Sampling and Estimation reading) give us a range of plausible values for a population parameter. **Hypothesis testing** uses the same ideas to answer a slightly different question: is the pattern we see in our sample strong enough that it is unlikely to have occurred by random chance alone? For example, is average PM2.5 higher near major highways than in other parts of Durham? Do median home values differ between two counties? Is commute mode related to whether someone lives in an urban or rural area?
 
-This chapter introduces the logic of hypothesis testing, p-values, the two types of errors, and three common families of tests: t-tests, chi-square tests, and ANOVA. It ends with the difference between statistical significance and practical importance.
+This reading introduces the logic of hypothesis testing, p-values, the two types of errors, and two common families of tests: t-tests and chi-square tests. It ends with the difference between statistical significance and practical importance.
 
 ## The Logic of Hypothesis Testing
 
@@ -97,10 +97,6 @@ T-tests compare means and use the t-distribution. There are three types:
 
 T-tests assume that the observations are independent and that the data are approximately normally distributed (or that the sample size is large enough for the Central Limit Theorem to apply). The non-parametric alternatives are the Wilcoxon signed-rank test (for one-sample and paired tests) and the Mann-Whitney U test (for two independent samples), which compare medians or ranks rather than means.
 
-### ANOVA
-
-When we want to compare means across more than two groups, running many t-tests increases the chance of a Type I error. **Analysis of variance (ANOVA)** tests whether the means of three or more groups are all equal, using the F-distribution. For example, does median household income differ across the mountain, Piedmont, and coastal plain regions of North Carolina? A significant ANOVA tells us that at least one group mean is different, but not which one. Post-hoc tests (such as Tukey's HSD) are used to identify which groups differ. The non-parametric alternative is the Kruskal-Wallis test.
-
 ### Chi-Square Tests
 
 Chi-square tests are used for categorical (nominal or ordinal) data and compare **observed frequencies** to the frequencies we would **expect** under the null hypothesis:
@@ -123,7 +119,7 @@ Chi-square tests require that the expected frequency in each cell is reasonably 
 
 ### A Note on Independence
 
-All of the tests in this chapter assume that observations are independent. As we saw in the Introduction to Space reading, spatial data often violate this assumption because nearby observations tend to be similar. When observations are positively spatially autocorrelated, each observation provides less unique information than the test assumes, which makes standard errors too small and p-values too low. This increases the chance of a Type I error. This is one of the main reasons that we use spatial methods later in the course.
+All of the tests in this reading assume that observations are independent. As we saw in the Introduction to Space reading, spatial data often violate this assumption because nearby observations tend to be similar. When observations are positively spatially autocorrelated, each observation provides less unique information than the test assumes, which makes standard errors too small and p-values too low. This increases the chance of a Type I error. This is one of the main reasons that we use spatial methods later in the course.
 
 ## Statistical Significance vs. Practical Importance
 

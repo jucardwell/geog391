@@ -112,23 +112,12 @@
    "why": "Each monitor is compared to itself, which removes differences between locations."
   },
   {
-   "q": "Why use ANOVA instead of many t-tests to compare income across three NC regions?",
-   "options": [
-    "ANOVA is easier to calculate",
-    "Running many t-tests increases the chance of a Type I error",
-    "t-tests can't compare means",
-    "ANOVA tells you exactly which group differs"
-   ],
-   "answer": 1,
-   "why": "A significant ANOVA says at least one mean differs. Post-hoc tests like Tukey's HSD find which one."
-  },
-  {
    "q": "Is commute mode related to whether a household is in an urban or rural tract? Which test fits?",
    "options": [
     "Two-sample t-test",
     "Chi-square test of independence",
     "One-sample t-test",
-    "ANOVA"
+    "Paired t-test"
    ],
    "answer": 1,
    "why": "Both variables are categorical. The test compares observed counts in a contingency table to the counts expected under independence."
@@ -138,7 +127,7 @@
    "options": [
     "a paired t-test",
     "Fisher's exact test",
-    "ANOVA",
+    "the Mann-Whitney U test",
     "Welch's t-test"
    ],
    "answer": 1,

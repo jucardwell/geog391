@@ -7,7 +7,7 @@ reading: describing-data
 
 **Descriptive statistics** summarize the main characteristics of a dataset using a small number of values, which allows us to understand what a variable looks like without looking at every single observation. Descriptive statistics are also the first step of almost any analysis, since they help us find errors, outliers, and patterns that will shape which methods are appropriate later on.
 
-This chapter introduces levels of measurement, measures of central tendency, measures of dispersion, and measures of shape. It ends with a note on how aggregation affects descriptive statistics for spatial data.
+This reading introduces levels of measurement, measures of central tendency, measures of dispersion, and measures of shape. It ends with a note on how aggregation affects descriptive statistics for spatial data.
 
 ## Levels of Measurement
 
@@ -126,7 +126,7 @@ Many of the statistical methods we will use in this course assume that a variabl
 
 ## Describing Spatial Data: A Note on Aggregation
 
-All of the descriptive statistics in this chapter can be calculated for spatial data, but for areal data the results depend on the spatial units used. As discussed in the Introduction to Space reading, this is the **Modifiable Areal Unit Problem (MAUP)**. The table from that reading shows the scale effect: the mean percent poverty across North Carolina is similar for zip codes (25.33) and counties (26.46), but the standard deviation is about twice as large for zip codes (13.82) as for counties (6.58), and the range shrinks from 0–100 to 12.34–40.83.
+All of the descriptive statistics in this reading can be calculated for spatial data, but for areal data the results depend on the spatial units used. As discussed in the Introduction to Space reading, this is the **Modifiable Areal Unit Problem (MAUP)**. The table from that reading shows the scale effect: the mean percent poverty across North Carolina is similar for zip codes (25.33) and counties (26.46), but the standard deviation is about twice as large for zip codes (13.82) as for counties (6.58), and the range shrinks from 0–100 to 12.34–40.83.
 
 This happens because aggregating data to larger units averages out local variation. Measures of central tendency are often relatively stable across scales, but measures of dispersion and the minimum and maximum values are not. When reporting descriptive statistics for areal data, you should always state the spatial unit, and when possible, compare results across more than one unit.
 

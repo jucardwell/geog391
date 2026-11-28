@@ -7,7 +7,7 @@ reading: describing-spatial-data
 
 The descriptive statistics in the Describing Data reading summarize the *attributes* of a dataset, but they ignore location. Two datasets could have exactly the same mean and standard deviation and still have completely different spatial patterns. Describing spatial data requires two additional sets of tools: maps, which allow us to visualize how values are distributed across space, and spatial descriptive statistics (sometimes called **centrography**), which summarize the center and spread of a set of locations.
 
-This chapter introduces data classification for choropleth maps, some of the common pitfalls with making maps, and three spatial descriptive statistics: the mean center, standard distance, and the standard deviational ellipse.
+This reading introduces data classification for choropleth maps, some of the common pitfalls with making maps, and three spatial descriptive statistics: the mean center, standard distance, and the standard deviational ellipse.
 
 ## Mapping Areal Data
 

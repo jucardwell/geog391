@@ -2,6 +2,11 @@
 title: "Spatial Modeling"
 reading: spatial-modeling
 ---
+
+## Overview
+
+This reading introduces spatial autocorrelation for areal data and marked point patterns (how to define neighborhoods, global Moran's I, and local indicators of spatial autocorrelation) and then regression models for spatial data: ordinary least squares (OLS), the spatial lag model, and the spatial error model.
+
 ## Areal Data and Marked Point Patterns
 
 The second type of data we will work with is areal data and marked point patterns. In areal data, observations are associated with predefined spatial units (such as regions or boundaries). Because these boundaries are arbitrarily defined, the exact locations within them are not inherently meaningful, and analyzing the spatial arrangement of locations themselves is not useful. Marked point patterns consist of observations at specific locations where each point has an associated value (or "mark"). Here, both the location and the value are meaningful, allowing for analysis of how values vary across space.
@@ -20,7 +25,7 @@ Topological approaches use the topology of features to define neighborhoods. The
 
 Topological neighborhoods are often considered the standard for areal data. Because boundaries in areal data are often arbitrary and therefore there is an expectation of strong interaction across borders, topological approaches offer a reasonable estimation of interaction. Marked point data cannot be analyzed using topological neighborhoods given that points do not touch.
 
-![](readings/media/spatial-modeling/media/image1.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image1.png){fig-alt="Map of a downtown Chapel Hill census tract highlighted in blue, with the surrounding tracts that touch it shown in gray as its queen's case first-order neighbors."}
 
 Queen's Case First-Order Neighborhood of Downtown Chapel Hill census tract
 
@@ -28,13 +33,21 @@ Queen's Case First-Order Neighborhood of Downtown Chapel Hill census tract
 
 Distance-based approaches define neighborhoods based on how far different observations are from the feature. For instance, a 5-mile neighborhood would consider any feature within 5 miles of the feature of interest to be a neighbor. Changing the scale of the neighborhood changes how "global" or "local" your neighborhood definition is.
 
-![](readings/media/spatial-modeling/media/image2.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image2.png){fig-alt="Map of the same downtown Chapel Hill census tract highlighted in blue, with all tracts within 20 miles shown in gray. The 20-mile neighborhood includes many more tracts than the queen's case neighborhood."}
 
 20-mile Neighborhood of Downtown Chapel Hill census tract
 
 #### K-Nearest Neighborhoods
 
 K-nearest neighbors assigns the same number of neighbors to each feature based on proximity. For instance, a 3-nearest neighborhood definition would select the three closest features to the feature of interest, regardless of the distance between them. K-nearest neighbors can be useful when a dataset has areas of sparse features, or when having a set number of neighbors is useful for the analytical goal.
+
+#### Spatial Weights and the Spatial Lag
+
+Once neighbors are defined, they are stored in a **spatial weights matrix** (W), with one row and one column for each feature. In the simplest version, the weight w~ij~ is 1 if feature j is a neighbor of feature i and 0 otherwise.
+
+The weights are usually **row standardized**, which means each row is divided by its number of neighbors so that the weights in each row add up to 1. A county with four neighbors gives each of them a weight of 0.25, and a county with eight neighbors gives each a weight of 0.125. Row standardization keeps features with many neighbors from counting more than features with few neighbors.
+
+With row-standardized weights, multiplying the weights by a variable gives the **spatial lag** of that variable: the average value of each feature's neighbors. For instance, if a county's four neighbors have median household incomes of 50,000, 55,000, 60,000, and 75,000 dollars, the spatial lag of income for that county is 60,000 dollars. The spatial lag is the building block of Moran's I, the Moran scatterplot, and the spatial lag model below.
 
 ### Measuring Autocorrelation
 
@@ -44,17 +57,17 @@ Once we have defined our neighborhoods, we can begin analyzing our dataset for s
 
 We will use Moran's I to quantify global spatial structure. Moran's I provides a single value from -1 to 1 that describes how clustered, random, or dispersed the data is at the global level.
 
-![](readings/media/spatial-modeling/media/image3.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image3.png){fig-alt="Five grids of black and white cells arranged from a checkerboard pattern on the left to large blocks of the same color on the right. Below them an arrow shows that Moran's I below its expected value indicates dispersion, near its expected value indicates randomness, and above it indicates clustering."}
 
 For instance, median household income by census tract across North Carolina has a Moran's I value of .59, indicating strong clustering.
 
-![](readings/media/spatial-modeling/media/image4.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image4.png){fig-alt="Choropleth map of median household income by census tract across North Carolina, in five classes from about 13,000 to 250,000 dollars. Higher incomes cluster in and around the larger metro areas."}
 
 Median Household Income across North Carolina
 
 The formula for Moran's I is as follows:
 
-![](readings/media/spatial-modeling/media/image5.png){fig-alt=""}
+$$I = \frac{n}{W} \cdot \frac{\sum_{i}\sum_{j} w_{ij}(x_i - \bar{x})(x_j - \bar{x})}{\sum_{i}(x_i - \bar{x})^2}$$
 
 Terms:
 
@@ -66,7 +79,7 @@ Terms:
 
 -   $w_{ij}$ Spatial weight between location i and j, indicating how "connected" or "close" two locations are. Often 1 for neighbors, 0 otherwise.
 
--   $W$: Sum of all spatial weights, $W\  = \ \Sigma_{i\ }\Sigma_{j}W_{ij}$W
+-   $W$: Sum of all spatial weights, $W = \sum_{i}\sum_{j} w_{ij}$
 
 Description:
 
@@ -86,7 +99,9 @@ Interpretation:
 
 Moran's I is conceptually similar to a correlation coefficient but applied to spatial data, accounting for neighborhood structure.
 
-Like discussed in the Point Pattern chapter, structure in spatial data can emerge from chance alone. Therefore, we also need to test our Moran's I value for significance. To assess whether the observed Moran's I reflects a meaningful spatial pattern, it is compared to the theoretical Moran's I distribution under the null hypothesis of spatial randomness. We can also generate an empirical probability distribution for significance testing using Monte Carlo simulations.
+Moran's I can be visualized with a **Moran scatterplot**, which plots each feature's value (standardized) on the x-axis against its spatial lag on the y-axis. The slope of the line through the points is Moran's I. Points in the upper right are high values surrounded by high values, points in the lower left are low values surrounded by low values, and points in the other two quadrants are features that are unlike their neighbors.
+
+As discussed in the Point Pattern Analysis reading, structure in spatial data can emerge from chance alone. Therefore, we also need to test our Moran's I value for significance. To assess whether the observed Moran's I reflects a meaningful spatial pattern, it is compared to the theoretical Moran's I distribution under the null hypothesis of spatial randomness. We can also generate an empirical probability distribution for significance testing using Monte Carlo simulations.
 
 #### Local Indicators of Spatial Autocorrelation (LISA)
 
@@ -103,17 +118,17 @@ $\sum_{j}^{}{}$= sum over neighboring locations $j$
 
 The map below shows the significant LISA values for median household income across North Carolina
 
-![](readings/media/spatial-modeling/media/image6.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image6.png){fig-alt="Map of significant LISA clusters of median household income by census tract across North Carolina. High-High clusters appear around the larger metro areas, Low-Low clusters appear in several rural areas, a few tracts are High-Low or Low-High outliers, and most tracts are not significant."}
 
-LISA analysis allows us to identify where statistically significant clustering or dispersion is occurring geographically in our dataset and can be interpreted as follows:
+LISA analysis allows us to identify where statistically significant clusters and spatial outliers occur in our dataset and can be interpreted as follows:
 
 High--High (HH): Location has a high value, and neighbors also have high values; indicates a cluster of high values.
 
 Low--Low (LL): Location has a low value, and neighbors also have low values; indicates a cluster of low values.
 
-High--Low (HL): Location has a high value, but neighbors are low; indicates dispersion
+High--Low (HL): Location has a high value, but neighbors are low; indicates a spatial outlier
 
-Low--High (LH): Location has a low value, but neighbors are high; indicates dispersion
+Low--High (LH): Location has a low value, but neighbors are high; indicates a spatial outlier
 
 ## Spatial Modeling
 
@@ -125,9 +140,31 @@ As we know, spatial data is inherently related to each other across space. Conce
 
 The two most common spatial econometric models: the spatial lag model (SLM) and spatial error model (SEM), modify the classical regression framework in different ways. The spatial lag model incorporates the influence of neighboring outcomes directly into the dependent variable, while the spatial error model captures spatial dependence through the error term, representing unobserved spatial processes.
 
+### Ordinary Least Squares (OLS) Regression
+
+The starting point for most models is **ordinary least squares (OLS) regression**, which models a dependent variable as a linear function of one or more independent variables:
+
+$$y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \ldots + \epsilon_i$$
+
+where:\
+$y_i$= dependent variable at location $i$\
+$\beta_0$= intercept\
+$\beta_k$= coefficient for independent variable $k$\
+$\epsilon_i$= residual (error)
+
+OLS chooses the coefficients that make the sum of the squared residuals as small as possible. The main parts of the output are:
+
+- **Coefficients:** The expected change in y for a one-unit increase in that x, holding the other variables constant. For instance, a coefficient of 1,500 for percent with a bachelor's degree in a model of median household income means that a one percentage point increase is associated with about 1,500 dollars more in income.
+- **Coefficient p-values:** Whether each coefficient is significantly different from 0 (see the Hypothesis Testing reading).
+- **R²:** The share of the variation in y that the model explains, from 0 to 1. Adjusted R² penalizes the model for adding variables that do not help.
+- **F-test:** Whether the model as a whole explains more than a model with no independent variables.
+- **Residuals:** The difference between each observed value and its predicted value. Mapping the residuals shows where the model over-predicts (negative residuals) and under-predicts (positive residuals).
+
+OLS assumes that the relationship is linear, that the residuals have constant variance, and that the residuals are independent. A coefficient describes an association, not a cause. With areal data, it also describes the areal units, not the individuals who live in them: concluding that individuals behave a certain way because areas do is called the **ecological fallacy**. Results can also change with the size and boundaries of the units (the MAUP, see the Introduction to Space reading).
+
 ### Determining the Need for a Spatial Model
 
-Regression analysis specifically requires that residuals are independent. Residual dependence can arise either because relevant spatial processes are not fully captured in the model (first-order structure) or because of spillover or diffusion processes across neighboring units (second-order structure). Both issues affect the accuracy of estimated coefficients: the first typically leads to inefficient estimates, while the second can bias the coefficients themselves. If there is residual autocorrelation, a spatial model is needed.
+Regression analysis specifically requires that residuals are independent. Residual dependence can arise either because relevant spatial processes are not fully captured in the model (first-order structure) or because of spillover or diffusion processes across neighboring units (second-order structure). Both issues affect the accuracy of estimated coefficients: the first typically leads to inefficient estimates, while the second can bias the coefficients themselves. The usual check is to map the residuals and calculate Moran's I on the residuals. If there is residual autocorrelation, a spatial model is needed.
 
 Even when there is no residual autocorrelation, that does not guarantee the coefficients are "correct" in a substantive sense because it can mean that spatial structure has been absorbed into the coefficients themselves. When that happens, the estimates may still be statistically valid, but they can be misleading in interpretation because they are partly capturing unmodeled spatial processes rather than only the intended relationships.
 
@@ -160,6 +197,20 @@ $u$= spatially autocorrelated error\
 $\lambda$= spatial error coefficient\
 $W$= spatial weights matrix\
 $\epsilon$= independent error
+
+### Interpreting and Comparing Models
+
+**Rho (ρ)** in the spatial lag model measures how strongly a place's outcome depends on its neighbors' outcomes. A positive, significant rho means that places with high-value neighbors tend to have higher values themselves, after accounting for the covariates. Because of this spillover, a coefficient in a lag model is not the full effect of that variable: a change in one place also affects its neighbors, which affects their neighbors, and so on.
+
+**Lambda (λ)** in the spatial error model measures how strongly the residuals are related to their neighbors' residuals. A positive, significant lambda means that something spatially structured that is not in the model is affecting the outcome. The coefficients in an error model are interpreted the same way as in OLS.
+
+Models can be compared using:
+
+- **AIC (Akaike Information Criterion):** A measure of model fit that penalizes extra parameters. Lower is better, and a difference of more than about 2 is usually considered meaningful. AIC can be compared across OLS, lag, and error models fit to the same data.
+- **RMSE (root mean square error):** The typical size of a prediction error, in the units of y. Lower is better.
+- **Residual Moran's I:** After fitting a spatial model, the residuals should no longer be spatially autocorrelated.
+
+As noted above, these comparisons should support a choice based on the hypothesized process rather than replace it.
 
 ## Reading Quiz {.unnumbered}
 

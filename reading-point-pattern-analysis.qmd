@@ -5,7 +5,7 @@ reading: point-pattern-analysis
 
 ## Overview
 
-A spatial point pattern consists of the locations of discrete events occurring within a defined study region. Events are treated as realizations of an underlying spatial process. Examples include species locations, lightning strikes, crime incidents, and cases of diseases. Point pattern analysis asks whether the observed arrangement of events is consistent with randomness or whether it exhibits structure like clustering or regularity.
+A spatial point pattern consists of the locations of discrete events occurring within a defined study region. Events are treated as realizations of an underlying spatial process. Examples include species locations, lightning strikes, crime incidents, and cases of diseases. Point pattern analysis asks whether the observed arrangement of events is consistent with randomness or whether it exhibits structure like clustering or dispersion.
 
 The three possible spatial patterns are:
 
@@ -13,9 +13,9 @@ The three possible spatial patterns are:
 
 -   **Clustered**: Events occur closer together than expected under CSR. This clustering can occur because of a first-order process which causes intensity variation (i.e. higher intensity in one part of the study region) or a second-order process (due to attraction)
 
-![](readings/media/point-pattern-analysis/media/image1.png){fig-alt="A comparison of different colors of a gradient"}
+![](readings/media/point-pattern-analysis/media/image1.png){fig-alt="Two square point patterns. On the left, first-order structure: points become denser from left to right along an intensity gradient. On the right, second-order structure: points form many small tight clusters because they attract one another."}
 
--   **Regular**: Events are more evenly spaced than expected under CSR. Regularity primarily arises from second-order processes (repulsion or competition)
+-   **Dispersed** (also called regular): Events are more evenly spaced than expected under CSR. Dispersion primarily arises from second-order processes (repulsion or competition)
 
 Across all types of spatial data, spatial patterns/structure can exist at two levels---first-order structure and second-order structure. First-order structure describes the spatial pattern resulting from the varying intensity of a process across space. It reflects the "global" external drivers (such as the environment, social policy, or infrastructure) that makes some areas inherently different from the others. Second-order structure describes the spatial pattern resulting from interaction between observations themselves.
 
@@ -27,7 +27,7 @@ For analyzing point pattern structure, CSR serves as the baseline null model, re
 
 -   Independence: The location of each event is unaffected by the locations of all other events. Events do not attract or repel each other.
 
-The Poisson distribution is considered the standard for modeling spatial patterns because it is specifically designed for discrete counts of "rare" events distributed over a continuous space. In the context of a spatial point process, the probability of an event occurring at any single location is extremely small (given that there is an infinite set of coordinate locations $(x,\ y)$ within the study area) which aligns with the definition of a rate event.
+The Poisson distribution is considered the standard for modeling spatial patterns because it is specifically designed for discrete counts of "rare" events distributed over a continuous space. In the context of a spatial point process, the probability of an event occurring at any single location is extremely small (given that there is an infinite set of coordinate locations $(x,\ y)$ within the study area) which aligns with the definition of a rare event.
 
 As noted, a point pattern is homogeneous when intensity is constant across the study region: λ(A)=λ. Real geographic systems often violate this assumption because environmental conditions vary in space. When intensity varies with location, the pattern is inhomogeneous, and the inhomogeneous Poisson process is used. Even with spatially varying intensity, independence between event locations is maintained in an inhomogeneous Poisson process: events respond to the environment but not directly to one another.
 
@@ -37,7 +37,7 @@ If you are using density as an empirical estimate of intensity, you can calculat
 
 $$\widehat{\lambda} = \frac{n}{a}$$
 
-In the formulas below, a homogenous Poisson process can be modeled by setting intensity to a constant.
+In the formulas below, a homogeneous Poisson process can be modeled by setting intensity to a constant.
 
 **Expected Number of Events**
 
@@ -53,9 +53,9 @@ $\int_{A}^{}{\ldots dx}$: sum up the intensity over all points in $A$
 
 This formula calculates the expected total count of points in a region by integrating the intensity over all locations in A
 
-For instance, take the example intensity surfaces below. For both, the expected number of events is 40, but one estimates a homogenous process and one an inhomogeneous process. However, the integral of the intensity is the same over the study area. The window is defined on (0,10) X (0,10), so the intensity values represent expected counts per unit square (i.e. the value corresponds to what would be expected within a 1x1 grid cell). The expected count is defined by summing up the intensity across the entire study region.
+For instance, take the example intensity surfaces below. For both, the expected number of events is 40, but one estimates a homogeneous process and one an inhomogeneous process. However, the integral of the intensity is the same over the study area. The window is defined on (0,10) X (0,10), so the intensity values represent expected counts per unit square (i.e. the value corresponds to what would be expected within a 1x1 grid cell). The expected count is defined by summing up the intensity across the entire study region.
 
-![](readings/media/point-pattern-analysis/media/image2.png){fig-alt="A comparison of a number of colored squares"}
+![](readings/media/point-pattern-analysis/media/image2.png){fig-alt="Two intensity surfaces over a 10 by 10 window, both with an expected count of 40 events. The homogeneous surface has the same intensity of 0.4 everywhere. The bullseye surface has high intensity in the center that fades toward the edges."}
 
 **Probability Distribution of the Number of Events**
 
@@ -71,7 +71,7 @@ This formula uses the expected number of events $\mu(A$) to calculate the exact 
 
 Because the expected total number of events is the same for both intensity fields, the total count over the study window follows the same Poisson distribution in each case.
 
-![](readings/media/point-pattern-analysis/media/image3.png){fig-alt="A graph of a graph"}
+![](readings/media/point-pattern-analysis/media/image3.png){fig-alt="Bar chart of the Poisson probability of each possible number of points in the window when the expected count is 40. The probabilities form a bell shape that peaks at 40 and is close to zero below 20 and above 60."}
 
 **Location of Events**
 
@@ -85,17 +85,17 @@ $\mu(A)$: The total intensity over the entire study region, as calculated in For
 
 Important clarification: f(x) is a density, not a probability. The probability of an event occurring at a single, exact point is 0. To obtain an actual probability, you must integrate the density over a region with non-zero area. For instance, for our (0, 10) X (0,10) window, we can assign a probability that at least 1 event occurs in each 1X1 grid:
 
-![](readings/media/point-pattern-analysis/media/image4.png){fig-alt="A comparison of colored squares"}
+![](readings/media/point-pattern-analysis/media/image4.png){fig-alt="Two grids of 1 by 1 cells showing the probability that each cell contains at least one point. In the homogeneous process every cell is 0.33. In the bullseye process the probability is 0.94 near the center and close to 0 near the edges."}
 
 We can then simulate realizations of our process!
 
-![](readings/media/point-pattern-analysis/media/image5.png){fig-alt="A screenshot of a computer game"}
+![](readings/media/point-pattern-analysis/media/image5.png){fig-alt="Six simulated point patterns. The three homogeneous simulations, with 48, 30 and 42 points, are spread across the whole window. The three bullseye simulations, with 35, 37 and 42 points, are concentrated in the center."}
 
 ## A Minimal Workflow for Diagnosing Structure in Point Pattern Data
 
 This course emphasizes diagnosing spatial structure rather than formally modeling point processes because model-based inference requires strong assumptions about the underlying data-generating mechanism. Since these mechanisms are typically unknown at the outset, exploratory diagnostic methods are used first to determine whether departures from complete spatial randomness exist and to characterize their spatial scale
 
-Most point pattern analytical tests (which the exception of quadrat density tests) do not have a formal hypothesis testing framework because many spatial point-pattern statistics do not have tractable variance formulas under CSR, which prevents classical hypothesis testing. As a result, inference in point-pattern analysis is commonly performed using simulation-based methods. In this course, Monte Carlo simulation is used to generate realizations of homogeneous and inhomogeneous Poisson point patterns under CSR, allowing comparison between observed statistics and those expected under spatial randomness.
+Most point pattern analytical tests (with the exception of quadrat density tests) do not have a formal hypothesis testing framework because many spatial point-pattern statistics do not have tractable variance formulas under CSR, which prevents classical hypothesis testing. As a result, inference in point-pattern analysis is commonly performed using simulation-based methods. In this course, Monte Carlo simulation is used to generate realizations of homogeneous and inhomogeneous Poisson point patterns under CSR, allowing comparison between observed statistics and those expected under spatial randomness.
 
 ### Diagnosing First-Order Spatial Structure
 
@@ -103,7 +103,9 @@ Most point pattern analytical tests (which the exception of quadrat density test
 
 The quadrat density test allows us to test for CSR at a global level. Quadrat density testing involves dividing the study area into sub-regions (quadrats). For each quadrat, the local density is computed by dividing the number of points by the area of the quadrat. A quadrat test uses a Chi-squared test of CSR using quadrat counts to compare the expected distribution of events on quadrats under the null landscape to the observed distribution. The quadrat test calculates a residual based on the difference between the observed and expected number of events. The independence test is calculated from the residuals (squared sum of the Pearson residuals). The smaller this number is, the more likely that the observed pattern of events is not different from the null landscape (can be interpreted by the p-value). The quadrat test is highly sensitive to the number and size of quadrats, as well as the defined region of analysis.
 
-![](readings/media/point-pattern-analysis/media/image6.png){fig-alt="A black and white image of a square with dots"}![](readings/media/point-pattern-analysis/media/image7.png){fig-alt="A grid of numbers with a white background"}
+In the example below, the window is divided into nine quadrats. Under CSR, each quadrat expects 13.1 events, but the observed counts range from 1 to 27. Each quadrat also shows its residual, (observed − expected) / √expected. The quadrat with 27 events has a residual of 3.8 (many more events than CSR predicts), and the quadrat with 1 event has a residual of −3.3 (many fewer). Counts this uneven produce a large test statistic and a small p-value, which suggests first-order structure.
+
+![](readings/media/point-pattern-analysis/media/image6.png){fig-alt="A square window containing about 125 points, labeled sample pattern 1."}![](readings/media/point-pattern-analysis/media/image7.png){fig-alt="The same window divided into nine quadrats. Each quadrat shows its observed count, its expected count of 13.1 under complete spatial randomness, and its residual. Observed counts range from 1 to 27 and residuals from -3.3 to 3.8."}
 
 Although the quadrat density test does have a formal hypothesis-testing framework based on the chi-squared distribution, we often also use Monte Carlo simulation to evaluate departures from CSR. The analytical chi-squared test relies on assumptions such as independent Poisson counts and sufficiently large expected frequencies, which are often only approximately satisfied in spatial datasets. In addition, quadrat tests are sensitive to quadrat size, placement, and study-area geometry. Monte Carlo simulation generates realizations of CSR within the observed study window and produces an empirical null distribution for the test statistic, providing a more robust and consistent basis for inference.
 
@@ -111,7 +113,7 @@ Although the quadrat density test does have a formal hypothesis-testing framewor
 
 KDE is a method for estimating the spatial intensity of a point pattern by using a moving window controlled by a kernel, which is a mathematical function that defines how much influence each point has on the estimated intensity at a location. A kernel is typically defined by selecting a function that declines with increasing distance (i.e. greater weight is given to events that are close to the center of the window). A simple kernel is defined by the normal distribution (Gaussian kernel) where highest influence is at 0 distance. The shape of the Gaussian Kernel depends on the standard deviation, which controls how large the window is, which we call the kernel bandwidth. KDE is often used as an exploratory step to identify trends or hotspots that might suggest covariates that are leading to spatial order at the first-level.
 
-![](readings/media/point-pattern-analysis/media/image8.png){fig-alt="A colorful gradients and numbers"}
+![](readings/media/point-pattern-analysis/media/image8.png){fig-alt="Kernel density surface of the sample pattern. Intensity is lowest in the upper left and highest in the lower right of the window."}
 
 There is no formal hypothesis testing in KDE. Instead, KDE is often used as an exploratory step to identify trends or hotspots that might suggest covariates that are leading to spatial order at the first-level. Additionally, KDE outputs are often incorporated as inputs in subsequent analyses, such as inhomogeneous point process models, to examine second-order spatial effects while accounting for spatially varying intensity.
 
@@ -147,7 +149,7 @@ $$p = 2 \times \min\left( \frac{N_{\text{greater}} + 1}{N + 1},\frac{N + 1 - N_{
 
 **K-Function**
 
-Ripley's K-function summarizes the spatial clustering or inhibition of points across different distances. It compares the observed distribution of interpoint distances to what is expected under complete spatial randomness, with values above the theoretical line indicating clustering and values below indicating regularity. The Homogeneous k-function is defined as:
+Ripley's K-function summarizes the spatial clustering or dispersion of points across different distances. It compares the observed distribution of interpoint distances to what is expected under complete spatial randomness, with values above the theoretical line indicating clustering and values below indicating dispersion. The Homogeneous k-function is defined as:
 
 > $$\widehat{K}(d) = \frac{A}{n(n - 1)}\sum_{i = 1}^{n}{\sum_{j \neq i}^{n}{I\left( d_{ij} \leq d \right)}}$$
 >
@@ -169,13 +171,35 @@ Ripley's K-function summarizes the spatial clustering or inhibition of points ac
 >
 > $A$= area of the study region; scales the fraction to area units
 
-This can be interpreted as: for each point, count how many other points lie within distance d, then some these counts across all points. Normalize by the total number of pairs and multiply by the study area so the result can be compared to what is expected under complete spatial randomness.
+This can be interpreted as: for each point, count how many other points lie within distance d, then sum these counts across all points. Normalize by the total number of pairs and multiply by the study area so the result can be compared to what is expected under complete spatial randomness.
 
-There is an inhomogeneous version of the K-function which can be used when there is first-order structure. The inhomogeneous K-function modifies the pair counts by weighting each point pair by the reciprocal of their estimated densities (which can be estimated by a KDE), which accounts for spatial variation in the point density and allows the detection of clustering or inhibition that is not due to first-order intensity trends.
+There is an inhomogeneous version of the K-function which can be used when there is first-order structure. The inhomogeneous K-function modifies the pair counts by weighting each point pair by the reciprocal of their estimated densities (which can be estimated by a KDE), which accounts for spatial variation in the point density and allows the detection of clustering or dispersion that is not due to first-order intensity trends.
 
 The K-function is highly sensitive to edge effects because points near the boundary of the study region have portions of their surrounding neighborhoods lying outside the observation window, causing neighbors to be missed and leading to systematic underestimation of interpoint counts at larger distances. Edge‐correction methods are therefore commonly applied to compensate for the truncated search area and reduce bias in the estimated K-function.
 
-We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. However, we will only use simulation envelopes for testing homogeneous point pattern analysis because the inhomogeneous K-function depends on an estimated intensity surface, typically obtained using a kernel density estimate (KDE). While the inhomogeneous K-function can adjust for first-order intensity variation descriptively, uncertainty in the KDE propagates into simulations, making the null model partly determined by estimation choices rather than a clearly specified stochastic process.
+We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. The null model does not have to be CSR. When a pattern has first-order structure, comparing it against CSR mixes the uneven intensity into the answer: the pattern will look clustered simply because events are more common in some parts of the study area. Instead, we can simulate patterns from an **inhomogeneous Poisson process** whose intensity comes from a kernel density estimate of the observed pattern. These simulated patterns have the same broad first-order variation as the data but no interaction between points. If the observed pattern is still clustered compared to them, there is evidence of second-order structure beyond what the uneven intensity explains. In R, the inhomogeneous versions are `Kinhom()` and `Linhom()`.
+
+This comparison should be interpreted with some caution. The inhomogeneous null model depends on the estimated intensity surface, so the result depends partly on choices like the KDE bandwidth, rather than on a fully specified process. A very small bandwidth, for instance, builds the clusters into the intensity surface itself and leaves little second-order structure to find.
+
+**L-Function**
+
+The K-function grows quickly with distance, which makes plots of K hard to read. The **L-function** is a rescaled version of K that turns the CSR expectation into a straight line:
+
+$$\widehat{L}(d) = \sqrt{\frac{\widehat{K}(d)}{\pi}}$$
+
+Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so that the CSR expectation is a flat line at 0. The interpretation is the same as for K, just easier to see:
+
+- L(d) − d above the simulation envelope: more neighbors within distance d than CSR would produce (clustering at that distance)
+- L(d) − d inside the envelope: consistent with CSR at that distance
+- L(d) − d below the envelope: fewer neighbors within distance d than CSR would produce (dispersion at that distance)
+
+Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of 10 to 20 miles (because stations are concentrated in cities). In R, `envelope(pattern, Lest, nsim = 99)` calculates the L-function with a simulation envelope under CSR, and `Linhom()` is used with an inhomogeneous null model.
+
+## Scale and the Study Window
+
+Every point pattern result depends on two choices made by the analyst. The first is **scale**. A quadrat test with a few large quadrats and one with many small quadrats can give different answers for the same pattern, and a kernel density surface changes with the bandwidth. The K and L-functions help with this problem by looking at many distances at once, and the distances where a pattern departs from CSR are often the most useful result, because they suggest the scale of the process.
+
+The second is the **study window**. The window defines where events could have occurred. If the window is much larger than the area where events can actually happen (for instance, using a whole county as the window for a pattern of events that can only occur in its city), the pattern will look clustered even if events are random within the city. Points near the edge of the window also have fewer possible neighbors, which is why edge corrections are used. The window should be chosen to match the area where the process could actually produce events.
 
 ## Reading Quiz {.unnumbered}
 
