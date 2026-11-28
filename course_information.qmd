@@ -1,0 +1,166 @@
+---
+title: "Course Information"
+aliases:
+  - how_this_course_works.html
+---
+
+::: facts
+Class meetings
+: {{< var meetings >}} in [{{< var room >}}]{.tba}
+
+Instructor
+: {{< var instructor >}}
+
+Office hours
+: [{{< var office_hours >}}]{.tba}, {{< var office >}}
+
+Course material
+: Everything is on this website. Canvas is only for turning in homework.
+
+Case studies
+: [Dates and study guides](case_studies.qmd)
+:::
+
+## Course Description and Goals
+
+*Catalog description:* This course provides an introduction to the application of statistical methods to geographic problems and to statistical packages in their solution. Attention given to spatial data analysis and sampling methods.
+
+Geographers use quantitative methods to describe, estimate, and predict spatial patterns. The class covers the fundamentals of quantitative reasoning in geography, including data visualization and mapping, data description and summary, statistical inference and significance tests, and spatial patterns in events, values, and across continuous surfaces. Adopting a "spatial-first" perspective, the class emphasizes the distinctive characteristics of spatial data that both challenge and extend conventional statistics.
+
+By the end of the course, students will:
+
+- Explain how quantitative thinking developed within the discipline of geography and how quantitative methods shape the ways geographers ask and answer spatial questions
+- Explain what makes spatial data different from the data traditional statistics assumes, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
+- Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
+- Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
+- Evaluate and interpret spatial patterns in point events, attribute values, relationships between variables, and continuous surfaces
+- Create maps, data visualizations, and written interpretations that communicate findings effectively
+
+## Student Learning Outcomes
+
+### Unit 1: Foundations, Probability and Estimation
+
+**Concept 1: The Quantitative Revolution**
+
+- Describe the origins of the Quantitative Revolution in geography and how political and academic pressures pushed geography toward a "spatial science"
+- Analyze assumptions built into quantitative reasoning (measurability, objectivity, universality)
+- Critique the Quantitative Revolution using humanistic, radical, feminist, and critical GIS perspectives
+- Explain early spatial laws and models, such as Tobler's First Law, the gravity model and central place theory
+- Explain how spatial dependence, spatial heterogeneity, and distance decay influence the structure and interpretation of spatial data
+
+**Concept 2: Data and Descriptive Statistics**
+
+- Classify geographic data and variables (primary vs. secondary, individual vs. aggregated, level of measurement) and explain how these distinctions influence analysis
+- Explain the major sources and key dimensions of geographic data (coverage, resolution, scale, temporality, completeness, positional accuracy, and bias)
+- Describe basic geographic data structures (vector and raster)
+- Calculate and interpret descriptive statistics for attribute data (central tendency, dispersion, shape) and data visualizations
+
+**Concept 3: Spatial Description**
+
+- Choose a classification scheme that fits a variable and the purpose of a map
+- Compute and interpret spatial descriptive statistics (mean center, standard distance, standard deviational ellipse) and explain how they extend non-spatial descriptive measures
+- Explain how aggregation and the Modifiable Areal Unit Problem affect descriptive statistics for areal data
+
+**Concept 4: Probability**
+
+- Compute and interpret simple event (empirical) probabilities
+- Compute and interpret probabilities for discrete and continuous data using the binomial and normal distributions
+- Map probabilities across space
+
+**Concept 5: Sampling and Estimation**
+
+- Explain the Central Limit Theorem and why it allows us to generalize from samples to populations
+- Compare sampling designs and how each affects representativeness and uncertainty (simple, systematic, stratified, cluster, spatial)
+- Estimate and interpret population parameters (means and proportions) from samples, including point estimates and confidence intervals
+
+### Unit 2: Inference and Point Patterns
+
+**Concept 6: Hypothesis Testing**
+
+- Distinguish between the null (H₀) and alternative (H₁) hypotheses
+- Explain the two types of error in hypothesis testing (Type I and Type II)
+- Formulate testable hypotheses and select an appropriate test based on the characteristics of the data
+- Conduct and interpret one-sample and two-sample t-tests and Chi-square tests
+- Differentiate statistical significance from substantive importance, and association from causation
+
+**Concept 7: Patterns in Events**
+
+- Distinguish random, clustered, and dispersed event patterns
+- Compute and interpret nearest-neighbor and density-based methods to assess complete spatial randomness (CSR) and determine statistical significance
+- Create point maps and kernel density surfaces of event patterns
+- Evaluate the effects of scale and edge boundaries on event pattern analysis
+
+### Unit 3: Spatial Relationships
+
+**Concept 8: Patterns in Values**
+
+- Construct spatial neighborhoods for point and areal data using k-nearest neighbors, contiguity (queen's case), and distance-based measures
+- Compute and interpret global (Moran's I) and local (LISA) spatial autocorrelation, and map hot spots and cold spots
+- Evaluate how scale, zoning, and the MAUP influence patterns
+
+**Concept 9: Spatial Relationships**
+
+- Construct and interpret maps and scatterplots of bivariate relationships
+- Estimate and interpret linear regression models in a geographic context
+- Diagnose spatial dependence in regression residuals using spatial autocorrelation measures
+- Compare spatial lag and spatial error models with non-spatial regression and justify a model choice
+
+### Unit 4: Local Models and Continuous Surfaces
+
+**Concept 10: Local Models and Clustering**
+
+- Apply geographically weighted regression (GWR) to examine how relationships vary across space
+- Apply geodemographic clustering to group places with similar characteristics and interpret the resulting clusters
+
+**Concept 11: Spatially Continuous Surfaces**
+
+- Compute estimates at unsampled locations using inverse distance weighting (IDW)
+- Interpret the semivariogram (nugget, sill, range) to describe spatial correlation and range of influence
+- Evaluate surfaces interpolated with IDW and kriging, including kriging's estimate of uncertainty
+
+## Course Philosophy
+
+In a rapidly changing educational landscape, our time in class is becoming increasingly valuable. I strongly believe that in-class peer engagement, real-time critical thinking and real-world application of course concepts are the strongest facilitators of learning right now. This class is built around that belief, so in-class work makes up a large proportion of your grade.
+
+## Course AI Policy
+
+AI is not used during class. Outside of class, AI use is unrestricted. However, you **must** use the methods and commands that we use in class.
+
+### Instruction Template for AI Tools
+
+If you use an AI tool for this class, give it these instructions. If you use Claude Projects, you can paste this once into your project material. Otherwise, paste it at the beginning of each chat.
+
+```{.text .ai-template}
+I am a student in GEOG391, an undergraduate quantitative methods in geography course that uses R. Follow these rules in every response:
+
+1. Use only the methods and R commands in the course Command Compendium: https://jucardwell.github.io/geog391/command.html. If a task needs a method or command that is not in the Compendium, tell me and do not use it.
+2. Output only one line of code or one command at a time. Never write a full script or several steps at once.
+3. When you give me a line or command, name the Compendium command it comes from and tell me which parts I need to change for my data.
+4. When I share an error message, explain what it means and point me to the one line I need to fix.
+```
+
+## Grading
+
+```{=html}
+<table class="grade-table"><tbody>
+<tr><td><b>In-class activities and partner tutorials</b><br><span class="muted">Nearly every class, graded on meaningful effort. Three misses allowed.</span></td><td>40%</td></tr>
+<tr><td><b>Case studies (4)</b><br><span class="muted">7.5% each. Closed book and handwritten, with a prep day before each one.</span></td><td>30%</td></tr>
+<tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>20%</td></tr>
+<tr><td><b>Final project</b><br><span class="muted">Pairs compare two formerly redlined cities, presented on the last day of class.</span></td><td>10%</td></tr>
+<tr><td><b>Final exam</b><br><span class="muted">A cumulative case study in the exam slot. Its grade replaces one of your four case study grades.</span></td><td></td></tr>
+</tbody></table>
+```
+
+Reading quizzes are ungraded.
+
+```{=html}
+<table class="scale-table"><tbody>
+<tr><td><b>A</b> 93.5+</td><td><b>A-</b> 89.5–93.4</td><td><b>B+</b> 86.5–89.4</td><td><b>B</b> 82.5–86.4</td></tr>
+<tr><td><b>B-</b> 79.5–82.4</td><td><b>C+</b> 76.5–79.4</td><td><b>C</b> 72.5–76.4</td><td><b>C-</b> 69.5–72.4</td></tr>
+<tr><td><b>D+</b> 66.5–69.4</td><td><b>D</b> 59.5–66.4</td><td><b>F</b> below 59.5</td><td></td></tr>
+</tbody></table>
+```
+
+## Late Work and Absences
+
+Contact me as soon as possible if you will miss a deadline. You can turn in late work at any time. Without an approved extension, late work loses 10% of its points for each day it is late, up to a total of 30%. In-class work missed for a University Excused Absence can be made up in office hours within two weeks. You can miss three in-class activities with no effect on your grade.

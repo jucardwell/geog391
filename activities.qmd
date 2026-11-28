@@ -8,7 +8,7 @@ Every activity ends with one index card per pair or group. Write all of your nam
 
 ## Friday, January 8: Facilitated Discussion on AI {#jan-8}
 
-Read the [Course AI Policy](index.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.
+Read the [Course AI Policy](course_information.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.
 
 1. In groups of three or four, discuss these questions for ten minutes.
     - How do you use AI tools for coursework now, and what have they been good or bad at?
