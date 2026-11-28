@@ -2,7 +2,42 @@
 title: "Command Compendium"
 ---
 
-[ggplot color options](https://sape.inf.usi.ch/quick-reference/ggplot2/colour)
+## How to Use the Command Compendium
+
+The Command Compendium collects the R commands used in the tutorials and homework. Each command is written as a general template, so you can reuse it with any dataset instead of copying code from an old tutorial and hunting for the parts to change.
+
+### Finding a Command
+
+- The sections follow the order of the course, from Getting Started through Continuous Surfaces. Use the list on the left to jump to a section.
+- If you know the name of the function, search the page for it with Ctrl+F (Windows) or Cmd+F (Mac).
+- If you know what you want to do but not the function, look under the topic you are working on. For example, a confidence interval for a mean is under Estimation in Sampling.
+
+### Reading an Entry
+
+- Words in ALL CAPS are placeholders. Replace them with the names from your own work: `DATA` or `DATASET_OBJECT` becomes the name of your object, `VARIABLE_OF_INTEREST` becomes a column name, and `"TITLE"` becomes your own title.
+- Lines that start with `#` are comments. They explain what the next line does and do not run.
+- A comment like `#requires spatstat package` means you need to run `library(spatstat)` before the command will work.
+- Some entries show more than one version of a command, such as equal interval and quantile classification. Use the one that fits your question.
+- Use the copy button in the top right corner of each code block to copy it into your script.
+
+### Using a Command in Your Own Script
+
+1. Find the entry that matches the task.
+2. Copy it into your script.
+3. Replace every placeholder. Check your column names with `glimpse(DATA)`, because R is case sensitive.
+4. Run it and look at the result before you move on to the next step.
+
+### When a Command Does Not Work
+
+- Read the error message and find the line of code it points to.
+- Check that the package listed in the `#requires` comment is loaded.
+- Check that no placeholders are left and that every column name is spelled exactly as it appears in your data.
+- Check that quotation marks, commas and parentheses are all matched.
+- For spatial commands, check that your data is projected if the entry says it should be.
+
+### Other References
+
+- [ggplot color options](https://sape.inf.usi.ch/quick-reference/ggplot2/colour)
 
 ## Getting Started
 
