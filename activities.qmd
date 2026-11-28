@@ -84,13 +84,7 @@ The maps:
 
 **Index card:** for each map, one source of structure and one source of randomness.
 
-## Friday, February 5: Case Study 1 Prep {#feb-5}
-
-With a partner, work the Practice Questions in the [Case Study 1 study guide](case_studies.qmd#case-study-1). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
-
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
-
-## Friday, February 12: Designing a Sample {#feb-12}
+## Friday, February 5: Designing a Sample {#feb-5}
 
 The Town of Chapel Hill wants to estimate two things about its households: the average one-way commute time, and the share of households within a ten-minute walk of a bus stop. With a partner, plan the survey.
 
@@ -101,24 +95,7 @@ The Town of Chapel Hill wants to estimate two things about its households: the a
 
 **Index card:** your design and why, the three sample sizes, and the source of bias with your fix.
 
-## Friday, February 19: Choosing and Interpreting Tests {#feb-19}
-
-With a partner, choose a test for each question below: a one-sample t-test, a two-sample t-test, a paired t-test or a chi-square test. Write the null hypothesis for each one.
-
-1. Is the mean January low temperature at 30 mountain weather stations different from 32 °F?
-2. Do rural and urban North Carolina counties differ in the mean percent of households with broadband?
-3. Did mean PM2.5 at the same 25 air monitors change between 2019 and 2020?
-4. Is being in a flood zone related to whether a census tract is majority renter?
-5. Do Chapel Hill and Durham bus stops differ in mean daily boardings?
-6. Is land cover class (forest, agriculture or developed) related to whether a sampled point burned in a wildfire?
-7. Did the unemployment rates of the same 40 counties differ between April 2020 and April 2021?
-8. Is the mean commute of 60 sampled Orange County workers longer than a benchmark of 25 minutes?
-
-Then interpret this result in plain language, with its effect size. Suppose a two-sample t-test of broadband access in 40 rural and 30 urban counties gives t = −3.2, df = 61.4 and p = 0.002, with means of 78.1% in rural counties and 86.4% in urban counties.
-
-**Index card:** the test for each of the eight questions, and your plain-language interpretation of the broadband result.
-
-## Monday, February 22: Natural Samples and the Limits of Inference {#feb-22}
+## Friday, February 19: Natural Samples and the Limits of Inference {#feb-19}
 
 Before class, read one of these two articles. Mark at least four passages where the authors use a statistical test, make a claim about cause, or choose a spatial unit.
 
@@ -136,7 +113,7 @@ Both studies analyze every unit they could observe rather than a random sample. 
 
 **Index card:** for each article, the main association in one sentence, whether it supports a causal claim and why, and one confounder.
 
-## Wednesday, February 24: Hypothesize the Process {#feb-24}
+## Monday, February 22: Hypothesize the Process {#feb-22}
 
 First-order structure comes from the intensity of a process varying across space, because of external drivers like the environment, policy or infrastructure. Second-order structure comes from the events interacting with each other, through attraction or repulsion. With a partner, answer these questions for each map below.
 
@@ -151,7 +128,7 @@ The maps:
 
 **Index card:** for each map, clustered, random or dispersed, and one first-order or second-order process, labeled as which.
 
-## Monday, March 1: Connecting Units 1 and 2 {#mar-1}
+## Friday, February 26: Connecting Units 1 and 2 {#feb-26}
 
 In groups of three, draw a concept map on paper that connects the ideas from Units 1 and 2. Put "Spatial Pattern" in the center. Put each concept in a box, connect related concepts with arrows, and write a short phrase on each arrow that explains the relationship.
 
@@ -174,13 +151,13 @@ Leave your map on the table, then walk around and read two other groups' maps.
 
 **Index card:** three of your labeled connections, written as concept, phrase, concept, and one connection from another group's map that changed how you think about a concept.
 
-## Wednesday, March 3: Case Study 2 Prep {#mar-3}
+## Monday, March 1: Case Study 2 Prep {#mar-1}
 
 With a partner, work the Practice Questions in the [Case Study 2 study guide](case_studies.qmd#case-study-2). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
 **Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-## Friday, March 19: Reading a Regression Table {#mar-19}
+## Wednesday, March 17: Reading a Regression Table {#mar-17}
 
 Before class, read [MLU-Explain: Linear Regression](https://mlu-explain.github.io/linear-regression/).
 
@@ -193,44 +170,32 @@ Ryan, Sugg, Runkle and Matthews (2023), [Spatial Analysis of Greenspace and Ment
 
 **Index card:** your interpretation for question 1, and your answer to question 4.
 
-## Monday, March 29: Case Study 3 Prep {#mar-29}
+## Wednesday, March 24: Case Study 3 Prep {#mar-24}
 
 With a partner, work the Practice Questions in the [Case Study 3 study guide](case_studies.qmd#case-study-3). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
 **Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-## Wednesday, April 7: Final Project Kickoff {#apr-7}
+## Wednesday, April 14: Case Study 4 Prep {#apr-14}
 
-Read the final project guidelines with your partner.
+With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
 
-1. Choose two formerly redlined cities from different groups in the city table.
-2. Choose your primary city.
-3. Find two credible sources on segregation, housing or inequality in your primary city.
-4. Choose your third process (neighborhood environmental conditions or walkability), and write a hypothesis for its direction and strength in your primary city.
-5. Load the project data in R and filter it to your two cities.
+**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-**Index card:** your two cities with the primary city marked, your third process and hypothesis, your two sources, and the number of census tracts in each city.
+## Monday, April 19: Final Project Work Day, Data and Methods {#apr-19}
 
-## Friday, April 9: Final Project Work Day, Data and Methods {#apr-9}
+Choose your two cities and your primary city with your partner before class, using the city groups in the final project guidelines. In class, load the project data in R, filter it to your two cities, make the descriptive statistics table and the ICE map for each city, and run Moran's I and LISA for ICE.
 
-A guest proctor runs class today. With your partner, finish the descriptive statistics table and the ICE map for both cities, and run Moran's I and LISA for ICE.
+**Index card:** your two cities with the primary city marked, the mean ICE and Moran's I for each city, and one sentence describing each city's LISA map.
 
-**Index card:** the mean ICE and Moran's I for each city, one sentence describing each city's LISA map, and one question you need answered before the analysis day.
-
-## Monday, April 19: Final Project Work Day, Analysis {#apr-19}
+## Wednesday, April 21: Final Project Work Day, Analysis {#apr-21}
 
 With your partner, run the OLS model for each city with standardized predictors, test the residuals with Moran's I, and fit a spatial error model where you need one. I check in with each pair during class.
 
 **Index card:** the strongest predictor in each city with its coefficient, whether each city needed a spatial error model, and one sentence comparing the two cities.
 
-## Wednesday, April 21: Final Project Work Day, Presentation Draft {#apr-21}
+## Friday, April 23: Final Project Work Day, Presentation Draft {#apr-23}
 
 With your partner, draft your presentation around your three main takeaways. In the second half of class, trade drafts with another pair and give each other feedback.
 
 **Index card:** the names of the pair you reviewed, one strength of their draft, and one specific change you suggest.
-
-## Friday, April 23: Case Study 4 Prep {#apr-23}
-
-With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
-
-**Index card:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
