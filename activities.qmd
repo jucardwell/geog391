@@ -16,10 +16,10 @@ Work through the [Working in R and RStudio](basic_R.qmd) tutorial with your part
 
 Read the [Course AI Policy](index.qmd#course-ai-policy) before class. We will discuss it as a full class.
 
-1. In groups of three or four, mark one part of the policy that is clear, one part that is unclear, and one situation from your own coursework that the policy does not cover.
-2. Each group shares its unclear part and its situation with the class. We decide together how the policy should handle each one.
+1. As you read, mark one part of the policy that is clear to you, one part that is unclear, and one situation from your own coursework where you are not sure what the policy allows.
+2. In the discussion, we go through the unclear parts and the situations you raise, and I explain how the policy applies to each one.
 
-**Index card:** one change or clarification your group would make to the policy and why, and one situation where you are still not sure whether AI use is allowed.
+**Index card:** one part of the policy you would like clarified, and one situation where you are still not sure whether AI use is allowed.
 
 ## Monday, January 11: Kwan and Schwanen Discussion {#jan-11}
 
