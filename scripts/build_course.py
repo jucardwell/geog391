@@ -70,6 +70,41 @@ def main():
             if m.group(1) not in slides or p.suffix.lower() == ".pdf":
                 slides[m.group(1)] = f"slides/{p.name}"
 
+    # Schedule section labels -> the reading's real headings (label shown, first heading linked).
+    SECTIONS = {
+        ("introduction-to-space", "Spatial is Special"): "Spatial is Special",
+        ("introduction-to-space", "data sources, categories, vector and raster"): "What Is Spatial Data? through Data Quality",
+        ("describing-spatial-data", "part 1 (mapping)"): "Mapping Areal Data",
+        ("describing-spatial-data", "part 2 (centrography)"): "Spatial Descriptive Statistics",
+        ("probability", "Overview, Distributions"): "Overview and Probability Distributions",
+        ("probability", "Simple Event Probabilities"): "The Binomial Distribution through Simple Event Probabilities",
+        ("probability", "Natural Samples"): "A Note on Natural Samples in Geography",
+        ("sampling-and-estimation", "part 1"): "Overview through The Sampling Distribution",
+        ("sampling-and-estimation", "part 2"): "Confidence Intervals",
+        ("hypothesis-testing", "part 1"): "Overview through T-Tests",
+        ("hypothesis-testing", "part 2"): "Chi-Square Tests through Statistical Significance vs. Practical Importance",
+        ("point-pattern-analysis", "Overview, Poisson and CSR"): "Overview and The Poisson Distribution and Complete Spatial Randomness (CSR)",
+        ("point-pattern-analysis", "Minimal Workflow"): "A Minimal Workflow for Diagnosing Structure in Point Pattern Data through Scale and the Study Window",
+        ("spatial-modeling", "Defining Neighborhoods, Moran's I"): "Overview through Moran's I",
+        ("spatial-modeling", "LISA"): "Local Indicators of Spatial Autocorrelation (LISA)",
+        ("spatial-modeling", "Need for a Spatial Model"): "Spatial Modeling through Determining the Need for a Spatial Model",
+        ("spatial-modeling", "SLM, SEM"): "Spatial Models and Interpreting and Comparing Models",
+        ("beyond-one-model", "part 1 (GWR)"): "Geographically Weighted Regression (GWR)",
+        ("beyond-one-model", "part 2 (clustering)"): "Geodemographic Clustering",
+        ("continuous-surfaces", "intro and IDW"): "Overview through Inverse Distance Weighting (IDW)",
+        ("continuous-surfaces", "kriging and covariates"): "Moving from Deterministic to Probabilistic through Covariates",
+    }
+
+    def anchor(heading):
+        # Pandoc's automatic heading id
+        h = re.sub(r"[^\w\s-]", "", heading.lower()).strip()
+        return re.sub(r"\s+", "-", h)
+
+    def section_link(slug, section):
+        label = SECTIONS.get((slug, section), section)
+        first = re.split(r" through | and (?=The |Probability |Interpreting )", label)[0]
+        return label, "#" + anchor(first)
+
     def reading_items(field):
         out = []
         for item in filter(None, (field or "").split(";")):
@@ -84,8 +119,10 @@ def main():
                 r = readings.get(slug)
                 if not r:
                     continue
-                out.append({"title": r["title"], "slug": slug, "section": section,
-                            "href": f"reading-{slug}.html" if r["ready"] else "",
+                label, frag = section_link(slug, section) if section else ("", "")
+                out.append({"title": r["title"], "slug": slug, "section": label,
+                            "href": f"reading-{slug}.html{frag}" if r["ready"] else "",
+                            "page": f"reading-{slug}.html" if r["ready"] else "",
                             "soon": not r["ready"]})
         return out
 
@@ -141,9 +178,10 @@ def main():
         parts = []
         for it in items:
             if it["href"]:
-                parts.append(f'<a href="{esc(it["href"])}">{esc(it["title"])}</a>')
+                title = esc(it["title"]) + (f', {esc(it["section"])}' if it.get("section") else "")
+                parts.append(f'<a href="{esc(it["href"])}">{title}</a>')
                 if it.get("slug") and it["slug"] in quiz_slugs:
-                    parts.append(f'<a href="{esc(it["href"])}#reading-quiz">Reading quiz</a>')
+                    parts.append(f'<a href="{esc(it["page"])}#reading-quiz">Reading quiz</a>')
             elif it.get("soon"):
                 parts.append(f'{esc(it["title"])} <span class="muted">(coming soon)</span>')
             else:

@@ -104,12 +104,15 @@ By the end of the course, students will:
 - Estimate and interpret linear regression models in a geographic context
 - Diagnose spatial dependence in regression residuals using spatial autocorrelation measures
 - Compare spatial lag and spatial error models with non-spatial regression and justify a model choice
+
+### Unit 4: Local Models and Continuous Surfaces
+
+**Concept 10: Local Models and Clustering**
+
 - Apply geographically weighted regression (GWR) to examine how relationships vary across space
 - Apply geodemographic clustering to group places with similar characteristics and interpret the resulting clusters
 
-### Unit 4: Continuous Surfaces
-
-**Concept 10: Spatially Continuous Surfaces**
+**Concept 11: Spatially Continuous Surfaces**
 
 - Compute estimates at unsampled locations using Thiessen polygons and inverse distance weighting (IDW)
 - Interpret the semivariogram (nugget, sill, range) to describe spatial correlation and range of influence
@@ -118,8 +121,6 @@ By the end of the course, students will:
 ## Course Philosophy
 
 In a rapidly changing educational landscape, our time in class is becoming increasingly valuable. I strongly believe that in-class peer engagement, real-time critical thinking and real-world application of course concepts are the strongest facilitators of learning right now. This class is built around that belief, so in-class work makes up 70% of your grade.
-
-[Student agency and co-creation paragraph, carried over from the fall courses.]
 
 ## Course AI Policy
 
