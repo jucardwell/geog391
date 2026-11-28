@@ -1,0 +1,37 @@
+name: Verify PPA tutorial (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-l7z7nw]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: sudo apt-get update && sudo apt-get install -y libudunits2-dev libgdal-dev libgeos-dev libproj-dev
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::sf
+            any::spatstat
+            any::knitr
+            any::rmarkdown
+      - name: Render tutorial
+        run: |
+          cp ppa.qmd ppa_test.Rmd
+          Rscript -e 'rmarkdown::render("ppa_test.Rmd", output_format = rmarkdown::html_document(self_contained = FALSE))'
+          python3 - <<'PY'
+          import re, html
+          s = open("ppa_test.html").read()
+          t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s)))
+          for k in ["The two tests answer", "Against CSR, the stations", "Hospitals:", "High schools:", "A good card"]:
+              for m in re.finditer(re.escape(k), t):
+                  print("==", t[m.start():m.start() + 500])
+          PY
+          ls ppa_test_files/figure-html/
