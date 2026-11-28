@@ -159,7 +159,7 @@ When you finish, bring the count from item 1 and the distance between your two c
 | Psychiatric beds (Partner B) | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, fill in the table, and add the distance between the two weighted centers. Then write two or three sentences saying where the new psychiatric unit should go and why.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the table, and add the distance between the two weighted centers. Then write two or three sentences saying where the new psychiatric unit should go and why.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -187,7 +187,7 @@ area_ratio <- (e_psy$sx * e_psy$sy) / (e_gen$sx * e_gen$sy)
 
 The two weighted centers are `r fmt(d_gp, 1)` miles apart. The ellipse around hospitals with psychiatric beds covers `r fmt(100 * area_ratio)`% of the area of the ellipse around hospitals with general beds.
 
-A good card says something like this. Only `r n_psy` of the `r nrow(nc_hosp)` hospitals have psychiatric beds, so that center depends on a few large hospitals. The ellipses show how evenly each kind of care is spread across the state. A new psychiatric unit should go where the psychiatric ellipse is thin compared with the general one, which means a region that has general hospitals but few psychiatric beds. The card should name that region and point to the maps as evidence.
+A good exit ticket says something like this. Only `r n_psy` of the `r nrow(nc_hosp)` hospitals have psychiatric beds, so that center depends on a few large hospitals. The ellipses show how evenly each kind of care is spread across the state. A new psychiatric unit should go where the psychiatric ellipse is thin compared with the general one, which means a region that has general hospitals but few psychiatric beds. The exit ticket should name that region and point to the maps as evidence.
 
 ```{r, eval = FALSE}
 nc_hosp <- st_read("https://drive.google.com/uc?export=download&id=1K7lH1U6oQQ6sWXIqxOeFUYbWjdnxqx5a") |>

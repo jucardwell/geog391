@@ -200,7 +200,7 @@ When you finish, bring the normal-model probability to Part 3, along with a sent
 | Normal model (Partner B) | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, fill in the four numbers from the table, and add two or three sentences saying which estimate the health department should use and why.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the four numbers from the table, and add two or three sentences saying which estimate the health department should use and why.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -236,7 +236,7 @@ more15_norm <- 1 - pbinom(15, 30, p_norm)
 | B: normal-model daily probability | `r fmt(p_norm)` |
 | Joint: P(more than 15 in 30), normal model | `r fmt(more15_norm)` |
 
-A good card says something like this. Daily PM2.5 is right-skewed: most days sit a little below the mean and a few very smoky days pull the mean up. The normal curve is symmetric, so it puts too many days above 9.0 (`r fmt(p_norm)` vs `r fmt(p_emp)`), and that small gap grows to `r fmt(more15_norm)` vs `r fmt(more15_emp)` for more than 15 bad-air days in a month. The empirical estimate is the better one to use here.
+A good exit ticket says something like this. Daily PM2.5 is right-skewed: most days sit a little below the mean and a few very smoky days pull the mean up. The normal curve is symmetric, so it puts too many days above 9.0 (`r fmt(p_norm)` vs `r fmt(p_emp)`), and that small gap grows to `r fmt(more15_norm)` vs `r fmt(more15_emp)` for more than 15 bad-air days in a month. The empirical estimate is the better one to use here.
 
 ```{r, eval = FALSE}
 #### Partner A: binomial ####

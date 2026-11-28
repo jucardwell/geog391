@@ -51,7 +51,7 @@ lag_key <- lagsarlm(workplace_drop ~ pct_bachelors, data = county_covid, listw =
 err_key <- errorsarlm(workplace_drop ~ pct_bachelors, data = county_covid, listw = cov_w_key, zero.policy = TRUE)
 ```
 
-This tutorial runs over two class days. Day 1 covers ordinary least squares (OLS) regression and checking its residuals for spatial autocorrelation, and Day 2 covers spatial lag and spatial error models. Each day has its own walkthrough, partner practice and index card.
+This tutorial runs over two class days. Day 1 covers ordinary least squares (OLS) regression and checking its residuals for spatial autocorrelation, and Day 2 covers spatial lag and spatial error models. Each day has its own walkthrough, partner practice and exit ticket.
 
 ## Day 1 Walkthrough: OLS and Residual Moran's I {#walkthrough}
 
@@ -173,7 +173,7 @@ When you finish, bring your slope, p-value, R-squared, residual Moran's I and re
 | Hispanic or Latino (Partner B) | | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which predictor explains more and why the residual Moran's I means OLS is not enough.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which predictor explains more and why the residual Moran's I means OLS is not enough.
 :::
 
 ## Day 2 Walkthrough: Spatial Lag and Spatial Error Models {#walkthrough-2}
@@ -270,7 +270,7 @@ When you finish, bring your LM test choice, coefficients, AICs and residual Mora
 | Hispanic or Latino (Partner B) | | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -308,7 +308,7 @@ Each additional point of poverty goes with about `r fmt(coef(ka$ols)[2])` more p
 | Poverty | Error (adjRSerr p `r lmp(ka, "adjRSerr")`, adjRSlag p `r lmp(ka, "adjRSlag")`) | `r fmt(coef(ka$ols)[2], 3)` | `r fmt(coef(ka$err)["pct_pov"], 3)` | `r fmt(AIC(ka$ols), 1)`, `r fmt(AIC(ka$lag), 1)`, `r fmt(AIC(ka$err), 1)` | `r fmt(ka$err_mi)` (p `r pv(ka$err_mp)`) |
 | Hispanic or Latino | Error (adjRSerr p `r lmp(kb, "adjRSerr")`, adjRSlag p `r lmp(kb, "adjRSlag")`) | `r fmt(coef(kb$ols)[2], 3)` | `r fmt(coef(kb$err)["pct_hisp"], 3)` | `r fmt(AIC(kb$ols), 1)`, `r fmt(AIC(kb$lag), 1)`, `r fmt(AIC(kb$err), 1)` | `r fmt(kb$err_mi)` (p `r pv(kb$err_mp)`) |
 
-Lambda is `r fmt(ka$err$lambda)` for Partner A and `r fmt(kb$err$lambda)` for Partner B. A good card says something like this. For both predictors the tests point to a spatial error model, which means uninsurance clusters because of things the model leaves out that are shared by neighboring counties, such as regional job markets, the mix of employers that offer insurance, or distance to health care, rather than because one county's uninsurance spreads to the next. After the error model, the residuals are no longer significantly autocorrelated.
+Lambda is `r fmt(ka$err$lambda)` for Partner A and `r fmt(kb$err$lambda)` for Partner B. A good exit ticket says something like this. For both predictors the tests point to a spatial error model, which means uninsurance clusters because of things the model leaves out that are shared by neighboring counties, such as regional job markets, the mix of employers that offer insurance, or distance to health care, rather than because one county's uninsurance spreads to the next. After the error model, the residuals are no longer significantly autocorrelated.
 
 ```{r, eval = FALSE}
 nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX") |>

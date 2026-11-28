@@ -157,7 +157,7 @@ When you finish, bring your sample size, both estimates and both intervals to Pa
 | Whole sample (Partner B) | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining why the North Carolina intervals are so much wider.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining why the North Carolina intervals are so much wider.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -177,7 +177,7 @@ w <- function(ci) ci[2] - ci[1]
 
 The hand calculation for the mean matches `t.test()`. The North Carolina intervals are about `r round(w(a_m$conf.int) / w(b_m$conf.int))` times wider for the mean and `r round(w(a_p$conf.int) / w(b_p$conf.int))` times wider for the proportion. The whole-sample estimates fall inside the North Carolina intervals, so these data give no evidence that North Carolina differs from the whole sample.
 
-A good card says something like this. The margin of error shrinks with the square root of n. Partner A had only `r nrow(nc_brfss)` people and Partner B had `r fmt(nrow(brfss), 0)`, about `r round(nrow(brfss) / nrow(nc_brfss))` times as many, so Partner B's intervals are roughly √`r round(nrow(brfss) / nrow(nc_brfss))`, or about `r round(sqrt(nrow(brfss) / nrow(nc_brfss)))`, times narrower. A small sample can still give a sensible estimate, but we are much less sure where the true value is.
+A good exit ticket says something like this. The margin of error shrinks with the square root of n. Partner A had only `r nrow(nc_brfss)` people and Partner B had `r fmt(nrow(brfss), 0)`, about `r round(nrow(brfss) / nrow(nc_brfss))` times as many, so Partner B's intervals are roughly √`r round(nrow(brfss) / nrow(nc_brfss))`, or about `r round(sqrt(nrow(brfss) / nrow(nc_brfss)))`, times narrower. A small sample can still give a sensible estimate, but we are much less sure where the true value is.
 
 ```{r, eval = FALSE}
 brfss <- read_csv("https://drive.google.com/uc?export=download&id=11rKXmplEk0dcvi7lzEQ0OUrXDrnvK4MR")

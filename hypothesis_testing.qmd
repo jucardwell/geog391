@@ -50,7 +50,7 @@ pm_key <- t.test(meanpm_2016_2020 ~ rural, data = pm, var.equal = TRUE)
 temp_key <- t.test(summer_temp$av_summer_2010_2020, summer_temp$av_summer_2000_2010, paired = TRUE)
 ```
 
-This tutorial runs over two class days. Day 1 covers t-tests and Day 2 covers the chi-square test. Each day has its own walkthrough, partner practice and index card.
+This tutorial runs over two class days. Day 1 covers t-tests and Day 2 covers the chi-square test. Each day has its own walkthrough, partner practice and exit ticket.
 
 ## Day 1 Walkthrough: T-Tests {#walkthrough}
 
@@ -180,7 +180,7 @@ When you finish, bring your hypotheses, p-value and effect size to Day 1 Togethe
 | March-May vs. May-December (Partner B) | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences describing each result in plain language, with its effect size, for example "rural counties dropped ___ points less than non-rural counties."
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences describing each result in plain language, with its effect size, for example "rural counties dropped ___ points less than non-rural counties."
 :::
 
 ## Day 2 Walkthrough: Chi-Square Test {#walkthrough-2}
@@ -276,7 +276,7 @@ When you finish, bring your table, the percentage of each group with a high comm
 | Income and commute (Partner B) | | | | |
 
 ::: {.deliver}
-Each pair turns in one index card before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining each result in plain language, using the percentages.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining each result in plain language, using the percentages.
 :::
 
 ## Answer Key {#answer-key .answer-key}
