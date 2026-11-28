@@ -122,9 +122,9 @@ Repeat this process for your second city using the same model specification. Fin
 
 Relate these differences back to your earlier research and interpretation of each city. Use this comparison to explain how and why these processes may operate differently across space, and how this demonstrates spatial nonstationarity.
 
-### Optional Extension: GWR
+### Local Relationships With GWR
 
-If you want to look at nonstationarity within a city, not only between your two cities, fit a geographically weighted regression for one or both cities with the same outcome and predictors. Map the local coefficients, mark where they are significant, and compare the GWR with your OLS model using AICc. Explain what the local coefficients add to your comparison of the two cities.
+Fit a geographically weighted regression for your primary city with the same outcome and standardized predictors. Report the bandwidth, map the local coefficients and mark where they are significant, and compare the GWR with your OLS model using AICc. Explain what the local coefficients show about how relationships vary within the city, and use this in your comparison of the two cities.
 
 ## Report
 
@@ -145,3 +145,14 @@ Your final section should clearly compare your two cities and explain how and wh
 ## Presentation
 
 On the last day of class, you and your partner give a 5-minute presentation that succinctly presents results in a meaningful way. The presentation should be developed around key takeaways and interpretation, not a walk-through of the report.
+
+## Rubric (20 Points)
+
+| Part | Points | Criteria |
+|---|---|---|
+| Segregation patterns | 4 | Descriptive statistics table of ICE for each city (1); well-designed ICE map for each city, interpreted with cited background research (1.5); correctly runs and interprets Moran's I and LISA for each city, with LISA maps (1.5) |
+| Hypotheses | 3 | Chooses a primary city and summarizes 2–3 credible sources (1); hypothesizes the relative strength of redlining and home value in the primary city (1); hypothesizes the direction, strength and importance of the additional process, with justification (1) |
+| Models | 5 | Correctly standardizes predictors, runs OLS for both cities and interprets the coefficients against the hypotheses (2); correctly tests the residuals with Moran's I and, where needed, runs and interprets a spatial error model (1); correctly fits and interprets a GWR for the primary city, with local coefficient maps and an AICc comparison with OLS (2) |
+| Comparison | 4 | Compares the strength and direction of relationships, the most influential variables and spatial autocorrelation across the two cities (2); explains the differences with each city's history and context and connects them to spatial nonstationarity (2) |
+| Report | 2 | Polished, well-organized knitted .html that follows the assignment structure, integrates research throughout and cites sources consistently |
+| Presentation | 2 | Five minutes, built around key takeaways rather than a walk-through, with both partners presenting |
