@@ -44,9 +44,9 @@ def main(src):
         t = r["day_type"]
         kind = {"No class": "off", "Case study prep": "prep", "Case study": "case", "Final": "final"}.get(t, "concept")
         topic, note = r["topic"], ""
-        m = re.search(r"\s*\((?:Julia away; )?guest proctor\)", topic)
+        m = re.search(r"\s*\(on your own; no class meeting\)", topic)
         if m:
-            topic, note = topic[:m.start()], "guest proctor"
+            topic, note = topic[:m.start()], "on your own, no class meeting"
         date, end = r["date"], ""
         if kind == "off":
             low = topic.lower()

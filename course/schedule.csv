@@ -12,10 +12,10 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 10,2027-01-29,,4,1,C4,concept,Probability distributions,Probability tutorial: binomial and normal probabilities,probability#Simple Event Probabilities,probability,,,
 11,2027-02-01,,5,1,C5,concept,Sampling and the CLT,Central Limit Theorem tutorial: sampling distributions,sampling-and-estimation#part 1;probability#Natural Samples,clt,,HW 3,
 12,2027-02-03,,5,1,C5,concept,Estimation and confidence intervals,Estimation in Sampling tutorial: confidence intervals,sampling-and-estimation#part 2,estimation_sampling,,,
-13,2027-02-05,,5,1,Unit 1,prep,Case Study 1 prep,Practice case in pairs,,,,HW 4,
+13,2027-02-05,,5,1,C5,concept,Estimation in practice,Designing a Sample,,,,HW 4,
 ,2027-02-08,,6,1,,off,No class: Well-Being Day,,,,,,
-14,2027-02-10,,6,1,Unit 1,case,Case Study 1,"In class, closed book",,,,,guest proctor
-15,2027-02-12,,6,2,C5,concept,Estimation in practice,Designing a Sample,,,,,
+14,2027-02-10,,6,1,Unit 1,prep,Case Study 1 review,Work the practice case on your own and check it against the key,,,,,"on your own, no class meeting"
+15,2027-02-12,,6,1,Unit 1,case,Case Study 1,"In class, closed book",,,,,
 16,2027-02-15,,7,2,C6,concept,Hypothesis testing: t-tests,"Hypothesis Testing tutorial, part 1: t-tests",hypothesis-testing#part 1,hypothesis_testing,,,
 17,2027-02-17,,7,2,C6,concept,Hypothesis testing: chi-square,"Hypothesis Testing tutorial, part 2: chi-square tests",hypothesis-testing#part 2,hypothesis_testing,,,
 18,2027-02-19,,7,2,C6,concept,Choosing and interpreting tests,Choosing and Interpreting Tests,,,,,
@@ -37,7 +37,7 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 32,2027-04-02,,13,4,C10,concept,Geographically weighted regression,Geographically Weighted Regression tutorial,beyond-one-model#part 1 (GWR),gwr,,,
 33,2027-04-05,,14,4,C11,concept,Continuous surfaces and IDW,"Continuous Surfaces tutorial, part 1: inverse distance weighting",continuous-surfaces#intro and IDW,continuous_surfaces,,,
 34,2027-04-07,,14,4,C11,concept,Kriging and comparing interpolators,"Continuous Surfaces tutorial, part 2: semivariograms and kriging",continuous-surfaces#kriging and covariates,continuous_surfaces,,,
-35,2027-04-09,,14,4,C10,concept,Geodemographic clustering,Geodemographic Clustering tutorial: k-means,beyond-one-model#part 2 (clustering),clustering,,,guest proctor
+35,2027-04-09,,14,4,C10,concept,Geodemographic clustering,Geodemographic Clustering tutorial on your own; turn in the partner practice on Canvas,beyond-one-model#part 2 (clustering),clustering,,,"on your own, no class meeting"
 ,2027-04-12,,15,4,,off,No class,,,,,,
 36,2027-04-14,,15,4,Unit 4,prep,Case Study 4 prep,Practice case in pairs,,,,HW 9,
 37,2027-04-16,,15,4,Unit 4,case,Case Study 4,"In class, closed book",,,,,
