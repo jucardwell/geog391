@@ -4,7 +4,7 @@ title: "Command Compendium"
 
 ## How to Use the Command Compendium
 
-The Command Compendium collects the R commands used in the tutorials and homework. Each command is written as a general template, so you can reuse it with any dataset.
+The Command Compendium collects the R commands used in the tutorials and homework. Each command is written as a general template.
 
 ### Finding a Command
 
