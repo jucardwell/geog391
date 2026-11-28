@@ -2,7 +2,7 @@
 
 ### Format
 
-- In the University's final exam slot for this class, after the final project presentations.
+- In the University's final exam slot for this class.
 - Closed book and handwritten. You will not write any code.
 - Eight questions, each worth 2 points, with two questions from each unit.
 - The questions give you maps, plots and R output from datasets you have not seen before and ask you to interpret them.

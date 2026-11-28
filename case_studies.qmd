@@ -56,7 +56,7 @@ page-layout: full
 ::: case-body
 ::: case-side
 ```{=html}
-<div class="legend-box"><div class="legend-title">Final Exam</div><span>University final exam slot, after the final project presentations</span><span class="muted">Closed book, cumulative.</span></div>
+<div class="legend-box"><div class="legend-title">Final Exam</div><span>University final exam slot</span><span class="muted">Closed book, cumulative.</span></div>
 <p>Covers all four units. Replaces one case study grade.</p>
 ```
 :::
