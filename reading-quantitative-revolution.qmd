@@ -38,7 +38,7 @@ The Quantitative Revolution borrowed heavily from the philosophy of **positivism
 - **Models and theory:** Simplified mathematical models can help explain how spatial processes work
 - **Quantification:** Geographic phenomena should be measured, and those measurements should be analyzed using statistics
 
-The Quantitative Revolution also grew out of World War II. During the war, many American geographers worked for the federal government, especially in the Research and Analysis Branch of the Office of Strategic Services (OSS), where they produced maps, terrain studies, and regional intelligence reports for the military. Hartshorne himself led the geography division of the OSS. This work pushed geographers toward applied, problem-solving research and exposed them to fields like operations research, which used mathematical models and statistics to solve logistical problems such as routing supplies and locating facilities. After the war, federal funding for science grew rapidly (the National Science Foundation was created in 1950), and many veterans entered graduate school on the GI Bill. Together, these changes moved geography toward research that was more systematic and more mathematical.
+The Quantitative Revolution also grew out of World War II. During the war, many American geographers worked for the federal government, especially in the Research and Analysis Branch of the Office of Strategic Services (OSS), where they produced maps, terrain studies, and regional intelligence reports for the military. Hartshorne himself led the geography division of the OSS. This work pushed geographers toward applied, problem-solving research and exposed them to fields like operations research, which used mathematical models and statistics to solve logistical problems such as routing supplies and locating facilities. It also exposed a weakness in geography. Trained mostly in regional description, geographers were not equipped to do the kind of systematic, quantitative analysis the war effort needed, and they often had to borrow methods from other fields. After the war, federal funding for science grew rapidly (the National Science Foundation was created in 1950), and many veterans entered graduate school on the GI Bill. Together, these changes moved geography toward research that was more systematic and more mathematical.
 
 ### Where the Revolution Happened
 
@@ -46,7 +46,7 @@ The University of Washington in the late 1950s is usually considered the center 
 
 In 1963, Ian Burton published "The Quantitative Revolution and Theoretical Geography" in *The Canadian Geographer*, where he famously declared that the revolution was already over, in the sense that quantitative approaches had become an accepted part of the discipline.
 
-The Quantitative Revolution also coincided with the arrival of computers in universities. Computers made it possible to run statistical analyses on large datasets that would have been impossible to calculate by hand, and some of the earliest work that would eventually become GIS came out of this same community.
+The Quantitative Revolution also coincided with the arrival of computers in universities. Computers made it possible to run statistical analyses on large datasets, and some of the earliest work that would eventually become GIS came out of this same community. A **Geographic Information System (GIS)** is software for storing, analyzing, and mapping data that is tied to locations on the Earth's surface.
 
 ### Early Models and "Laws"
 
