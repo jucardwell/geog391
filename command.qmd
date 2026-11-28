@@ -804,6 +804,8 @@ p_value
 ### L-function
 
 ```{r, eval=F}
+#transform = expression(. - r) plots L(r) - r, so the expected line is flat at 0
+#above the envelope = clustered at that distance, below = dispersed, inside = consistent with the null model
 #compare against CSR (homogeneous Poisson). Correction corrects for edge effects.
 l_funct_csr <- envelope(
   data.ppp,
@@ -812,7 +814,7 @@ l_funct_csr <- envelope(
   correction = "border",
   transform = expression(. - r)
 )
-plot(l_funct_csr)
+plot(l_funct_csr, legend = FALSE, ylab = "L(r) - r")
 
 #if the first-order pattern is not uniform, compare against an inhomogeneous Poisson
 #simulate from the KDE and give Linhom the same KDE
@@ -824,7 +826,7 @@ l_funct_inhom <- envelope(
   funargs = list(lambda = kernel_density, correction = "border"),
   transform = expression(. - r)
 )
-plot(l_funct_inhom)
+plot(l_funct_inhom, legend = FALSE, ylab = "L(r) - r")
 ```
 
 ## Spatial Autocorrelation and Spatial Modeling

@@ -193,7 +193,7 @@ Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so
 - L(d) − d inside the envelope: consistent with CSR at that distance
 - L(d) − d below the envelope: fewer neighbors within distance d than CSR would produce (dispersion at that distance)
 
-Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of 10 to 20 miles (because stations are concentrated in cities). In R, `envelope(pattern, Lest, nsim = 99)` calculates the L-function with a simulation envelope under CSR, and `Linhom()` is used with an inhomogeneous null model.
+Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of 10 to 20 miles (because stations are concentrated in cities). In R, `envelope(pattern, Lest, nsim = 99, transform = expression(. - r))` calculates the L-function with a simulation envelope under CSR and plots it as L(r) − r (R calls the distance r instead of d), and `Linhom()` is used with an inhomogeneous null model.
 
 ## Scale and the Study Window
 
