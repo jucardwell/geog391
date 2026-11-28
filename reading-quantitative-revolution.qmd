@@ -83,7 +83,7 @@ Feminist geographers argued that the "rational economic actor" at the center of 
 
 ### Critical GIS
 
-As GIS grew in the 1980s and 1990s, many of these critiques were directed at it as well. The book *Ground Truth: The Social Implications of Geographic Information Systems* (edited by John Pickles, 1995, who was a faculty member in our department for a long time) argued that GIS was not a neutral tool: it reflected the priorities of the militaries, governments, and corporations that funded and used it, and it tended to represent the world in ways that left some people and forms of knowledge out. The Introduction to Space reading returns to this idea when it discusses "authoritative" data sources.
+As GIS grew in the 1980s and 1990s, many of these critiques were directed at it as well. The book *Ground Truth: The Social Implications of Geographic Information Systems* (edited by John Pickles, 1995, who was a faculty member in our department for a long time) argued that GIS was not a neutral tool: it reflected the priorities of the militaries, governments, and corporations that funded and used it, and it tended to represent the world in ways that excluded marginalized groups and forms of knowledge. The Introduction to Space reading returns to this idea when it discusses "authoritative" data sources.
 
 ## Legacy
 
