@@ -145,14 +145,14 @@ tm_shape(gwr_results) +
 Local R-squared shows how well the model fits around each county. Low values mark places where `pct_bachelors` explains little and something else drives the drop in workplace visits.
 :::
 
-```{r, fig.alt = "Map of local R-squared from the GWR by North Carolina county, in green classes with a legend. Local R-squared is above 0.9 across most of the Piedmont, including Mecklenburg, Guilford and the Triangle, and lowest in the far western mountains around Cherokee, Clay, Buncombe and Henderson, where it falls below 0.5."}
+```{r, fig.alt = "Map of local R-squared from the GWR by North Carolina county, in green classes with a legend. Local R-squared is above 0.8 across most of the Piedmont and Coastal Plain, including Mecklenburg, Guilford and the Triangle. It is lowest in the far western mountains around Cherokee, Clay, Buncombe and Henderson, where it falls below 0.5, and it is also lower along the northeast coast, including Dare and Currituck."}
 tm_shape(gwr_results) +
   tm_polygons(fill = "Local_R2",
               fill.scale = tm_scale_intervals(style = "pretty", values = "brewer.greens"),
               fill.legend = tm_legend(title = "Local R-squared"))
 ```
 
-Local R-squared runs from `r fmt(min(sdf_key$Local_R2))` to `r fmt(max(sdf_key$Local_R2))`. The model fits best in the Piedmont and worst in the far western mountains, the same place where the slopes are not significant, so education explains little of the change in workplace visits there.
+Local R-squared runs from `r fmt(min(sdf_key$Local_R2))` to `r fmt(max(sdf_key$Local_R2))`. The model fits best in the Piedmont and worst in the far western mountains, the same place where the slopes are not significant, so education explains little of the change in workplace visits there. Fit is also weaker along the northeast coast.
 
 ## Part 2: Partner Practice {#partner-practice}
 
@@ -244,7 +244,7 @@ row_txt <- function(k) paste(fmt(coef(k$ols)[2]), fmt(summary(k$ols)$r.squared),
 | Urban | `r row_txt(ka)` |
 | Rural | `r row_txt(kb)` |
 
-In both groups, each local regression uses about `r ka$bw` to `r kb$bw` nearby tracts. Each additional percentage point of adults with a bachelor's degree goes with about \$`r fmt(1000 * coef(ka$ols)[2], 0)` more in median home value in urban tracts and \$`r fmt(1000 * coef(kb$ols)[2], 0)` more in rural tracts.
+The bandwidth is `r ka$bw` tracts for the urban model and `r kb$bw` tracts for the rural model. Each additional percentage point of adults with a bachelor's degree goes with about \$`r fmt(1000 * coef(ka$ols)[2], 0)` more in median home value in urban tracts and \$`r fmt(1000 * coef(kb$ols)[2], 0)` more in rural tracts.
 
 A good card says something like this. The two OLS slopes are close, so splitting the state into urban and rural tracts barely changes the global answer. Within each group, though, the local slopes range widely, from `r fmt(ka$q[1])` to `r fmt(ka$q[3])` in urban tracts and from `r fmt(kb$q[1])` to `r fmt(kb$q[3])` in rural tracts, and the AICc falls by about `r fmt(ka$aicc_ols - ka$aicc_gwr, 0)` (urban) and `r fmt(kb$aicc_ols - kb$aicc_gwr, 0)` (rural) when the slope can vary. So one regression is not enough for North Carolina: the link between education and home values changes from place to place, not only between urban and rural areas. The urban county with the highest median local slope is `r top_county(ka)`, and the rural county with the highest is `r top_county(kb)`. Local slopes come from overlapping neighborhoods and many tests, so the map shows where to look more closely, not a separate cause in each tract.
 
@@ -284,4 +284,16 @@ tm_shape(urban_results) +
               fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.purples",
                                               value.na = "grey85", label.na = "Not significant"),
               fill.legend = tm_legend(title = "Local slope for\npc_bach"))
+```
+
+```{r, echo = FALSE, fig.alt = "GWR_KEYMAP_ALT"}
+key_map <- function(k, title) {
+  res <- k$sdf |> mutate(slope_if_sig = ifelse(abs(pc_bach_TV) > 1.96, pc_bach, NA))
+  tm_shape(res) +
+    tm_polygons(fill = "slope_if_sig", col_alpha = 0,
+                fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.purples",
+                                                value.na = "grey85", label.na = "Not significant"),
+                fill.legend = tm_legend(title = title))
+}
+tmap_arrange(key_map(ka, "Urban tracts:\nlocal slope"), key_map(kb, "Rural tracts:\nlocal slope"), ncol = 1)
 ```
