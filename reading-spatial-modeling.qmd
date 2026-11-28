@@ -20,7 +20,7 @@ Topological approaches use the topology of features to define neighborhoods. The
 
 Topological neighborhoods are often considered the standard for areal data. Because boundaries in areal data are often arbitrary and therefore there is an expectation of strong interaction across borders, topological approaches offer a reasonable estimation of interaction. Marked point data cannot be analyzed using topological neighborhoods given that points do not touch.
 
-![](readings/media/spatial-modeling/media/image1.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image1.png){fig-alt="Map of a downtown Chapel Hill census tract highlighted in blue, with the surrounding tracts that touch it shown in gray as its queen's case first-order neighbors."}
 
 Queen's Case First-Order Neighborhood of Downtown Chapel Hill census tract
 
@@ -28,7 +28,7 @@ Queen's Case First-Order Neighborhood of Downtown Chapel Hill census tract
 
 Distance-based approaches define neighborhoods based on how far different observations are from the feature. For instance, a 5-mile neighborhood would consider any feature within 5 miles of the feature of interest to be a neighbor. Changing the scale of the neighborhood changes how "global" or "local" your neighborhood definition is.
 
-![](readings/media/spatial-modeling/media/image2.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image2.png){fig-alt="Map of the same downtown Chapel Hill census tract highlighted in blue, with all tracts within 20 miles shown in gray. The 20-mile neighborhood includes many more tracts than the queen's case neighborhood."}
 
 20-mile Neighborhood of Downtown Chapel Hill census tract
 
@@ -44,17 +44,17 @@ Once we have defined our neighborhoods, we can begin analyzing our dataset for s
 
 We will use Moran's I to quantify global spatial structure. Moran's I provides a single value from -1 to 1 that describes how clustered, random, or dispersed the data is at the global level.
 
-![](readings/media/spatial-modeling/media/image3.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image3.png){fig-alt="Five grids of black and white cells arranged from a checkerboard pattern on the left to large blocks of the same color on the right. Below them an arrow shows that Moran's I below its expected value indicates dispersion, near its expected value indicates randomness, and above it indicates clustering."}
 
 For instance, median household income by census tract across North Carolina has a Moran's I value of .59, indicating strong clustering.
 
-![](readings/media/spatial-modeling/media/image4.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image4.png){fig-alt="Choropleth map of median household income by census tract across North Carolina, in five classes from about 13,000 to 250,000 dollars. Higher incomes cluster in and around the larger metro areas."}
 
 Median Household Income across North Carolina
 
 The formula for Moran's I is as follows:
 
-![](readings/media/spatial-modeling/media/image5.png){fig-alt=""}
+$$I = \frac{n}{W} \cdot \frac{\sum_{i}\sum_{j} w_{ij}(x_i - \bar{x})(x_j - \bar{x})}{\sum_{i}(x_i - \bar{x})^2}$$
 
 Terms:
 
@@ -66,7 +66,7 @@ Terms:
 
 -   $w_{ij}$ Spatial weight between location i and j, indicating how "connected" or "close" two locations are. Often 1 for neighbors, 0 otherwise.
 
--   $W$: Sum of all spatial weights, $W\  = \ \Sigma_{i\ }\Sigma_{j}W_{ij}$W
+-   $W$: Sum of all spatial weights, $W = \sum_{i}\sum_{j} w_{ij}$
 
 Description:
 
@@ -86,7 +86,7 @@ Interpretation:
 
 Moran's I is conceptually similar to a correlation coefficient but applied to spatial data, accounting for neighborhood structure.
 
-Like discussed in the Point Pattern chapter, structure in spatial data can emerge from chance alone. Therefore, we also need to test our Moran's I value for significance. To assess whether the observed Moran's I reflects a meaningful spatial pattern, it is compared to the theoretical Moran's I distribution under the null hypothesis of spatial randomness. We can also generate an empirical probability distribution for significance testing using Monte Carlo simulations.
+As discussed in the Point Pattern Analysis reading, structure in spatial data can emerge from chance alone. Therefore, we also need to test our Moran's I value for significance. To assess whether the observed Moran's I reflects a meaningful spatial pattern, it is compared to the theoretical Moran's I distribution under the null hypothesis of spatial randomness. We can also generate an empirical probability distribution for significance testing using Monte Carlo simulations.
 
 #### Local Indicators of Spatial Autocorrelation (LISA)
 
@@ -103,17 +103,17 @@ $\sum_{j}^{}{}$= sum over neighboring locations $j$
 
 The map below shows the significant LISA values for median household income across North Carolina
 
-![](readings/media/spatial-modeling/media/image6.png){fig-alt=""}
+![](readings/media/spatial-modeling/media/image6.png){fig-alt="Map of significant LISA clusters of median household income by census tract across North Carolina. High-High clusters appear around the larger metro areas, Low-Low clusters appear in several rural areas, a few tracts are High-Low or Low-High outliers, and most tracts are not significant."}
 
-LISA analysis allows us to identify where statistically significant clustering or dispersion is occurring geographically in our dataset and can be interpreted as follows:
+LISA analysis allows us to identify where statistically significant clusters and spatial outliers occur in our dataset and can be interpreted as follows:
 
 High--High (HH): Location has a high value, and neighbors also have high values; indicates a cluster of high values.
 
 Low--Low (LL): Location has a low value, and neighbors also have low values; indicates a cluster of low values.
 
-High--Low (HL): Location has a high value, but neighbors are low; indicates dispersion
+High--Low (HL): Location has a high value, but neighbors are low; indicates a spatial outlier
 
-Low--High (LH): Location has a low value, but neighbors are high; indicates dispersion
+Low--High (LH): Location has a low value, but neighbors are high; indicates a spatial outlier
 
 ## Spatial Modeling
 

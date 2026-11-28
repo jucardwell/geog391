@@ -30,11 +30,11 @@ Discrete distributions describe variables that take on distinct countable values
 
 To understand how probability distributions work, consider the normal distribution shown below. The normal distribution is one of the most widely used theoretical probability distributions. It is characterized by a bell-shaped curve that is symmetric around its mean, with most observations concentrated near the center and fewer observations appearing farther from the mean. When working with a probability distribution, we are often interested in the probability that an observation falls below or above a specific value. In a normal distribution, this probability is represented by the area under the curve to the left or right of that value. By calculating or summing this area, we obtain the probability that a randomly selected observation is less than the specified value.
 
-![](readings/media/probability/media/image1.png){fig-alt=""}
+![](readings/media/probability/media/image1.png){fig-alt="A normal probability density curve with a vertical line to the right of the mean. The area under the curve to the left of the line is shaded, showing the probability that a value falls below that point."}
 
 Probability distributions can take many different shapes because different real-world phenomena produce different patterns of outcomes. Some variables tend to cluster symmetrically around an average value, while others are skewed toward larger or smaller values or contain greater variability. Despite these differences in shape, all probability distributions share the same underlying purpose: describing how probabilities are distributed across the possible values of a random variable.
 
-![](readings/media/probability/media/image2.png){fig-alt=""}
+![](readings/media/probability/media/image2.png){fig-alt="Diagram of common probability distributions and how they are related, including the uniform, Bernoulli, binomial, hypergeometric, geometric, negative binomial, Poisson, exponential, Weibull, log normal, normal, Student's t, chi-squared, gamma and beta distributions, each with a small sketch of its shape."}
 
 Selecting an appropriate probability distribution depends on the characteristics of the data, whether the variable is discrete or continuous, the underlying process being modeled, and the assumptions required by statistical methods. In many of the statistical tests that we are going to use in this class, the choice of probability distribution is already built into the method itself.
 

@@ -7,7 +7,7 @@ reading: beyond-one-model
 
 The models in the Spatial Modeling reading (OLS, the spatial lag model, and the spatial error model) are all **global models**. They estimate one set of coefficients for the entire study area, which assumes that the relationship between each variable and the outcome is the same everywhere. As discussed in the Introduction to Space reading, this is often not true. Spatial processes are frequently **non-stationary**, meaning that the way a process operates can change across space.
 
-This chapter introduces two approaches that move beyond a single global description of the data. **Geographically weighted regression (GWR)** allows the relationships in a regression model to vary across space. **Geodemographic clustering** uses many variables at once to group places into types of neighborhoods with similar characteristics.
+This reading introduces two approaches that move beyond a single global description of the data. **Geographically weighted regression (GWR)** allows the relationships in a regression model to vary across space. **Geodemographic clustering** uses many variables at once to group places into types of neighborhoods with similar characteristics.
 
 ## Geographically Weighted Regression (GWR)
 
@@ -34,7 +34,7 @@ To estimate the regression at each location, GWR uses the observations around th
 
 ### Kernels and Bandwidth
 
-The weights in a GWR are defined by a **kernel**, which is a function that decreases the weight of an observation as distance from the regression point increases. Two of the most common kernels are the Gaussian kernel, where weights decrease smoothly with distance, and the bi-square kernel, where weights decrease with distance and become zero beyond a certain distance.
+The weights in a GWR are defined by a **kernel**, which is a function that decreases the weight of an observation as distance from the regression point increases. Two of the most common kernels are the Gaussian kernel, where weights decrease smoothly with distance, and the bisquare kernel, where weights decrease with distance and become zero beyond a certain distance.
 
 The **bandwidth** controls how quickly the weights decrease, which determines how many observations contribute to each local regression. The bandwidth can be:
 
@@ -53,7 +53,7 @@ The output of a GWR is a set of local estimates for every location, which are us
 
 GWR can also be compared to a global OLS model using the AICc. If the GWR has a noticeably lower AICc, this suggests that allowing the relationships to vary across space improves the model. Checking the residuals of the GWR for spatial autocorrelation (using Moran's I) is also a useful diagnostic.
 
-![GWR of median home value on percent of adults with a bachelor's degree, North Carolina counties (ACS 2023, adaptive bi-square kernel with 20 neighbors). The global OLS coefficient is about 7,200 dollars per percentage point, but the local coefficients range from about 3,400 dollars in the northern Piedmont to about 10,500 dollars in the northeast.](readings/media/beyond-one-model/bom_gwr.png){fig-alt="Maps of North Carolina counties showing the local GWR coefficient for percent with a bachelor's degree and the local R-squared"}
+![GWR of median home value on percent of adults with a bachelor's degree, North Carolina counties (ACS 2023, adaptive bisquare kernel with 20 neighbors). The global OLS coefficient is about 7,200 dollars per percentage point, but the local coefficients range from about 3,400 dollars in the northern Piedmont to about 10,500 dollars in the northeast.](readings/media/beyond-one-model/bom_gwr.png){fig-alt="Maps of North Carolina counties showing the local GWR coefficient for percent with a bachelor's degree and the local R-squared"}
 
 ### Cautions and Extensions
 
@@ -69,7 +69,7 @@ GWR is primarily an **exploratory** tool. It is very good at showing *where* rel
 
 GWR asks how relationships between variables change across space. Geodemographic clustering asks a different question: can places be grouped into a small number of types based on many characteristics at once? **Geodemographics** is the classification of places (usually small areas like census tracts or block groups) into groups based on their demographic, social, economic, and housing characteristics. The idea is that neighborhoods with similar characteristics are likely to have similar needs and behaviors, regardless of where they are located.
 
-The idea of classifying neighborhoods is not new. Charles Booth's poverty maps of London in the late 1800s classified streets into categories based on the income and social class of their residents. Modern geodemographic classifications grew out of the availability of census data and computing in the 1970s. Commercial systems like Claritas PRIZM (now owned by Nielsen) and Esri Tapestry are used widely in marketing and retail site selection, and open classifications, like the UK's Output Area Classification, are used in public policy and research. In the U.S., geodemographic classifications are also used in public health to target interventions and in planning to understand how neighborhoods are changing.
+The idea of classifying neighborhoods is not new. Charles Booth's poverty maps of London in the late 1800s classified streets into categories based on the income and social class of their residents. Modern geodemographic classifications grew out of the availability of census data and computing in the 1970s. Commercial systems like Claritas PRIZM and Esri Tapestry are used widely in marketing and retail site selection, and open classifications, like the UK's Output Area Classification, are used in public policy and research. In the U.S., geodemographic classifications are also used in public health to target interventions and in planning to understand how neighborhoods are changing.
 
 ### K-Means Clustering
 

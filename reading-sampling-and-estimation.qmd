@@ -7,7 +7,7 @@ reading: sampling-and-estimation
 
 In most research, it is not possible to measure every member of a population. We cannot measure air quality at every location in North Carolina, survey every household in Durham, or count every tree in the Duke Forest. Instead, we collect a **sample** and use it to make inferences about the larger **population**. As introduced in the Probability reading, this introduces sampling uncertainty: a different sample would produce a somewhat different result.
 
-This chapter introduces sampling designs (including spatial sampling designs), the sampling distribution and the Central Limit Theorem, and confidence intervals, which allow us to quantify the uncertainty in an estimate.
+This reading introduces sampling designs (including spatial sampling designs), the sampling distribution and the Central Limit Theorem, and confidence intervals, which allow us to quantify the uncertainty in an estimate.
 
 ## Populations and Samples
 
@@ -26,7 +26,7 @@ For an estimate to be useful, the sample should be **representative** of the pop
 
 ## Sampling Designs
 
-The way a sample is selected is called the **sampling design**. In a **probability sample**, every member of the population has a known, nonzero chance of being selected. Probability samples are required for the statistical inference methods in this course. In a **non-probability sample**, such as a convenience sample (surveying whoever is easiest to reach) or a volunteer sample, there is no way to know how representative the sample is.
+The way a sample is selected is called the **sampling design**. In a **probability sample**, every member of the population has a known, nonzero chance of being selected. Classical statistical inference assumes a probability sample. Much geographic data is not a planned sample at all; see the note on natural samples in the Probability reading. In a **non-probability sample**, such as a convenience sample (surveying whoever is easiest to reach) or a volunteer sample, there is no way to know how representative the sample is.
 
 The common probability sampling designs are:
 

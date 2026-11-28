@@ -85,7 +85,7 @@ By the end of the course, students will:
 
 **Concept 7: Patterns in Events**
 
-- Distinguish random, clustered, and regular event patterns
+- Distinguish random, clustered, and dispersed event patterns
 - Compute and interpret nearest-neighbor and density-based methods to assess complete spatial randomness (CSR) and determine statistical significance
 - Create point maps and kernel density surfaces of event patterns
 - Evaluate the effects of scale and edge boundaries on event pattern analysis
