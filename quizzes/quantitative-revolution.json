@@ -79,6 +79,17 @@
    "why": "OSS work pushed geographers toward applied, mathematical problem solving, and the NSF (1950) and the GI Bill fueled the shift after the war."
   },
   {
+   "q": "What weakness in geography did wartime work expose?",
+   "options": [
+    "Geographers could not draw maps",
+    "Geographers, trained mostly in regional description, were not equipped for systematic, quantitative analysis",
+    "Geography had too many statistics courses",
+    "Geographers refused to work for the government"
+   ],
+   "answer": 1,
+   "why": "Wartime work called for systematic, quantitative analysis, and geographers often had to borrow methods from fields like operations research."
+  },
+  {
    "q": "Which university is usually considered the center of the Quantitative Revolution in the late 1950s?",
    "options": [
     "University of Iowa",
