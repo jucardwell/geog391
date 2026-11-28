@@ -2,11 +2,32 @@
 title: "Introduction to Space"
 reading: introduction-to-space
 ---
+
+## Overview
+
 A common headache in classical statistics is the \'[spatial problem](https://courses.ems.psu.edu/geog586/node/641)\': the fact that spatial data inherently violate the fundamental assumption of independent observations. Rather than treating this as a problem, **Quantitative Methods in Geography** focus on leveraging the unique characteristics of spatial data to extract more information from data with a locational component. This reading conceptually introduces the unique components of spatial data, which will set you up to learn how to use these components to gain deeper insights from this type of data.
 
 ## What Is Spatial Data?
 
 Spatial data is any data that can be tied to a specific location on Earth. In general, spatial data includes both location and attribute components. The location tells us where a feature is in the world and must be represented using a coordinate system, which provides a standardized way of expressing position on the Earth's surface. The attributes provide additional information about what exists or occurs at that location (i.e. the non-spatial variables).
+
+### Coordinate Systems
+
+There are two main types of coordinate systems. A **geographic coordinate system** records location as latitude and longitude, which are angles measured on a three-dimensional model of the Earth. Because they are angles rather than distances, a degree of longitude covers about 69 miles at the equator but only about 56 miles in North Carolina, and it shrinks to zero at the poles. A **projected coordinate system** flattens the Earth onto a two-dimensional surface and records location as x and y distances (for instance, meters or feet) from an origin.
+
+Every projection distorts something (area, shape, distance, or direction), so projections are chosen to keep distortion small for a particular region and purpose. In this course we often use **NC State Plane**, which is designed to keep distortion very low within North Carolina. Any method that uses distance (which is most of the methods in this course) should be run on data in a projected coordinate system, and all of the layers in an analysis should be in the same coordinate system.
+
+## Kinds of Data
+
+Before analyzing any dataset, it is helpful to know how and why it was collected.
+
+- **Primary data:** Data you collect yourself for your own research question, for instance, a survey you design or air quality readings you take with a sensor. You control how the data are collected, but primary data are expensive and slow to collect, and they usually cover a small area or a small number of people.
+- **Secondary data:** Data that someone else collected, often for a different purpose, such as the American Community Survey or EPA air quality monitoring data. Most of the data in this course are secondary data. Secondary data are cheap and often cover large areas, but you have to work with the variables, units, and time periods that someone else chose.
+
+Data can also be recorded for individuals or for groups:
+
+- **Individual data:** Each observation is a single person, household, or event, such as the location of each car crash in Chapel Hill.
+- **Aggregated data:** Individual observations are summarized into areal units, such as the number of crashes per census tract or the median household income of a county. Aggregated data are much more common in human geography, often because of privacy. Aggregation changes what we can say: a statement about a county is not a statement about the people who live there (the **ecological fallacy**), and the results can depend on the units chosen (the Modifiable Areal Unit Problem, discussed below).
 
 ## Where Does Spatial Data Come From?
 
@@ -209,6 +230,20 @@ Raster with Multiple Resolutions, Source: National Ecological Observatory Networ
 **GeoTIFF (.tif):** GeoTIFF is the most widely used raster data format. It's a standard TIFF image that includes embedded geographic metadata (like coordinate system, bounds, and resolution). GeoTIFFs are versatile, lossless, and widely supported across GIS platforms. They can store single-band or multi-band imagery, making them suitable for satellite images, elevation data, and classified rasters.
 
 **NetCDF (.nc):** NetCDF (Network Common Data Form) is a format commonly used for storing multidimensional scientific data, such as climate variables. It supports time-series rasters, multiple dimensions (e.g., x, y, time, depth), and internal compression. NetCDFs are favored in academic and environmental modeling contexts but can be complex to manage without specialized tools.
+
+## Data Quality
+
+No dataset is a perfect record of the world. Before using a dataset, it is important to check its documentation (metadata) for the following dimensions of quality:
+
+- **Coverage:** What area and what population does the dataset include? A dataset of air quality monitors only covers the places that have monitors.
+- **Resolution:** How much detail does the dataset have? For raster data this is the pixel size, and for vector or areal data it is the size of the smallest unit (for instance, block groups vs. counties).
+- **Scale:** At what scale were the data meant to be used? A statewide road layer may be fine for a map of North Carolina but too generalized to measure the distance from a home to the nearest intersection.
+- **Temporality:** When were the data collected, and how often are they updated? ACS 5-year estimates, for example, describe a five-year period rather than a single year.
+- **Completeness:** Are there missing observations or missing values? Missing data are often not random. For instance, rural areas may have fewer monitoring stations, and some survey questions have lower response rates among certain groups.
+- **Positional accuracy:** How close is each recorded location to its true location? Geocoded addresses can be placed at the wrong spot on a street, and smartphone GPS can be off by tens of meters in a city.
+- **Bias:** Do the data systematically over- or under-represent some places or people? Crowdsourced and "new school" data tend to over-represent places with more smartphone users, more tourists, or wealthier residents.
+
+These dimensions affect every step that follows. A clustered pattern in a map of crowdsourced reports might reflect where people report things, rather than where things happen.
 
 ## Spatial is Special
 

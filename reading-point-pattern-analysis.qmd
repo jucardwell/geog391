@@ -103,6 +103,8 @@ Most point pattern analytical tests (with the exception of quadrat density tests
 
 The quadrat density test allows us to test for CSR at a global level. Quadrat density testing involves dividing the study area into sub-regions (quadrats). For each quadrat, the local density is computed by dividing the number of points by the area of the quadrat. A quadrat test uses a Chi-squared test of CSR using quadrat counts to compare the expected distribution of events on quadrats under the null landscape to the observed distribution. The quadrat test calculates a residual based on the difference between the observed and expected number of events. The independence test is calculated from the residuals (squared sum of the Pearson residuals). The smaller this number is, the more likely that the observed pattern of events is not different from the null landscape (can be interpreted by the p-value). The quadrat test is highly sensitive to the number and size of quadrats, as well as the defined region of analysis.
 
+In the example below, the window is divided into nine quadrats. Under CSR, each quadrat expects 13.1 events, but the observed counts range from 1 to 27. Each quadrat also shows its residual, (observed − expected) / √expected. The quadrat with 27 events has a residual of 3.8 (many more events than CSR predicts), and the quadrat with 1 event has a residual of −3.3 (many fewer). Counts this uneven produce a large test statistic and a small p-value, which suggests first-order structure.
+
 ![](readings/media/point-pattern-analysis/media/image6.png){fig-alt="A square window containing about 125 points, labeled sample pattern 1."}![](readings/media/point-pattern-analysis/media/image7.png){fig-alt="The same window divided into nine quadrats. Each quadrat shows its observed count, its expected count of 13.1 under complete spatial randomness, and its residual. Observed counts range from 1 to 27 and residuals from -3.3 to 3.8."}
 
 Although the quadrat density test does have a formal hypothesis-testing framework based on the chi-squared distribution, we often also use Monte Carlo simulation to evaluate departures from CSR. The analytical chi-squared test relies on assumptions such as independent Poisson counts and sufficiently large expected frequencies, which are often only approximately satisfied in spatial datasets. In addition, quadrat tests are sensitive to quadrat size, placement, and study-area geometry. Monte Carlo simulation generates realizations of CSR within the observed study window and produces an empirical null distribution for the test statistic, providing a more robust and consistent basis for inference.
@@ -176,6 +178,26 @@ There is an inhomogeneous version of the K-function which can be used when there
 The K-function is highly sensitive to edge effects because points near the boundary of the study region have portions of their surrounding neighborhoods lying outside the observation window, causing neighbors to be missed and leading to systematic underestimation of interpoint counts at larger distances. Edge‐correction methods are therefore commonly applied to compensate for the truncated search area and reduce bias in the estimated K-function.
 
 We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. However, we will only use simulation envelopes for testing homogeneous point pattern analysis because the inhomogeneous K-function depends on an estimated intensity surface, typically obtained using a kernel density estimate (KDE). While the inhomogeneous K-function can adjust for first-order intensity variation descriptively, uncertainty in the KDE propagates into simulations, making the null model partly determined by estimation choices rather than a clearly specified stochastic process.
+
+**L-Function**
+
+The K-function grows quickly with distance, which makes plots of K hard to read. The **L-function** is a rescaled version of K that turns the CSR expectation into a straight line:
+
+$$\widehat{L}(d) = \sqrt{\frac{\widehat{K}(d)}{\pi}}$$
+
+Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so that the CSR expectation is a flat line at 0. The interpretation is the same as for K, just easier to see:
+
+- L(d) − d above the simulation envelope: more neighbors within distance d than CSR would produce (clustering at that distance)
+- L(d) − d inside the envelope: consistent with CSR at that distance
+- L(d) − d below the envelope: fewer neighbors within distance d than CSR would produce (dispersion at that distance)
+
+Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of 10 to 20 miles (because stations are concentrated in cities). In R, `envelope(pattern, Lest, nsim = 99)` calculates the L-function with a simulation envelope.
+
+## Scale and the Study Window
+
+Every point pattern result depends on two choices made by the analyst. The first is **scale**. A quadrat test with a few large quadrats and one with many small quadrats can give different answers for the same pattern, and a kernel density surface changes with the bandwidth. The K and L-functions help with this problem by looking at many distances at once, and the distances where a pattern departs from CSR are often the most useful result, because they suggest the scale of the process.
+
+The second is the **study window**. The window defines where events could have occurred. If the window is much larger than the area where events can actually happen (for instance, using a whole county as the window for a pattern of events that can only occur in its city), the pattern will look clustered even if events are random within the city. Points near the edge of the window also have fewer possible neighbors, which is why edge corrections are used. The window should be chosen to match the area where the process could actually produce events.
 
 ## Reading Quiz {.unnumbered}
 
