@@ -150,7 +150,7 @@ You may also use AI tools for limited content-generating tasks. The only accepta
 
 ### Citing AI Use
 
-All AI use for image generation must be cited where the image appears. AI-assisted code chunks longer than a single line or function must be cited in a comment that says what tool was used and why. You are ultimately solely responsible for any work you submit.
+You must cite all AI help, each time with what tool was used and why. Cite AI-generated images where the image appears. Cite AI help with code in a comment next to that code. Cite all other AI help, including editing or refining your writing and asking questions about course material, in a short note at the end of the assignment. You are ultimately solely responsible for any work you submit.
 
 If a submission raises questions about how it was produced, I will reach out to you directly. That conversation is not a disciplinary action. If unresolved concerns remain afterward, I am required to follow UNC's official process for academic integrity concerns.
 
@@ -173,6 +173,8 @@ OK with limits:
 - Small decorative images for slide formatting and visuals only. No functional images such as maps, charts or figures.
 
 Never: write original content, arguments or full answers for assignments; brainstorm ideas for me; write code for more than one task at a time; use functions that are not in the Command Compendium; write out full implementations, even inside a workflow suggestion.
+
+At the end of each response, remind me that I must cite this help: a comment next to any code, and a note at the end of my assignment for anything else.
 
 If I ask for something outside this policy, tell me why you cannot answer the request and encourage me to ask a different question.
 ```
