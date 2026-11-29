@@ -17,8 +17,8 @@ Office hours
 Course material
 : Everything is on this website. Canvas is only for turning in homework.
 
-Case studies
-: [Dates and study guides](case_studies.qmd)
+Tests
+: [Dates and study guides](tests.qmd)
 :::
 
 ## Course Description and Goals
@@ -181,11 +181,11 @@ If I ask for something outside this policy, tell me why you cannot answer the re
 
 ```{=html}
 <table class="grade-table"><tbody>
-<tr><td><b>In-class activities and partner tutorials</b><br><span class="muted">Nearly every class, graded on meaningful effort. Three misses allowed.</span></td><td>40%</td></tr>
-<tr><td><b>Case studies (4)</b><br><span class="muted">7.5% each. Closed book and handwritten, with a prep day before each one.</span></td><td>30%</td></tr>
+<tr><td><b>In-class activities and partner tutorials</b><br><span class="muted">Nearly every class, graded on meaningful effort. Four misses allowed.</span></td><td>40%</td></tr>
+<tr><td><b>Tests (4)</b><br><span class="muted">7.5% each. Closed book and handwritten.</span></td><td>30%</td></tr>
 <tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>20%</td></tr>
-<tr><td><b>Final project</b><br><span class="muted">Pairs compare two formerly redlined cities, presented on the last day of class.</span></td><td>10%</td></tr>
-<tr><td><b>Final exam</b><br><span class="muted">A cumulative case study in the exam slot. Its grade replaces one of your four case study grades.</span></td><td></td></tr>
+<tr><td><b>Final project</b><br><span class="muted">A partner report on how past redlining and present-day processes shape segregation in two cities, presented on the last day of class.</span></td><td>10%</td></tr>
+<tr><td><b>Final exam</b><br><span class="muted">A cumulative test in the exam slot. Its grade replaces one of your four test grades.</span></td><td></td></tr>
 </tbody></table>
 ```
 
@@ -201,4 +201,6 @@ Reading quizzes are ungraded.
 
 ## Late Work and Absences
 
-Contact me as soon as possible if you will miss a deadline. You can turn in late work at any time. Without an approved extension, late work loses 10% of its points for each day it is late, up to a total of 30%. In-class work missed for a University Excused Absence can be made up in office hours within two weeks. You can miss three in-class activities with no effect on your grade.
+Contact me as soon as possible if you will miss a deadline. You can always turn in late work. Without an approved extension, late work loses 10% of its points for each day it is late, and it never loses more than 30% in total.
+
+You can miss four in-class activities without any effect on your grade. If you miss in-class work because of a University Excused Absence, you can also make it up in office hours within two weeks.

@@ -42,7 +42,7 @@ def main(src):
     prev = {x["date"]: x["tutorial"] for x in csv.DictReader(open(prev_path, newline="", encoding="utf-8"))} if prev_path.exists() else {}
     for r in rows:
         t = r["day_type"]
-        kind = {"No class": "off", "Case study prep": "prep", "Case study": "case", "Final": "final"}.get(t, "concept")
+        kind = {"No class": "off", "Test prep": "prep", "Test": "case", "Case study prep": "prep", "Case study": "case", "Final": "final"}.get(t, "concept")
         topic, note = r["topic"], ""
         m = re.search(r"\s*\(on your own; no class meeting\)", topic)
         if m:
