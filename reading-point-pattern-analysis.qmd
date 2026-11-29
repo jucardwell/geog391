@@ -193,7 +193,19 @@ Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so
 - L(d) − d inside the envelope: consistent with CSR at that distance
 - L(d) − d below the envelope: fewer neighbors within distance d than CSR would produce (dispersion at that distance)
 
-Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of 10 to 20 miles (because stations are concentrated in cities). In R, `envelope(pattern, Lest, nsim = 99, transform = expression(. - r))` calculates the L-function with a simulation envelope under CSR and plots it as L(r) − r (R calls the distance r instead of d), and `Linhom()` is used with an inhomogeneous null model.
+Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of a few miles (because stations are concentrated in towns and cities).
+
+The figure below shows a made-up pattern of 89 fire stations in a 30 by 30 mile region and its L-function, plotted as L(r) − r with an envelope from 99 simulations of CSR.
+
+![](readings/media/point-pattern-analysis/media/image9.png){fig-alt="Two panels. On the left, a map of 89 fire stations in a 30 by 30 mile square, grouped into several clusters of about ten stations with a few stations scattered between them. On the right, the L function plotted as L(r) minus r against distance from 0 to 6 miles. A dashed red line at 0 shows the CSR expectation and a gray band shows the range of 99 CSR simulations, about plus or minus 0.3 to 0.5 miles wide. The observed black line drops below the band to about minus 0.7 at distances under about 0.7 miles, then rises above the band by 1 mile, peaks near 1.9 at about 3 miles and stays well above the band out to 6 miles."}
+
+We read the plot from left to right:
+
+- **Under about 0.7 miles:** the observed line is below the envelope, so stations have fewer neighbors at these distances than CSR would produce. No two stations are within about 0.7 miles of each other, which is dispersion at a very short distance.
+- **From about 1 mile to 6 miles:** the observed line is above the envelope, so stations have more neighbors than CSR would produce. This is clustering, and it is strongest at about 3 miles, which is roughly the size of the groups of stations on the map.
+- **The dashed line and the envelope:** the dashed line at 0 is what we expect under CSR, and the envelope shows how far a random pattern can stray from it by chance. Only the parts of the observed line outside the envelope are evidence against CSR.
+
+In R, `envelope(pattern, Lest, nsim = 99, transform = expression(. - r))` calculates the L-function with a simulation envelope under CSR and plots it as L(r) − r (R calls the distance r instead of d), and `Linhom()` is used with an inhomogeneous null model.
 
 ## Scale and the Study Window
 

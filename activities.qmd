@@ -22,9 +22,9 @@ Read the [Course AI Policy](course_information.qmd#course-ai-policy) and its ins
 
 ## Monday, January 11: Kwan and Schwanen Discussion {#jan-11}
 
-Read [The Quantitative Revolution](reading-quantitative-revolution.qmd) and Kwan and Schwanen (2009), [Quantitative Revolution 2: The Critical (Re)Turn](https://doi.org/10.1080/00330120902931903), before class. Mark at least four passages as you read.
+Read [The Quantitative Revolution](reading-quantitative-revolution.qmd) and Kwan and Schwanen (2009), [Quantitative Revolution 2: The Critical (Re)Turn](https://doi.org/10.1080/00330120902931903), before class. As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Next to each one, write a short note on why you marked it or a question it raises. Bring your marked copy (paper or digital) to class.
 
-1. In groups of three, compare your marked passages and pick the two your group disagrees about most.
+1. In groups of three, take turns reading one marked passage aloud and sharing your note on it. Then pick the two passages your group disagrees about most.
 2. Discuss these questions.
     - What do Kwan and Schwanen mean by a "critical (re)turn" in quantitative geography?
     - Which critiques of the Quantitative Revolution do they accept, and which do they push back on?
@@ -151,9 +151,9 @@ Leave your map on the table, then walk around and read two other groups' maps.
 
 **Exit ticket:** three of your labeled connections, written as concept, phrase, concept, and one connection from another group's map that changed how you think about a concept.
 
-## Monday, March 1: Case Study 2 Prep {#mar-1}
+## Monday, March 1: Test 2 Prep {#mar-1}
 
-With a partner, work the Practice Questions in the [Case Study 2 study guide](case_studies.qmd#case-study-2). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
+With a partner, work the Practice Questions in the [Test 2 study guide](tests.qmd#test-2). Write your answers by hand, without code or notes, the way you will on the test. We go over the answers together in the last ten minutes.
 
 **Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
@@ -170,15 +170,15 @@ Ryan, Sugg, Runkle and Matthews (2023), [Spatial Analysis of Greenspace and Ment
 
 **Exit ticket:** your interpretation for question 1, and your answer to question 4.
 
-## Wednesday, March 24: Case Study 3 Prep {#mar-24}
+## Wednesday, March 24: Test 3 Prep {#mar-24}
 
-With a partner, work the Practice Questions in the [Case Study 3 study guide](case_studies.qmd#case-study-3). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
+With a partner, work the Practice Questions in the [Test 3 study guide](tests.qmd#test-3). Write your answers by hand, without code or notes, the way you will on the test. We go over the answers together in the last ten minutes.
 
 **Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 
-## Wednesday, April 14: Case Study 4 Prep {#apr-14}
+## Wednesday, April 14: Test 4 Prep {#apr-14}
 
-With a partner, work the Practice Questions in the [Case Study 4 study guide](case_studies.qmd#case-study-4). Write your answers by hand, without code or notes, the way you will on the case study. We go over the answers together in the last ten minutes.
+With a partner, work the Practice Questions in the [Test 4 study guide](tests.qmd#test-4). Write your answers by hand, without code or notes, the way you will on the test. We go over the answers together in the last ten minutes.
 
 **Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.
 

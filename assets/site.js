@@ -58,7 +58,7 @@
 
 
   // Everything a student needs for the week, grouped: readings and quizzes,
-  // tutorials, homework, case studies and slides. Links only.
+  // tutorials, homework, tests and slides. Links only.
   function hwLink(h) {
     var t = 'Homework ' + h.n + ': ' + esc(h.title);
     return '<a href="' + esc(h.href || 'homework.html') + '">' + t + '</a>';
@@ -113,10 +113,10 @@
     wrows.forEach(function (r) {
       if (r.kind === 'prep' || r.kind === 'case') {
         var n = r.kind === 'case' ? caseNo[r.date] : (C.cases.filter(function (c) { return c.date > r.date; })[0] || {}).n;
-        if (n) cs.push(item(r.label, '<a href="case_studies.html#case-study-' + n + '">Case Study ' + n + (r.kind === 'prep' ? ' prep' : '') + ', study guide</a>'));
+        if (n) cs.push(item(r.label, '<a href="tests.html#test-' + n + '">Test ' + n + (r.kind === 'prep' ? ' prep' : '') + ', study guide</a>'));
       }
     });
-    if (cs.length) groups.push(['Case Studies', cs]);
+    if (cs.length) groups.push(['Tests', cs]);
 
     var sl = [];
     wrows.forEach(function (r) { if (r.slides && r.date <= todayIso) sl.push(item(r.label, '<a href="' + esc(r.slides) + '">' + esc(r.topic) + '</a>')); });

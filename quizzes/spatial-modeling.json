@@ -150,6 +150,28 @@
    ],
    "answer": 1,
    "why": "Rho measures spillover from neighbors' values of the dependent variable."
+  },
+  {
+   "q": "On a Moran scatterplot, a tract in the lower right quadrant has...",
+   "options": [
+    "A low value and low-value neighbors",
+    "A high value and high-value neighbors",
+    "A high value but low-value neighbors",
+    "A low value but high-value neighbors"
+   ],
+   "answer": 2,
+   "why": "The x-axis is the tract's own value and the y-axis is its neighbors' average, so the lower right is a high value with low-value neighbors."
+  },
+  {
+   "q": "In the county income example, the lag and error models have AIC values of 2082.5 and 2083.4, and both remove the residual autocorrelation. How should we choose between them?",
+   "options": [
+    "Always pick the lower AIC",
+    "Pick the model with the larger coefficient",
+    "Base the choice on the process we think is producing the spatial pattern",
+    "Go back to OLS"
+   ],
+   "answer": 2,
+   "why": "An AIC difference under about 2 is not meaningful, so the choice should rest on whether we hypothesize spillover between counties (lag) or spatially structured omitted variables (error)."
   }
  ]
 }

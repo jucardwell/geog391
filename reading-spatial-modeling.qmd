@@ -99,7 +99,16 @@ Interpretation:
 
 Moran's I is conceptually similar to a correlation coefficient but applied to spatial data, accounting for neighborhood structure.
 
-Moran's I can be visualized with a **Moran scatterplot**, which plots each feature's value (standardized) on the x-axis against its spatial lag on the y-axis. The slope of the line through the points is Moran's I. Points in the upper right are high values surrounded by high values, points in the lower left are low values surrounded by low values, and points in the other two quadrants are features that are unlike their neighbors.
+Moran's I can be visualized with a **Moran scatterplot**, which plots each feature's value on the x-axis against its spatial lag (the average value of its neighbors) on the y-axis. The dashed lines mark the mean of each axis and split the plot into four quadrants. The slope of the line through the points is Moran's I.
+
+![](readings/media/spatial-modeling/media/image7.png){fig-alt="Moran scatterplot of median household income for about 2,600 North Carolina census tracts. The x-axis is the tract's median household income and the y-axis is the average income of its neighboring tracts, both in thousands of dollars. Dashed lines at the means, about 74,000 dollars on both axes, split the plot into four quadrants labeled low values with low neighbors, low values with high neighbors, high values with high neighbors, and high values with low neighbors. Most points form a dense cloud in the lower left and a looser band rising to the upper right, along a regression line with a slope of 0.59."}
+
+The scatterplot above shows median household income for North Carolina census tracts, the same data as the map above. We can read it this way:
+
+- **Upper right (high values, high neighbors):** tracts with above-average income whose neighbors also have above-average income. There are 746 of these tracts.
+- **Lower left (low values, low neighbors):** tracts with below-average income whose neighbors also have below-average income. This is the largest group, with 1,360 tracts.
+- **Upper left and lower right:** tracts that are unlike their neighbors, such as a low-income tract surrounded by higher-income tracts. There are only 522 of these, which is why the line slopes upward.
+- **The slope:** the line through the points has a slope of 0.59, which is the Moran's I value for this variable. A flat line would mean that a tract's income tells us nothing about its neighbors' income, and a downward slope would mean negative spatial autocorrelation.
 
 As discussed in the Point Pattern Analysis reading, structure in spatial data can emerge from chance alone. Therefore, we also need to test our Moran's I value for significance. To assess whether the observed Moran's I reflects a meaningful spatial pattern, it is compared to the theoretical Moran's I distribution under the null hypothesis of spatial randomness. We can also generate an empirical probability distribution for significance testing using Monte Carlo simulations.
 
@@ -160,11 +169,64 @@ OLS chooses the coefficients that make the sum of the squared residuals as small
 - **F-test:** Whether the model as a whole explains more than a model with no independent variables.
 - **Residuals:** The difference between each observed value and its predicted value. Mapping the residuals shows where the model over-predicts (negative residuals) and under-predicts (positive residuals).
 
+#### An OLS Example
+
+As an example, we will model median household income in North Carolina's 100 counties using the percent of adults with a bachelor's degree (`pct_bach`) and the unemployment rate (`pct_unemp`). The output from `summary()` in R looks like this:
+
+```text
+Call:
+lm(formula = med_hh_inc ~ pct_bach + pct_unemp, data = nc_counties)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+  -24247    -5802     -793     4179    26491 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)    45514.4     4170.4   10.91  < 2e-16 ***
+pct_bach         894.0       87.0   10.28  < 2e-16 ***
+pct_unemp      -2324.5     1015.6   -2.29   0.0243 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8850 on 97 degrees of freedom
+Multiple R-squared:  0.5621,	Adjusted R-squared:  0.5531 
+F-statistic: 62.27 on 2 and 97 DF,  p-value: 4.02e-18
+```
+
+Reading the output from top to bottom:
+
+- **Residuals:** half of the counties have a residual between about −5,800 and 4,200 dollars. The largest errors are about 25,000 dollars in either direction.
+- **(Intercept):** the predicted income for a county with 0% of adults with a bachelor's degree and 0% unemployment, about 45,500 dollars. No county is close to those values, so the intercept is not meaningful on its own here.
+- **pct_bach:** each additional percentage point of adults with a bachelor's degree is associated with about 894 dollars more in median household income, holding unemployment constant. The p-value is very small, so this coefficient is significantly different from 0.
+- **pct_unemp:** each additional percentage point of unemployment is associated with about 2,325 dollars less in median household income, holding education constant. The p-value (0.024) is below 0.05, so this is also significant.
+- **Signif. codes:** the stars next to each p-value are a quick guide to its size. Three stars means p < 0.001.
+- **Residual standard error:** the typical size of a residual, about 8,850 dollars.
+- **R² and adjusted R²:** the model explains about 56% of the variation in median household income across counties.
+- **F-statistic:** the very small p-value means the model as a whole explains more than a model with no independent variables.
+
 OLS assumes that the relationship is linear, that the residuals have constant variance, and that the residuals are independent. A coefficient describes an association, not a cause. With areal data, it also describes the areal units, not the individuals who live in them: concluding that individuals behave a certain way because areas do is called the **ecological fallacy**. Results can also change with the size and boundaries of the units (the MAUP, see the Introduction to Space reading).
 
 ### Determining the Need for a Spatial Model
 
 Regression analysis specifically requires that residuals are independent. Residual dependence can arise either because relevant spatial processes are not fully captured in the model (first-order structure) or because of spillover or diffusion processes across neighboring units (second-order structure). Both issues affect the accuracy of estimated coefficients: the first typically leads to inefficient estimates, while the second can bias the coefficients themselves. The usual check is to map the residuals and calculate Moran's I on the residuals. If there is residual autocorrelation, a spatial model is needed.
+
+For the county income model above, `lm.morantest()` with queen's case neighbors gives:
+
+```text
+	Global Moran I for regression residuals
+
+model: lm(formula = med_hh_inc ~ pct_bach + pct_unemp, data = nc_counties)
+weights: nbw
+
+Moran I statistic standard deviate = 5.4631, p-value = 4.68e-08
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I 
+          0.3284 
+```
+
+The residuals have a Moran's I of 0.33 with a very small p-value, so counties with residuals of the same sign tend to sit next to each other: the model under-predicts income in some groups of neighboring counties and over-predicts it in others. The residuals are not independent, and a spatial model is needed.
 
 Even when there is no residual autocorrelation, that does not guarantee the coefficients are "correct" in a substantive sense because it can mean that spatial structure has been absorbed into the coefficients themselves. When that happens, the estimates may still be statistically valid, but they can be misleading in interpretation because they are partly capturing unmodeled spatial processes rather than only the intended relationships.
 
@@ -211,6 +273,82 @@ Models can be compared using:
 - **Residual Moran's I:** After fitting a spatial model, the residuals should no longer be spatially autocorrelated.
 
 As noted above, these comparisons should support a choice based on the hypothesized process rather than replace it.
+
+#### A Spatial Lag and Spatial Error Example
+
+Here are the spatial lag model (`lagsarlm()`) and the spatial error model (`errorsarlm()`) for the same county income data, with the same queen's case neighbors.
+
+```text
+Call:
+lagsarlm(formula = med_hh_inc ~ pct_bach + pct_unemp, data = nc_counties, 
+    listw = nbw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+  -18628    -4777     -550     3330    24446 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value  Pr(>|z|)
+(Intercept)    14876.3     6161.7    2.41    0.0158
+pct_bach         733.8       77.2    9.50   < 2e-16
+pct_unemp      -1462.7      879.8   -1.66    0.0964
+
+Rho: 0.5229, LR test value: 25.915, p-value: 3.57e-07
+Asymptotic standard error: 0.0828
+    z-value: 6.313, p-value: 2.74e-10
+
+Log likelihood: -1036.23 for lag model
+Number of observations: 100 
+Number of parameters estimated: 5 
+AIC: 2082.5, (AIC for lm: 2106.4)
+```
+
+In the spatial lag model:
+
+- **Rho:** 0.52, with a very small p-value. After accounting for education and unemployment, a county's median household income is strongly related to the incomes of its neighboring counties. The LR test compares this model with OLS, and its small p-value means that adding rho improves the model.
+- **pct_bach:** about 734 dollars per percentage point. This is smaller than the OLS coefficient because part of the pattern is now explained by neighboring incomes. It is not the full effect of education, because a change in one county also spills over to its neighbors. Including those spillovers, the total effect is about 1,540 dollars per percentage point.
+- **pct_unemp:** the p-value is now 0.096, so unemployment is no longer significant at the 0.05 level once neighboring incomes are in the model.
+- **AIC:** 2082.5, compared with 2106.4 for OLS. Lower is better, so the lag model fits much better.
+
+```text
+Call:
+errorsarlm(formula = med_hh_inc ~ pct_bach + pct_unemp, data = nc_counties, 
+    listw = nbw)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+  -18404    -4718     -325     3509    23986 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+             Estimate Std. Error z value  Pr(>|z|)
+(Intercept)    48808.4     3770.7   12.94   < 2e-16
+pct_bach         783.8       77.9   10.06   < 2e-16
+pct_unemp      -2574.9      871.0   -2.96    0.0031
+
+Lambda: 0.6287, LR test value: 24.973, p-value: 5.81e-07
+Asymptotic standard error: 0.0924
+    z-value: 6.806, p-value: 1.00e-11
+
+Log likelihood: -1036.70 for error model
+Number of observations: 100 
+Number of parameters estimated: 5 
+AIC: 2083.4, (AIC for lm: 2106.4)
+```
+
+In the spatial error model:
+
+- **Lambda:** 0.63, with a very small p-value. The residuals are strongly related to their neighbors' residuals, so something spatially structured that is not in the model, such as access to a metro area's job market, is affecting income.
+- **pct_bach and pct_unemp:** interpreted the same way as in OLS. Each additional percentage point of adults with a bachelor's degree is associated with about 784 dollars more in median household income, and each additional percentage point of unemployment with about 2,575 dollars less. Both are significant.
+- **AIC:** 2083.4, also much lower than OLS.
+
+Comparing the three models:
+
+- **Residual Moran's I:** 0.33 for OLS (p < 0.001), 0.08 for the lag model (p = 0.16) and 0.02 for the error model (p = 0.62). Both spatial models remove the significant autocorrelation from the residuals.
+- **AIC:** the lag model (2082.5) and the error model (2083.4) differ by less than 2, so their fit is not meaningfully different.
+
+Because the two spatial models fit about equally well, the choice depends on the process we think is at work. If we think income in one county directly affects income in its neighbors, for instance through commuting and shared job markets, the lag model fits that hypothesis. If we think neighboring counties are similar because of things we left out of the model, like regional economies or distance to a large city, the error model fits that hypothesis better.
 
 ## Reading Quiz {.unnumbered}
 
