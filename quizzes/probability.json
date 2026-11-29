@@ -152,6 +152,28 @@
    ],
    "answer": 0,
    "why": "z = (36 - 46) / 6 = -1.67, so the year is 1.67 standard deviations below the mean."
+  },
+  {
+   "q": "You want the probability of 3 or more tornado touchdowns in a county in one year, given the county averages 2 per year. Which distribution fits best?",
+   "options": [
+    "Binomial",
+    "Poisson",
+    "Normal",
+    "Chi-square"
+   ],
+   "answer": 1,
+   "why": "Tornado touchdowns are a count of events in a unit of space and time with no fixed number of trials, which is what the Poisson distribution describes."
+  },
+  {
+   "q": "In the z-score formula z = (x − μ) / σ, what does σ stand for?",
+   "options": [
+    "The mean of the distribution",
+    "The value being converted",
+    "The standard deviation of the distribution",
+    "The probability of the value"
+   ],
+   "answer": 2,
+   "why": "σ (sigma) is the standard deviation. Dividing the distance from the mean (x − μ) by σ puts it in standard deviation units."
   }
  ]
 }

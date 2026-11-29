@@ -38,7 +38,7 @@ Selecting an appropriate probability distribution depends on the characteristics
 
 ## The Binomial Distribution
 
-The **binomial distribution** is a discrete distribution that describes the number of "successes" in a fixed number of trials. A success is just the outcome we are counting, which is often something bad, like a flood day or a bad-air day. The binomial distribution has two parameters: the number of trials (n) and the probability of success on each trial (p). It assumes that:
+The **binomial distribution** is a discrete distribution that describes the number of "successes" in a fixed number of trials. A success is just the outcome we are counting. The binomial distribution has two parameters: the number of trials (n) and the probability of success on each trial (p). It assumes that:
 
 - **Fixed number of trials:** n is set in advance, for instance, the 30 days in a month
 - **Two outcomes:** each trial is either a success or not
@@ -51,7 +51,17 @@ $$
 P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
 $$
 
-where $\binom{n}{k}$ is the number of ways to choose which k of the n trials are the successes.
+where:
+
+- **P(X = k):** the probability that the random variable X, the number of successes, equals exactly k
+- **n:** the number of trials
+- **k:** the number of successes we are asking about, a whole number from 0 to n
+- **p:** the probability of a success on any one trial
+- **1 − p:** the probability that a trial is not a success
+- **n − k:** the number of trials that are not successes
+- **$\binom{n}{k}$:** read "n choose k," the number of ways to choose which k of the n trials are the successes. It equals $\frac{n!}{k!(n-k)!}$, where the ! (factorial) means multiplying a number by every whole number below it, so 4! = 4 × 3 × 2 × 1 = 24
+
+The $p^k$ part is the probability of getting k successes and $(1 - p)^{n - k}$ is the probability of getting the other n − k trials as non-successes. Multiplying by $\binom{n}{k}$ counts every order in which those successes could happen.
 
 For example, suppose that 10% of days at an air quality monitor have PM2.5 above the EPA's daily standard (p = 0.1), and we want to know about a 30-day month (n = 30). The probability of exactly 3 bad-air days is about 0.236, and the probability of 5 or more bad-air days is about 0.175. In R, `dbinom(3, 30, 0.1)` gives the probability of exactly 3 and `1 - pbinom(4, 30, 0.1)` gives the probability of 5 or more.
 
@@ -67,11 +77,60 @@ $$
 z = \frac{x - \mu}{\sigma}
 $$
 
+where:
+
+- **z:** the z-score, the number of standard deviations x is from the mean. A positive z is above the mean and a negative z is below it
+- **x:** the value we are converting, such as one year's rainfall
+- **μ (mu):** the mean of the distribution
+- **σ (sigma):** the standard deviation of the distribution
+- **x − μ:** how far the value is from the mean, in the original units (such as inches)
+
+Dividing by σ turns that distance into standard deviation units, which is what lets us compare values from distributions with different means and spreads. Once we have z, we can find the probability from the standard normal distribution.
+
 For a normal distribution, about 68% of values fall within 1 standard deviation of the mean, about 95% fall within 2 (more precisely, 1.96), and about 99.7% fall within 3.
 
 For example, suppose annual rainfall at a weather station is approximately normal with a mean of 46 inches and a standard deviation of 6 inches. A year with 36 inches of rain has a z-score of (36 − 46) / 6 = −1.67, and the probability of a year that dry or drier is about 0.048. In R, `pnorm(36, mean = 46, sd = 6)` gives the probability of a value at or below 36, and `1 - pnorm(55, mean = 46, sd = 6)` gives the probability of a year with more than 55 inches (about 0.067).
 
 The normal distribution works well for variables that are roughly symmetric, like many temperature and rainfall measurements. It works poorly for strongly skewed variables like income or population density, and for the extremes of a distribution, where real data often have heavier tails than the normal model expects (see kurtosis in the Describing Data reading).
+
+## The Poisson Distribution
+
+The **Poisson distribution** is a discrete distribution that describes the number of events that happen in a fixed unit of space or time, such as the number of tornado touchdowns in a county in a year or the number of crimes on a city block in a month. Unlike the binomial, there is no fixed number of trials and no upper limit on the count. The Poisson distribution has one parameter, λ (lambda), the average number of events per unit. It assumes that:
+
+- **Constant rate:** events happen at the same average rate everywhere in the unit
+- **Independence:** one event does not make another more or less likely
+- **One at a time:** two events do not happen at exactly the same place or moment
+
+The probability of exactly k events is:
+
+$$
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}
+$$
+
+where:
+
+- **P(X = k):** the probability that the random variable X, the number of events, equals exactly k
+- **k:** the number of events we are asking about (0, 1, 2 and so on)
+- **λ (lambda):** the average number of events per unit of space or time. In a Poisson distribution, λ is both the mean and the variance
+- **e:** a mathematical constant, about 2.718
+- **k!:** k factorial, k × (k − 1) × ... × 1, with 0! defined as 1
+
+For example, suppose a county averages 2 tornado touchdowns per year (λ = 2). The probability of a year with no tornadoes is about 0.135, the probability of exactly 2 is about 0.271, and the probability of 4 or more is about 0.143. In R, `dpois(0, 2)` gives the probability of exactly 0 and `1 - ppois(3, 2)` gives the probability of 4 or more.
+
+The fact that the mean and the variance are equal is useful. If counts vary much more than their mean, events are probably clustered. If they vary much less than their mean, events are probably spread out more evenly than chance would produce. We will use this idea later in the course to study patterns of points.
+
+## Choosing a Distribution
+
+Choosing a distribution starts with two questions: is the variable discrete or continuous, and what process produced it? Some common choices:
+
+- **Binomial:** the number of successes out of a fixed number of yes/no trials, such as the number of bad-air days in a 30-day month or the number of surveyed households with solar panels
+- **Poisson:** the number of events in a unit of space or time with no fixed upper limit, such as tornado touchdowns per county or 911 calls per hour
+- **Uniform:** every outcome, or every location, is equally likely, such as where a raindrop lands within a small square. A uniform distribution of locations is our starting model for "no pattern"
+- **Normal:** a continuous variable that is roughly symmetric around its mean, such as summer high temperatures or annual rainfall at a station
+- **t:** the distribution of a sample mean when the population standard deviation is unknown and must be estimated from the sample, as it almost always is. It looks like the normal but has heavier tails, especially for small samples
+- **Chi-square:** used to compare observed counts in categories with the counts we would expect, such as whether commute mode differs between neighborhood types
+
+If a variable is strongly skewed (income, home value, population density), the normal distribution is usually a poor fit, and a transformation or a method that does not assume normality is a better choice. When in doubt, plot the data with a histogram and compare it with the shape of the distribution you plan to use.
 
 ## Using Probability
 

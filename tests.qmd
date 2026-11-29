@@ -1,12 +1,14 @@
 ---
-title: "Case Studies"
+title: "Tests"
+aliases:
+  - case_studies.html
 toc: false
 page-layout: full
 ---
 
 ::: {.panel-tabset .case-tabs}
 
-## Case Study 1 {#case-study-1}
+## Test 1 {#test-1}
 
 ::: case-body
 ::: case-side
@@ -17,7 +19,7 @@ page-layout: full
 :::
 :::
 
-## Case Study 2 {#case-study-2}
+## Test 2 {#test-2}
 
 ::: case-body
 ::: case-side
@@ -28,7 +30,7 @@ page-layout: full
 :::
 :::
 
-## Case Study 3 {#case-study-3}
+## Test 3 {#test-3}
 
 ::: case-body
 ::: case-side
@@ -39,7 +41,7 @@ page-layout: full
 :::
 :::
 
-## Case Study 4 {#case-study-4}
+## Test 4 {#test-4}
 
 ::: case-body
 ::: case-side
@@ -57,7 +59,7 @@ page-layout: full
 ::: case-side
 ```{=html}
 <div class="legend-box"><div class="legend-title">Final Exam</div><span>University final exam slot</span><span class="muted">Closed book, cumulative.</span></div>
-<p>Covers all four units. Replaces one case study grade.</p>
+<p>Covers all four units. Replaces one test grade.</p>
 ```
 :::
 ::: case-main

@@ -149,6 +149,28 @@
    ],
    "answer": 0,
    "why": "Events are packed into a small part of a large window, so they look clustered even if they are random within the city."
+  },
+  {
+   "q": "In the fire station example, the observed L(r) − r line is below the simulation envelope at distances under about 0.7 miles. What does that mean?",
+   "options": [
+    "Stations are clustered at those distances",
+    "Stations have fewer neighbors at those distances than CSR would produce, so they are dispersed",
+    "The pattern is consistent with CSR at those distances",
+    "The envelope was calculated incorrectly"
+   ],
+   "answer": 1,
+   "why": "Below the envelope means fewer neighbors within that distance than random patterns produce, which is dispersion at that distance."
+  },
+  {
+   "q": "On a plot of L(r) − r, what does the flat dashed line at 0 show?",
+   "options": [
+    "The observed pattern",
+    "The highest value from the simulations",
+    "What we expect under complete spatial randomness",
+    "The distance where clustering is strongest"
+   ],
+   "answer": 2,
+   "why": "Plotting L(r) − r turns the CSR expectation into a flat line at 0, so departures above or below it are easy to see."
   }
  ]
 }

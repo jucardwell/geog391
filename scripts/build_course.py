@@ -6,7 +6,7 @@ data behind "This week" are always rebuilt from the CSV files. Nothing here
 needs to be edited by hand.
 
 Outputs (all git-ignored):
-  _generated/*.md    raw HTML blocks included by course_information.qmd, index.qmd (This Week) and case_studies.qmd
+  _generated/*.md    raw HTML blocks included by course_information.qmd, index.qmd (This Week) and tests.qmd
   assets/course.js   window.COURSE, read by assets/site.js in the browser
 """
 
@@ -213,7 +213,7 @@ def main():
         if r["slides"]:
             extra.append(f'<a class="slides-link" data-date="{r["date"]}" href="{esc(r["slides"])}">Slides</a>')
         if k == "case":
-            extra.append(f'<a href="case_studies.html#case-study-{case_of_date[r["date"]]}">Study guide</a>')
+            extra.append(f'<a href="tests.html#test-{case_of_date[r["date"]]}">Study guide</a>')
         if extra:
             topic += '<span class="row-links">' + "".join(extra) + '</span>'
         inclass = esc(r["in_class"])
@@ -271,9 +271,9 @@ def main():
 
     # ---- Case study legend boxes -----------------------------------------
     for c in cases:
-        box = (f'<div class="legend-box"><div class="legend-title">Case Study {c["n"]}</div>'
+        box = (f'<div class="legend-box"><div class="legend-title">Test {c["n"]}</div>'
                f'<span>Prep day, {esc(c["prep"])}</span>'
-               f'<span>Case study, {esc(c["label"])}</span>'
+               f'<span>Test, {esc(c["label"])}</span>'
                f'<span class="muted">In class, closed book.</span></div>'
                f'<p>Covers {esc(c["covers"])}.</p>')
         (GEN / f"case_{c['n']}.md").write_text(raw(box), encoding="utf-8")
@@ -298,7 +298,7 @@ def main():
             "homeworks": list(labs.values())}
     (ROOT / "assets" / "course.js").write_text(
         "window.COURSE = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"build_course: {meetings} meetings, {len(cases)} case studies, "
+    print(f"build_course: {meetings} meetings, {len(cases)} tests, "
           f"{len(slides)} slide decks, {len(quizzes)} quizzes")
 
 
