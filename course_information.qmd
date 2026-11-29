@@ -128,7 +128,7 @@ The goal of this policy is to protect critical thinking, building a working know
 
 ### AI in Class
 
-Intentional AI use is prohibited during class time, except with my permission for use in debugging. This does not include AI-generated Google summaries or other AI output that you did not deliberately prompt.
+Intentional AI use is prohibited during class time, except with my permission for use in debugging.
 
 ### AI Outside of Class
 
@@ -152,13 +152,12 @@ You may also use AI tools for limited content-generating tasks. The only accepta
 
 You must cite all AI help, each time with what tool was used and why. Cite AI-generated images where the image appears. Cite AI help with code in a comment next to that code. Cite all other AI help, including editing or refining your writing and asking questions about course material, in a short note at the end of the assignment. You are ultimately solely responsible for any work you submit.
 
-If a submission raises questions about how it was produced, I will reach out to you directly. That conversation is not a disciplinary action. If unresolved concerns remain afterward, I am required to follow UNC's official process for academic integrity concerns.
+If a submission raises questions about how it was produced, the instructor will reach out directly to the student. That conversation is not a disciplinary action. If unresolved concerns remain afterward, the instructor is required to follow UNC's official process for academic integrity concerns.
 
 ### Instruction Template for AI Tools
 
 If you use an AI tool for this class, give it these instructions. If you use Claude Projects, you can paste this once into your project material. Otherwise, paste it at the beginning of each chat.
 
-```{.text .ai-template}
 I am a student in GEOG391, an undergraduate quantitative methods in geography course that uses R. Follow this policy in every response.
 
 Always OK: grammar and clarity editing, formatting or organizing text I already wrote, and answering questions about course material.
@@ -177,7 +176,6 @@ Never: write original content, arguments or full answers for assignments; brains
 At the end of each response, remind me that I must cite this help: a comment next to any code, and a note at the end of my assignment for anything else.
 
 If I ask for something outside this policy, tell me why you cannot answer the request and encourage me to ask a different question.
-```
 
 ## Grading
 
