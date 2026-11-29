@@ -7,7 +7,28 @@ OK describing_data__key.qmd
 OK describing_spatial_data__student.qmd
 OK describing_spatial_data__key.qmd
 OK probability__student.qmd
-OK probability__key.qmd
+FAIL probability__key.qmd
+[31m
+
+processing file: probability__key.qmd
+[39m1/21                  
+2/21 [setup]          
+[31mError:
+! cannot open the connection
+Backtrace:
+    ▆
+ 1. ├─readr::read_csv(...)
+ 2. │ └─vroom::vroom(...)
+ 3. │   └─vroom:::vroom_(...)
+ 4. └─vroom (local) `<fn>`(`<curl>`, "rb")
+ 5.   └─base::tryCatch(...)
+ 6.     └─base (local) tryCatchList(expr, classes, parentenv, handlers)
+ 7.       └─base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+ 8.         └─value[[3L]](cond)
+[39m[31m
+Quitting from probability__key.qmd:42-58 [setup]
+[39m[31mExecution halted
+[39m[33mWARN: Error encountered when rendering files[39m
 OK clt__student.qmd
 OK clt__key.qmd
 OK estimation_sampling__student.qmd
