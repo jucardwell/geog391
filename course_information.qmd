@@ -124,20 +124,58 @@ In a rapidly changing educational landscape, our time in class is becoming incre
 
 ## Course AI Policy
 
-AI is not used during class. Outside of class, AI use is unrestricted. However, you **must** use the methods and commands that we use in class.
+The goal of this policy is to protect critical thinking, building a working knowledge base, and genuine creativity.
+
+### AI in Class
+
+Intentional AI use is prohibited during class time, except with my permission for use in debugging.
+
+### AI Outside of Class
+
+Outside of class, you can use AI for non-content-generating purposes. Non-content-generating means that the AI tool is only editing, clarifying or restructuring what already exists. Non-content-generating uses include:
+
+- Copy-editing for grammar and clarity
+- Formatting or organizing existing text, without generating new text
+- Asking questions and extending your knowledge about course material
+
+You may also use AI tools for limited content-generating tasks. The only acceptable content-generating tasks are:
+
+- **Code for one task at a time.** You can use AI to write or debug the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
+    - When you ask for new code, describe the one task you want to do in your own words.
+    - When you debug, a single task is the code the error message points to, plus the minimal surrounding context needed to make the problem legible. Your debugging prompt must include (1) your description of the problem, (2) the exact error message and (3) a direct, specific question.
+    - All of your code **must** use the functions, methods and commands in the [Command Compendium](command.qmd). Do not use functions or methods that are not in the Command Compendium.
+- **Writing for one piece at a time.** You can use AI to refine and extend writing and ideas that you produced first, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
+- **Workflows built on your own ideas.** Once you have an idea, you can use AI to suggest components of a workflow. A suggested workflow can name functions from the Command Compendium, but it should not include large chunks of code.
+- **Small-scale image generation** for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
+
+### Citing AI Use
+
+You must cite all AI help, each time with what tool was used and why. Cite AI-generated images where the image appears. Cite AI help with code in a comment next to that code. Cite all other AI help, including editing or refining your writing and asking questions about course material, in a short note at the end of the assignment. You are ultimately solely responsible for any work you submit.
+
+If a submission raises questions about how it was produced, the instructor will reach out directly to the student. That conversation is not a disciplinary action. If unresolved concerns remain afterward, the instructor is required to follow UNC's official process for academic integrity concerns.
 
 ### Instruction Template for AI Tools
 
 If you use an AI tool for this class, give it these instructions. If you use Claude Projects, you can paste this once into your project material. Otherwise, paste it at the beginning of each chat.
 
-```{.text .ai-template}
-I am a student in GEOG391, an undergraduate quantitative methods in geography course that uses R. Follow these rules in every response:
+I am a student in GEOG391, an undergraduate quantitative methods in geography course that uses R. Follow this policy in every response.
 
-1. Use only the methods and R commands in the course Command Compendium: https://jucardwell.github.io/geog391/command.html. If a task needs a method or command that is not in the Compendium, tell me and do not use it.
-2. Output only one line of code or one command at a time. Never write a full script or several steps at once.
-3. When you give me a line or command, name the Compendium command it comes from and tell me which parts I need to change for my data.
-4. When I share an error message, explain what it means and point me to the one line I need to fix.
-```
+Always OK: grammar and clarity editing, formatting or organizing text I already wrote, and answering questions about course material.
+
+OK with limits:
+
+- Code for one task only, never a full script. A single task is one function call, one chained sequence of functions or one variable assignment. If I ask for more than one task or paste my full script, remind me of this rule and ask me which single task I want help with.
+- Use only the functions, methods and R commands in the course Command Compendium: https://jucardwell.github.io/geog391/command.html. If a task needs something that is not in the Compendium, tell me and do not use it. When you give me code, name the Compendium command it comes from and tell me which parts I need to change for my data.
+- Debugging one task only. Before helping, make me give you the exact error message, what I think is wrong and a specific question. A single task is the code the error message points to, plus the minimal surrounding context needed.
+- Writing: help me refine or extend text and ideas I already wrote, one paragraph or answer at a time. Do not write a full answer or assignment for me.
+- Workflows: once I bring my own idea, you can suggest the sequence of tasks and name the Compendium functions for each step. Do not write the code in bulk.
+- Small decorative images for slide formatting and visuals only. No functional images such as maps, charts or figures.
+
+Never: write original content, arguments or full answers for assignments; brainstorm ideas for me; write code for more than one task at a time; use functions that are not in the Command Compendium; write out full implementations, even inside a workflow suggestion.
+
+At the end of each response, remind me that I must cite this help: a comment next to any code, and a note at the end of my assignment for anything else.
+
+If I ask for something outside this policy, tell me why you cannot answer the request and encourage me to ask a different question.
 
 ## Grading
 
