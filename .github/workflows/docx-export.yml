@@ -1,0 +1,65 @@
+name: Export course pages to Word (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-lqghwk]
+    paths: [docx_export/tools/**, .github/workflows/docx-export.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install system libraries for spatial R packages
+        run: sudo apt-get update && sudo apt-get install -y libudunits2-dev libgdal-dev libgeos-dev libproj-dev libglpk-dev
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::sf
+            any::tmap
+            any::spdep
+            any::spatialreg
+            any::GWmodel
+            any::sfdep
+            any::terra
+            any::stars
+            any::sp
+            any::gstat
+            any::tigris
+            any::spatstat
+            any::gt
+            any::e1071
+            any::maptiles
+            any::car
+            any::knitr
+            any::rmarkdown
+      - name: Render each page to .docx
+        run: |
+          python3 scripts/build_course.py || true
+          mv _quarto.yml /tmp/_quarto.yml
+          python3 docx_export/tools/prep.py > files.txt
+          mkdir -p docx_export/out
+          : > docx_export/out/log.txt
+          while read f; do
+            if quarto render "$f" > "log_$f.txt" 2>&1; then
+              mv "${f%.qmd}.docx" docx_export/out/ && echo "OK $f" >> docx_export/out/log.txt
+            else
+              echo "FAIL $f" >> docx_export/out/log.txt
+              tail -30 "log_$f.txt" >> docx_export/out/log.txt
+            fi
+          done < files.txt
+          cat docx_export/out/log.txt
+      - name: Commit outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add docx_export/out
+          git commit -m "Export course pages to docx" && git push || echo "nothing to commit"
