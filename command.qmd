@@ -1040,6 +1040,32 @@ DATA |>
   summarise(across(c(VARIABLE1, VARIABLE2, VARIABLE3, VARIABLE4), mean), n = n())
 ```
 
+### Principal Component Analysis (PCA)
+
+```{r, eval=F}
+#PCA on standardized variables (scale. = TRUE standardizes them for you)
+pca <- DATA |>
+  st_drop_geometry() |>
+  select(VARIABLE1, VARIABLE2, VARIABLE3, VARIABLE4) |>
+  prcomp(scale. = TRUE)
+
+#proportion of variance for each component
+summary(pca)
+
+#loadings: the weight each variable gets in the first two components
+round(pca$rotation[, 1:2], 2)
+
+#scree plot: percent of variance for each component
+pct_var <- 100 * pca$sdev^2 / sum(pca$sdev^2)
+ggplot(data.frame(component = seq_along(pct_var), pct_var = pct_var), aes(x = component, y = pct_var)) +
+  geom_line() + geom_point() +
+  labs(x = "Principal component", y = "Percent of variance")
+
+#add the PC1 scores to the data as an index
+#(the sign is arbitrary: multiply by -1 if high scores should mean the opposite)
+DATA <- DATA |> mutate(index = pca$x[, 1])
+```
+
 ## Continuous Surfaces
 
 ### Setting Up for Interpolation
