@@ -86,7 +86,7 @@ def main():
         ("point-pattern-analysis", "Overview, Poisson and CSR"): "Overview and The Poisson Distribution and Complete Spatial Randomness (CSR)",
         ("point-pattern-analysis", "Minimal Workflow"): "A Minimal Workflow for Diagnosing Structure in Point Pattern Data through Scale and the Study Window",
         ("spatial-modeling", "Defining Neighborhoods, Moran's I"): "Overview through Moran's I",
-        ("spatial-modeling", "LISA"): "Local Indicators of Spatial Autocorrelation (LISA)",
+        ("spatial-modeling", "LISA and Gi*"): "Local Indicators of Spatial Autocorrelation (LISA) through Getis-Ord Gi* Hot Spot Analysis",
         ("spatial-modeling", "Need for a Spatial Model"): "Spatial Modeling through Determining the Need for a Spatial Model",
         ("spatial-modeling", "SLM, SEM"): "Spatial Models and Interpreting and Comparing Models",
         ("beyond-one-model", "part 1 (GWR)"): "Geographically Weighted Regression (GWR)",
