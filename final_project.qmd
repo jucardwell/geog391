@@ -58,6 +58,7 @@ For each of your two cities, you should:
 - Create and interpret a descriptive statistics table of ICE across the city.
 - Create a well-designed map of ICE across the city and describe the pattern. You should incorporate background research on the city into your interpretation. **Any research should be cited in a consistent citation style.**
 - Diagnose and interpret global spatial structure and local spatial structure using Moran's I and LISA indicators. Map your LISA results.
+- Identify hot spots and cold spots of ICE using the Getis-Ord Gi* statistic and map them. Compare your Gi* map with your LISA map: where do the two methods agree, where do they differ, and why?
 
 ### Hypothesize on Spatial Processes
 
@@ -150,7 +151,7 @@ On the last day of class, you and your partner give a 5-minute presentation that
 
 | Part | Points | Criteria |
 |---|---|---|
-| Segregation patterns | 4 | Descriptive statistics table of ICE for each city (1); well-designed ICE map for each city, interpreted with cited background research (1.5); correctly runs and interprets Moran's I and LISA for each city, with LISA maps (1.5) |
+| Segregation patterns | 4 | Descriptive statistics table of ICE for each city (1); well-designed ICE map for each city, interpreted with cited background research (1); correctly runs and interprets Moran's I, LISA and Gi* for each city, with LISA and Gi* maps and a comparison of the two (2) |
 | Hypotheses | 3 | Chooses a primary city and summarizes 2–3 credible sources (1); hypothesizes the relative strength of redlining and home value in the primary city (1); hypothesizes the direction, strength and importance of the additional process, with justification (1) |
 | Models | 5 | Correctly standardizes predictors, runs OLS for both cities and interprets the coefficients against the hypotheses (2); correctly tests the residuals with Moran's I and, where needed, runs and interprets a spatial error model (1); correctly fits and interprets a GWR for the primary city, with local coefficient maps and an AICc comparison with OLS (2) |
 | Comparison | 4 | Compares the strength and direction of relationships, the most influential variables and spatial autocorrelation across the two cities (2); explains the differences with each city's history and context and connects them to spatial nonstationarity (2) |
