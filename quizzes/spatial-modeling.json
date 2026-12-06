@@ -101,6 +101,39 @@
    "why": "The first label is the location's own value and the second is its neighbors'. High-Low is a spatial outlier."
   },
   {
+   "q": "What does the star in Getis-Ord Gi* mean?",
+   "options": [
+    "The result is significant",
+    "Each location counts as part of its own neighborhood",
+    "The weights are row-standardized",
+    "Only hot spots are reported"
+   ],
+   "answer": 1,
+   "why": "Gi* includes the location itself when it sums the values in a neighborhood. LISA compares a location with its neighbors only."
+  },
+  {
+   "q": "A Gi* hot spot is a place where...",
+   "options": [
+    "the location and its neighbors together have unusually high values",
+    "a high value is surrounded by low values",
+    "values are spread randomly",
+    "the location's value is higher than every neighbor's"
+   ],
+   "answer": 0,
+   "why": "A significant positive Gi* z-score means the neighborhood as a whole has a cluster of high values."
+  },
+  {
+   "q": "Which result can LISA find that Gi* cannot?",
+   "options": [
+    "Clusters of high values",
+    "Clusters of low values",
+    "Spatial outliers, like a low value surrounded by high values",
+    "A p-value for each location"
+   ],
+   "answer": 2,
+   "why": "Gi* only reports hot spots and cold spots. LISA's High-Low and Low-High categories flag places that differ from their neighbors."
+  },
+  {
    "q": "How do you know you need a spatial regression model?",
    "options": [
     "The map looks clustered",

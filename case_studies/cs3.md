@@ -4,7 +4,7 @@
 
 - In class on Monday, March 29.
 - Closed book and handwritten. You will not write any code.
-- Eight questions, each worth 2 points.
+- Nine questions, each worth 2 points.
 - Most questions give you R output and maps from a dataset you have not seen before and ask you to interpret them.
 
 ### You Should Be Able To
@@ -12,7 +12,7 @@
 1. Explain contiguity (queen and rook), distance band and k-nearest neighbor definitions, read a neighbor summary, and choose a definition that fits a process ([Spatial Modeling reading](reading-spatial-modeling.qmd), [Spatial Autocorrelation tutorial](autocorrelation.qmd)).
 2. Explain what row standardization does and what a spatial lag (the average of a place's neighbors) is.
 3. Interpret global Moran's I, its p-value and a Moran scatterplot.
-4. Interpret a LISA cluster map, including High-High and Low-Low clusters and High-Low and Low-High outliers, and propose a process.
+4. Interpret a LISA cluster map, including High-High and Low-Low clusters and High-Low and Low-High outliers, and a Getis-Ord Gi\* hot spot map, explain how the two differ, and propose a process.
 5. Interpret an OLS model: coefficients, significance, R-squared and the F-test ([Regression and Spatial Regression tutorial](regression.qmd)).
 6. Use a residual map and Moran's I on the residuals to decide whether a spatial model is needed.
 7. Choose between a spatial lag model and a spatial error model based on a process, interpret rho or lambda, and compare the model with OLS using coefficients, AIC and RMSE.
@@ -39,6 +39,12 @@
 - A local Moran's I for each place, tested by permutation, mapped only where significant.
 - High-High and Low-Low are clusters of similar values. High-Low and Low-High are outliers that differ from their neighbors.
 - Many local tests are run at once, so a few significant places will appear by chance.
+
+**Getis-Ord Gi\***
+
+- A z-score for each place and its neighbors together, where the place counts as its own neighbor, tested by permutation.
+- A significant positive z-score is a hot spot (a cluster of high values) and a significant negative z-score is a cold spot (a cluster of low values).
+- Gi\* has no outlier categories. A place that LISA calls High-Low or Low-High can be part of a cold or hot spot in Gi\*, because its value is averaged with its neighbors'.
 
 **OLS**
 

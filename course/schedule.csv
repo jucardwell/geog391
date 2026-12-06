@@ -26,7 +26,7 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 23,2027-03-03,,9,2,Unit 2,case,Test 2,"In class, closed book",,,,,
 24,2027-03-05,,9,3,C8,concept,Neighbors and global autocorrelation,"Spatial Autocorrelation tutorial, part 1: neighbors and global Moran's I","spatial-modeling#Defining Neighborhoods, Moran's I",autocorrelation,,,
 ,2027-03-08,2027-03-12,10,3,,off,Spring break,,,,,,
-25,2027-03-15,,11,3,C8,concept,Local autocorrelation (LISA),"Spatial Autocorrelation tutorial, part 2: LISA cluster maps",spatial-modeling#LISA,autocorrelation,,,
+25,2027-03-15,,11,3,C8,concept,Local autocorrelation (LISA and Gi*),"Spatial Autocorrelation tutorial, part 2: LISA cluster maps and Gi* hot spots",spatial-modeling#LISA and Gi*,autocorrelation,,,
 26,2027-03-17,,11,3,C9,concept,Regression in geography,Article Review (greenspace and mental health) with MLU-Explain,link:MLU-Explain: Linear Regression|https://mlu-explain.github.io/linear-regression/,,,,
 27,2027-03-19,,11,3,C9,concept,OLS in R and checking residuals,"Regression tutorial, part 1: OLS and residual Moran's I",spatial-modeling#Need for a Spatial Model,regression,,HW 6 (Wind Turbine Siting in Iowa),
 28,2027-03-22,,12,3,C9,concept,Spatial regression,"Regression tutorial, part 2: spatial lag and spatial error models","spatial-modeling#SLM, SEM",regression,,,

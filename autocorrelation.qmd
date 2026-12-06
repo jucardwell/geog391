@@ -46,9 +46,10 @@ schools <- schools |> filter(!duplicated(st_coordinates(schools)))
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
 lisa_colors <- c("High-High" = "#B2182B", "Low-Low" = "#2166AC", "High-Low" = "#F4A582",
                  "Low-High" = "#92C5DE", "Not significant" = "#E5E5E5")
+gi_colors <- c("Hot spot" = "#B2182B", "Cold spot" = "#2166AC", "Not significant" = "#E5E5E5")
 ```
 
-This tutorial runs over two class days. Day 1 covers neighbors and global Moran's I, and Day 2 covers local Moran's I (LISA). Each day has its own walkthrough, partner practice and exit ticket.
+This tutorial runs over two class days. Day 1 covers neighbors and global Moran's I, and Day 2 covers local Moran's I (LISA) and Getis-Ord Gi\* hot spots. Each day has its own walkthrough, partner practice and exit ticket.
 
 ## Day 1 Walkthrough: Global Moran's I {#walkthrough}
 
@@ -182,7 +183,7 @@ When you finish, bring your Moran's I, its p-value and your scatterplot to Day 1
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences comparing the strength of autocorrelation in the two variables and explaining why they differ.
 :::
 
-## Day 2 Walkthrough: Local Moran's I (LISA) {#walkthrough-2}
+## Day 2 Walkthrough: LISA and Getis-Ord Gi\* {#walkthrough-2}
 
 Use the county data, neighbors and weights from Day 1.
 
@@ -237,6 +238,53 @@ k_clus <- ifelse(k_lisa[, "Pr(z != E(Ii)) Sim"] < 0.05, as.character(attr(k_lisa
 
 `r sum(k_clus == "High-High")` counties are High-High and `r sum(k_clus == "Low-Low")` are Low-Low. The other `r sum(!k_clus %in% c("High-High", "Low-Low"))` are outliers or not significant.
 
+### Step 4: Getis-Ord Gi\*
+
+::: {.why}
+Getis-Ord Gi\* asks a different question than LISA. LISA asks whether a county is like its neighbors. Gi\* asks whether a county and its neighbors together have unusually high or unusually low values. The star means each county counts as part of its own neighborhood, so `include.self()` adds every county to its own neighbor list before making the weights. `localG_perm()` returns a z-score for each county and tests it against 999 random shuffles. A significant positive z-score is a hot spot and a significant negative z-score is a cold spot. Gi\* has no outlier categories.
+:::
+
+```{r}
+#each county counts as its own neighbor for Gi*
+county_w_self <- nb2listw(include.self(county_nb), style = "W")
+
+set.seed(391)
+county_gi <- localG_perm(nc_counties$pct_pov, county_w_self, nsim = 999)
+
+nc_counties <- nc_counties |>
+  mutate(gi_z = as.numeric(county_gi),
+         gi_p = attr(county_gi, "internals")[, "Pr(z != E(Gi)) Sim"],
+         gi_cluster = case_when(gi_p < 0.05 & gi_z > 0 ~ "Hot spot",
+                                gi_p < 0.05 & gi_z < 0 ~ "Cold spot",
+                                TRUE ~ "Not significant"))
+
+table(nc_counties$gi_cluster)
+```
+
+### Step 5: Map the Hot and Cold Spots
+
+::: {.why}
+Hot spots get the same red as High-High and cold spots the same blue as Low-Low, so the two maps can be compared side by side. A county that LISA calls an outlier can still be part of a hot or cold spot in Gi\*, because Gi\* averages the county together with its neighbors.
+:::
+
+```{r, fig.alt = "Map of Getis-Ord Gi* results for county poverty rates with a legend. Hot spots of high poverty cover Northampton, Bertie, Martin, Edgecombe and Pitt counties in the northeast and Robeson, Hoke and Scotland counties in the southeast. Cold spots of low poverty cover Mecklenburg, Iredell and Rowan counties. All other counties are not significant."}
+gi_colors <- c("Hot spot" = "#B2182B", "Cold spot" = "#2166AC", "Not significant" = "#E5E5E5")
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "gi_cluster",
+              fill.scale = tm_scale_categorical(values = gi_colors),
+              fill.legend = tm_legend(title = "Gi* result"))
+```
+
+```{r, include = FALSE}
+set.seed(391)
+k_gi <- localG_perm(nc_counties$pct_pov, nb2listw(include.self(poly2nb(nc_counties))), nsim = 999)
+k_gp <- attr(k_gi, "internals")[, "Pr(z != E(Gi)) Sim"]
+k_gclus <- ifelse(k_gp < 0.05, ifelse(as.numeric(k_gi) > 0, "Hot spot", "Cold spot"), "Not significant")
+```
+
+`r sum(k_gclus == "Hot spot")` counties are hot spots and `r sum(k_gclus == "Cold spot")` are cold spots. `r sum(k_gclus == "Hot spot" & k_clus == "High-High")` of the hot spots are also High-High in the LISA map. Rowan County is a High-Low outlier in the LISA map but part of the cold spot in the Gi\* map, because its own poverty rate is averaged with the low rates in neighboring Iredell and Cabarrus.
+
 ## Day 2 Partner Practice {#partner-practice-2}
 
 Each partner keeps the same data, neighbors and weights from Day 1. Each task tells you in parentheses which Day 2 step to reuse.
@@ -248,9 +296,11 @@ Each partner keeps the same data, neighbors and weights from Day 1. Each task te
 1. Run `set.seed(391)`, then local Moran's I on `meanpm_2016_2020`. *(Step 1)*
 2. Classify the clusters and count each type with `table()`. *(Step 2)*
 3. Map the clusters with the fixed colors, a legend and `col_alpha = 0`. *(Step 3)*
-4. Write down which parts of the state are High-High and which are Low-Low.
+4. Add each tract to its own neighborhood, run `set.seed(391)`, then run Gi\* on `meanpm_2016_2020` and count the hot and cold spots. Add `zero.policy = TRUE` to `nb2listw()` and `localG_perm()`. *(Step 4)*
+5. Map the hot and cold spots with the fixed colors, a legend and `col_alpha = 0`. *(Step 5)*
+6. Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi\* map.
 
-When you finish, bring your counts and your map to Day 2 Together.
+When you finish, bring your counts and your two maps to Day 2 Together.
 :::
 
 ::: {.partner .partner-b}
@@ -259,9 +309,11 @@ When you finish, bring your counts and your map to Day 2 Together.
 1. Run `set.seed(391)`, then local Moran's I on `avg_sat_score`. *(Step 1)*
 2. Classify the clusters and count each type with `table()`. *(Step 2)*
 3. Map the clusters with `tm_dots()`, the fixed colors and a legend. *(Step 3)*
-4. Write down which parts of the state are High-High and which are Low-Low.
+4. Add each school to its own neighborhood, run `set.seed(391)`, then run Gi\* on `avg_sat_score` and count the hot and cold spots. *(Step 4)*
+5. Map the hot and cold spots with `tm_dots()`, the fixed colors and a legend. *(Step 5)*
+6. Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi\* map.
 
-When you finish, bring your counts and your map to Day 2 Together.
+When you finish, bring your counts and your two maps to Day 2 Together.
 :::
 ::::
 
@@ -270,14 +322,20 @@ When you finish, bring your counts and your map to Day 2 Together.
 1. Fill in the table.
 2. Put your maps side by side. Do any High-High PM2.5 areas line up with Low-Low SAT areas, or the other way around?
 3. What share of each dataset is in a significant cluster? How does that match what you found with global Moran's I on Day 1?
+4. Compare your own LISA and Gi\* maps. Are there places that one method flags and the other does not? Use the difference between the two methods to explain why.
 
 | Variable | High-High | Low-Low | High-Low | Low-High | Not significant |
 |---|---|---|---|---|---|
 | PM2.5 in tracts (Partner A) | | | | | |
 | SAT scores at schools (Partner B) | | | | | |
 
+| Variable | Hot spots | Cold spots | Not significant |
+|---|---|---|---|
+| PM2.5 in tracts (Partner A) | | | |
+| SAT scores at schools (Partner B) | | | |
+
 ::: {.deliver}
-Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences naming where each variable's High-High and Low-Low clusters are.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy both tables, add two or three sentences naming where each variable's High-High and Low-Low clusters are, and add one sentence on how the Gi\* hot and cold spots differ from the LISA clusters.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -290,6 +348,16 @@ set.seed(391); sch_m <- moran.mc(schools$avg_sat_score, sch_w, nsim = 999)
 classify <- function(l) ifelse(l[, "Pr(z != E(Ii)) Sim"] < 0.05, as.character(attr(l, "quadr")$mean), "Not significant")
 set.seed(391); pm_c <- classify(localmoran_perm(pm$meanpm_2016_2020, pm_w, nsim = 999, zero.policy = TRUE))
 set.seed(391); sch_c <- classify(localmoran_perm(schools$avg_sat_score, sch_w, nsim = 999))
+pm_ws <- nb2listw(include.self(poly2nb(pm, queen = TRUE)), style = "W", zero.policy = TRUE)
+sch_ws <- nb2listw(include.self(knn2nb(knearneigh(schools, k = 6))), style = "W")
+classify_gi <- function(g) {
+  p <- attr(g, "internals")[, "Pr(z != E(Gi)) Sim"]
+  ifelse(p < 0.05, ifelse(as.numeric(g) > 0, "Hot spot", "Cold spot"), "Not significant")
+}
+set.seed(391); pm_g <- classify_gi(localG_perm(pm$meanpm_2016_2020, pm_ws, nsim = 999, zero.policy = TRUE))
+set.seed(391); sch_g <- classify_gi(localG_perm(schools$avg_sat_score, sch_ws, nsim = 999))
+gi_types <- c("Hot spot", "Cold spot", "Not significant")
+gi_row_txt <- function(cl) paste(sapply(gi_types, function(k) fmt(cnt(cl, k), 0)), collapse = " | ")
 cnt <- function(cl, k) sum(cl == k)
 types <- c("High-High", "Low-Low", "High-Low", "Low-High", "Not significant")
 row_txt <- function(cl) paste(sapply(types, function(k) fmt(cnt(cl, k), 0)), collapse = " | ")
@@ -312,6 +380,13 @@ A p-value of 0.001 is the smallest possible with 999 shuffles. PM2.5 is far more
 | SAT scores at schools | `r row_txt(sch_c)` |
 
 Because these are permutation tests, counts can differ by a few with another seed or R version. About `r round(100 * mean(pm_c != "Not significant"))`% of tracts are in a significant cluster, compared with `r round(100 * mean(sch_c != "Not significant"))`% of schools, which matches the much larger global Moran's I for PM2.5. PM2.5 High-High tracts run through the Piedmont urban crescent from Charlotte through the Triad to the Triangle, and Low-Low tracts are in the mountains and along the coast. SAT High-High schools are around Chapel Hill, Cary and Raleigh and around Asheville, and Low-Low schools include parts of Charlotte, Winston-Salem and the rural northeast and southeast.
+
+| Variable | Hot spots | Cold spots | Not significant |
+|---|---|---|---|
+| PM2.5 in tracts | `r gi_row_txt(pm_g)` |
+| SAT scores at schools | `r gi_row_txt(sch_g)` |
+
+For PM2.5 the two methods nearly agree: `r fmt(sum(pm_c == "High-High" & pm_g == "Hot spot"), 0)` of the `r fmt(cnt(pm_c, "High-High"), 0)` High-High tracts are Gi\* hot spots, and `r fmt(sum(pm_c == "Low-Low" & pm_g == "Cold spot"), 0)` of the `r fmt(cnt(pm_c, "Low-Low"), 0)` Low-Low tracts are cold spots. Hot spots run through the Charlotte area and the rest of the Piedmont crescent, and cold spots are along the coast, in the east and in the mountains. The SAT maps differ more. All `r cnt(sch_c, "High-Low")` High-Low schools are Gi\* cold spots and all `r cnt(sch_c, "Low-High")` Low-High schools are hot spots. Gi\* averages each school with its six nearest neighbors, so a high-scoring school surrounded by low-scoring schools sits in a low-scoring neighborhood and becomes part of a cold spot, while LISA calls it an outlier. SAT hot spots are mostly in the Triangle with a few around Asheville, and cold spots are in the Triad, Charlotte and the northeast.
 
 ```{r, eval = FALSE}
 #### Day 1, Partner A: PM2.5 ####
@@ -371,4 +446,38 @@ tm_shape(schools) +
   tm_dots(fill = "lisa_cluster", size = 0.5,
           fill.scale = tm_scale_categorical(values = lisa_colors),
           fill.legend = tm_legend(title = "LISA cluster"))
+
+#### Day 2, Partner A: PM2.5 hot spots ####
+pm_w_self <- nb2listw(include.self(pm_nb), style = "W", zero.policy = TRUE)
+set.seed(391)
+pm_gi <- localG_perm(pm$meanpm_2016_2020, pm_w_self, nsim = 999, zero.policy = TRUE)
+pm <- pm |>
+  mutate(gi_z = as.numeric(pm_gi),
+         gi_p = attr(pm_gi, "internals")[, "Pr(z != E(Gi)) Sim"],
+         gi_cluster = case_when(gi_p < 0.05 & gi_z > 0 ~ "Hot spot",
+                                gi_p < 0.05 & gi_z < 0 ~ "Cold spot",
+                                TRUE ~ "Not significant"))
+table(pm$gi_cluster)
+
+tm_shape(pm) +
+  tm_polygons(fill = "gi_cluster", col_alpha = 0,
+              fill.scale = tm_scale_categorical(values = gi_colors),
+              fill.legend = tm_legend(title = "Gi* result"))
+
+#### Day 2, Partner B: SAT hot spots ####
+sch_w_self <- nb2listw(include.self(sch_nb), style = "W")
+set.seed(391)
+sch_gi <- localG_perm(schools$avg_sat_score, sch_w_self, nsim = 999)
+schools <- schools |>
+  mutate(gi_z = as.numeric(sch_gi),
+         gi_p = attr(sch_gi, "internals")[, "Pr(z != E(Gi)) Sim"],
+         gi_cluster = case_when(gi_p < 0.05 & gi_z > 0 ~ "Hot spot",
+                                gi_p < 0.05 & gi_z < 0 ~ "Cold spot",
+                                TRUE ~ "Not significant"))
+table(schools$gi_cluster)
+
+tm_shape(schools) +
+  tm_dots(fill = "gi_cluster", size = 0.5,
+          fill.scale = tm_scale_categorical(values = gi_colors),
+          fill.legend = tm_legend(title = "Gi* result"))
 ```

@@ -95,7 +95,7 @@ By the end of the course, students will:
 **Concept 8: Patterns in Values**
 
 - Construct spatial neighborhoods for point and areal data using k-nearest neighbors, contiguity (queen's case), and distance-based measures
-- Compute and interpret global (Moran's I) and local (LISA) spatial autocorrelation, and map hot spots and cold spots
+- Compute and interpret global (Moran's I) and local (LISA and Getis-Ord Gi\*) spatial autocorrelation, and map hot spots and cold spots
 - Evaluate how scale, zoning, and the MAUP influence patterns
 
 **Concept 9: Spatial Relationships**
