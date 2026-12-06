@@ -111,6 +111,7 @@ By the end of the course, students will:
 
 - Apply geographically weighted regression (GWR) to examine how relationships vary across space
 - Apply geodemographic clustering to group places with similar characteristics and interpret the resulting clusters
+- Build an index from many variables with principal component analysis (PCA) and interpret its loadings
 
 **Concept 11: Spatially Continuous Surfaces**
 
