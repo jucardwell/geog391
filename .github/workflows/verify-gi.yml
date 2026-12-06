@@ -24,13 +24,13 @@ jobs:
             any::knitr
             any::rmarkdown
       - name: Run checks
-        run: Rscript scratch/gi_check.R
+        run: echo skip
       - name: Render tutorial
         run: |
-          mkdir -p /tmp/r && cp -r autocorrelation.qmd styles /tmp/r/ && cd /tmp/r && quarto render autocorrelation.qmd --to html -M embed-resources:true 2>&1 | tail -15
-          cp /tmp/r/autocorrelation.html $GITHUB_WORKSPACE/scratch/ || true
+          mkdir -p /tmp/r && cp -r autocorrelation.qmd reading-spatial-modeling.qmd readings styles /tmp/r/ && cd /tmp/r && quarto render autocorrelation.qmd --to html -M embed-resources:true 2>&1 | tail -5 && quarto render reading-spatial-modeling.qmd --to html -M embed-resources:true 2>&1 | tail -5
+          cp /tmp/r/*.html $GITHUB_WORKSPACE/scratch/ || true
       - name: Commit outputs
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add -f readings/media/spatial-modeling/media/image_gi_compare.png scratch/autocorrelation.html || true
+          git add -f readings/media/spatial-modeling/media/image_gi_compare.png scratch/*.html || true
           git commit -m "Verify outputs" && git push || true

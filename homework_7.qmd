@@ -18,7 +18,7 @@ Create a polished knitted .html report that clearly communicates your spatial an
 
 - Introduce spatial inequality in North Carolina and explain why geographic patterns in socioeconomic conditions matter for regional planning and policy, using at least two external research or policy sources.
 - Describe spatial patterns in median household income across North Carolina census tracts using descriptive statistics and maps.
-- Conduct and interpret a global Moran's I test, a Local Indicators of Spatial Association (LISA) analysis and a Getis-Ord Gi* hot spot analysis on the dependent variable (`median_hh_inc`), and explain where the LISA and Gi* maps agree and differ.
+- Conduct and interpret a global Moran's I test, a Local Indicators of Spatial Association (LISA) analysis and a Getis-Ord Gi\* hot spot analysis on the dependent variable (`median_hh_inc`), and explain where the LISA and Gi\* maps agree and differ.
 - Fit and interpret an OLS regression model with `median_hh_inc` as the dependent variable and at least two predictor variables from the ACS data.
 - Test the OLS residuals for spatial autocorrelation and interpret the results.
 - Decide whether a Spatial Lag Model (SLM) or Spatial Error Model (SEM) is more appropriate, and fit that model.
@@ -47,5 +47,5 @@ Submit your polished knitted .html to the Homework 7 assignment on Canvas.
 
 | Part | Points | Criteria |
 |---|---|---|
-| Analysis and visualizations | 6 | Summarizes and maps income patterns with appropriate statistics and visualizations (1); correctly conducts and interprets global Moran's I, LISA and Gi* (1.5); correctly fits and interprets OLS (1); correctly tests OLS residuals for spatial dependence (1); correctly selects and interprets SLM or SEM (1.5) |
+| Analysis and visualizations | 6 | Summarizes and maps income patterns with appropriate statistics and visualizations (1); correctly conducts and interprets global Moran's I, LISA and Gi\* (1.5); correctly fits and interprets OLS (1); correctly tests OLS residuals for spatial dependence (1); correctly selects and interprets SLM or SEM (1.5) |
 | Discussion | 4 | Explains spatial inequality in NC with external sources (1); compares the OLS and spatial regression findings (1); interprets maps and statistics in plain language with planning implications (1); polished report appropriate for planners and policymakers (1) |

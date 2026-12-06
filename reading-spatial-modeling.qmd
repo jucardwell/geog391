@@ -139,15 +139,15 @@ High--Low (HL): Location has a high value, but neighbors are low; indicates a sp
 
 Low--High (LH): Location has a low value, but neighbors are high; indicates a spatial outlier
 
-#### Getis-Ord Gi* Hot Spot Analysis
+#### Getis-Ord Gi\* Hot Spot Analysis
 
-The Getis-Ord Gi* statistic (said "G-i-star") is another local statistic, and it is the method behind most "hot spot" maps you will see in news stories and in GIS software. Like LISA, it gives each location its own value and its own significance test. The difference is the question it asks. LISA asks whether a location is similar to its neighbors. Gi* asks whether a location *and* its neighbors, taken together, have values that are unusually high or unusually low compared with the whole study area.
+The Getis-Ord Gi\* statistic (said "G-i-star") is another local statistic, and it is the method behind most "hot spot" maps you will see in news stories and in GIS software. Like LISA, it gives each location its own value and its own significance test. The difference is the question it asks. LISA asks whether a location is similar to its neighbors. Gi\* asks whether a location *and* its neighbors, taken together, have values that are unusually high or unusually low compared with the whole study area.
 
-The star means that each location counts as part of its own neighborhood. Gi* adds up the values in that neighborhood and compares the sum with what we would expect if the values were spread randomly across the map:
+The star means that each location counts as part of its own neighborhood. Gi\* adds up the values in that neighborhood and compares the sum with what we would expect if the values were spread randomly across the map:
 
 $$G_{i}^{*} = \frac{\sum_{j}w_{ij}x_{j} - \overset{ˉ}{x}\sum_{j}w_{ij}}{S\sqrt{\frac{n\sum_{j}w_{ij}^{2} - \left( \sum_{j}w_{ij} \right)^{2}}{n - 1}}}
 $$where:\
-$G_{i}^{*}$= the Gi* z-score for location $i$\
+$G_{i}^{*}$= the Gi\* z-score for location $i$\
 $x_{j}$= value at location $j$\
 $w_{ij}$= spatial weight between locations $i$and $j$, where location $i$is included as its own neighbor\
 $\overset{ˉ}{x}$= mean of the variable\
@@ -156,22 +156,22 @@ $n$= number of locations
 
 The result is a z-score. A large positive z-score means the neighborhood has a cluster of high values, which is called a **hot spot**. A large negative z-score means the neighborhood has a cluster of low values, which is called a **cold spot**. A z-score near 0 means the neighborhood looks like the rest of the map. As with LISA, the z-score can be tested with a permutation test, and only significant locations are mapped as hot or cold spots.
 
-Because Gi* combines a location with its neighbors, it smooths over single places that stand out. A low-value county surrounded by high-value counties can still be part of a hot spot in Gi*, while LISA would call that same county a Low-High outlier. This makes Gi* a good tool for finding *where* high and low values concentrate, and LISA a good tool for finding places that do not match their surroundings.
+Because Gi\* combines a location with its neighbors, it smooths over single places that stand out. A low-value county surrounded by high-value counties can still be part of a hot spot in Gi\*, while LISA would call that same county a Low-High outlier. This makes Gi\* a good tool for finding *where* high and low values concentrate, and LISA a good tool for finding places that do not match their surroundings.
 
-| | LISA (local Moran's I) | Getis-Ord Gi* |
+| | LISA (local Moran's I) | Getis-Ord Gi\* |
 |---|---|---|
 | Question | Is this location similar to its neighbors? | Are this location and its neighbors unusually high or low together? |
 | Includes the location itself | No | Yes |
 | Results | High-High, Low-Low, High-Low, Low-High | Hot spot, cold spot |
 | Finds spatial outliers | Yes | No |
 
-The maps below show LISA and Gi* results for median household income in North Carolina's 100 counties, using queen contiguity and a significance level of 0.05.
+The maps below show LISA and Gi\* results for median household income in North Carolina's 100 counties, using queen contiguity and a significance level of 0.05.
 
 ![](readings/media/spatial-modeling/media/image_gi_compare.png){fig-alt="Two maps of North Carolina counties, each with a legend. The top map shows LISA clusters of median household income: a High-High cluster of seven counties around Raleigh and Durham (Wake, Durham, Chatham, Lee and Harnett) and Charlotte (Mecklenburg and Cabarrus), and a Low-Low cluster in the northeast (Northampton, Halifax, Bertie, Martin, Pitt and Washington) plus Ashe County in the mountains. The bottom map shows Getis-Ord Gi* results: the same seven counties are hot spots, and cold spots cover Northampton, Bertie, Martin, Pitt and Washington in the northeast and Robeson County in the southeast. All other counties are not significant."}
 
-In this example, both methods find the same high-income clusters around the Triangle and Charlotte. They differ for low incomes. Halifax and Ashe counties are Low-Low in the LISA map but are not cold spots in the Gi* map, and Robeson County is a cold spot in the Gi* map but is not significant in the LISA map.
+In this example, both methods find the same high-income clusters around the Triangle and Charlotte. They differ for low incomes. Halifax and Ashe counties are Low-Low in the LISA map but are not cold spots in the Gi\* map, and Robeson County is a cold spot in the Gi\* map but is not significant in the LISA map.
 
-Both LISA and Gi* run a separate test for every location, so a few locations will be significant by chance alone (see the Hypothesis Testing reading). A single significant location on its own deserves less trust than a large group of them.
+Both LISA and Gi\* run a separate test for every location, so a few locations will be significant by chance alone (see the Hypothesis Testing reading). A single significant location on its own deserves less trust than a large group of them.
 
 
 ## Spatial Modeling
