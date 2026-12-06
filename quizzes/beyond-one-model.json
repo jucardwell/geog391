@@ -79,17 +79,6 @@
    "why": "Local R² maps where the model explains the outcome well and where it doesn't."
   },
   {
-   "q": "In the North Carolina example, the global coefficient for percent with a bachelor's degree is about $7,200, while local coefficients range from about $3,400 to $10,500. What does this show?",
-   "options": [
-    "The global model is wrong about the sign",
-    "The relationship varies across the state, which a single coefficient hides",
-    "Education doesn't matter",
-    "The bandwidth was too small"
-   ],
-   "answer": 1,
-   "why": "This is non-stationarity: the same variable is associated with home value more strongly in some places than others."
-  },
-  {
    "q": "Which is a limitation of GWR?",
    "options": [
     "It can't be mapped",
@@ -99,17 +88,6 @@
    ],
    "answer": 1,
    "why": "GWR is mainly exploratory. Coefficient variation could reflect a real process difference or a missing variable."
-  },
-  {
-   "q": "What does multiscale GWR (MGWR) add?",
-   "options": [
-    "It removes the bandwidth",
-    "Each variable gets its own bandwidth, so some relationships can be local while others are close to global",
-    "It uses k-means",
-    "It adds a spatial lag"
-   ],
-   "answer": 1,
-   "why": "Standard GWR assumes every relationship operates at the same scale."
   },
   {
    "q": "In k-means clustering, two census tracts are \"close\" when...",
@@ -145,17 +123,6 @@
    "why": "It plots within-cluster variation against k and looks for where more clusters stop helping much. The silhouette score and interpretability matter too."
   },
   {
-   "q": "Why is k-means usually run many times with different random starting points?",
-   "options": [
-    "To get more clusters",
-    "Because the result depends on the starting centroids, so you keep the solution with the smallest within-cluster variation",
-    "To make the clusters contiguous",
-    "To standardize the variables"
-   ],
-   "answer": 1,
-   "why": "Different starting points can lead to different final clusters."
-  },
-  {
    "q": "K-means doesn't use location, yet the cluster map shows strong spatial patterns. Why?",
    "options": [
     "K-means secretly uses coordinates",
@@ -165,6 +132,39 @@
    ],
    "answer": 1,
    "why": "If you want clusters made only of neighboring areas, use spatially constrained clustering such as SKATER."
+  },
+  {
+   "q": "In a principal component analysis, the first principal component (PC1) is...",
+   "options": [
+    "the original variable with the largest variance",
+    "the weighted combination of the standardized variables that captures the most variation",
+    "the cluster with the most observations",
+    "the variable with the largest loading on every component"
+   ],
+   "answer": 1,
+   "why": "Each component is a weighted combination of the variables; PC1 captures as much variation as possible, and PC2 captures the most of what is left."
+  },
+  {
+   "q": "Median age has a loading near zero on PC1 in the North Carolina example. What does that tell you?",
+   "options": [
+    "Median age was not standardized",
+    "Median age barely contributes to PC1, so PC1 does not describe age",
+    "Median age is the most important variable in PC1",
+    "PC1 has the wrong sign"
+   ],
+   "answer": 1,
+   "why": "Loadings show how much each variable counts in a component. Age shows up instead on PC2."
+  },
+  {
+   "q": "R returns a PC1 where counties with high poverty have low scores. What should you do?",
+   "options": [
+    "Rerun PCA until the sign changes",
+    "Drop poverty from the analysis",
+    "Nothing is wrong: the sign is arbitrary, so check the loadings and flip the scores if you want high to mean more poverty",
+    "Use PC2 instead"
+   ],
+   "answer": 2,
+   "why": "The sign of a component is arbitrary. Both directions describe the same pattern."
   },
   {
    "q": "Not every resident of a tract labeled \"student neighborhood\" is a student. This is the...",

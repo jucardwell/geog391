@@ -4,7 +4,7 @@ title: "Homework 8: Uninsured Rates and Medicaid Outreach"
 
 ## Overview
 
-For this assignment you will create a well-designed knitted .html report that uses geographically weighted regression (GWR) and geodemographic clustering to support health insurance outreach in North Carolina.
+For this assignment you will create a well-designed knitted .html report that uses geographically weighted regression (GWR), geodemographic clustering and principal component analysis (PCA) to support health insurance outreach in North Carolina.
 
 ## Scenario
 
@@ -22,7 +22,8 @@ Create a well-organized knitted .html report for the outreach team that integrat
 - Fit an OLS regression with `no_health_insur` as the dependent variable and at least three predictors from the ACS data (for example `pct_pov`, `pct_hisp`, `pct_unemp`, `pc_bach`, `pct_no_veh`). Interpret the coefficients.
 - Fit a GWR with the same predictors. Report how the bandwidth was chosen, map the local coefficients for at least two predictors, and map local R². Interpret where each relationship is stronger, weaker, or reverses sign, and compare the GWR results with the OLS results.
 - Build a geodemographic classification with k-means clustering on at least four standardized ACS variables of your choosing. Justify the number of clusters (for example with an elbow plot), map the clusters, and give each cluster a short descriptive name based on its average values.
-- Combine the two analyses into a recommendation: which clusters and regions should the outreach team prioritize, and what kind of message or channel would fit each? Note at least one limitation of GWR or of your classification.
+- Build a single need index with principal component analysis (PCA) on at least four standardized ACS variables you think relate to being uninsured or hard to reach. Report the percent of variance PC1 captures, use the loadings to explain what PC1 measures (check its sign so that a high score means more need), map the PC1 scores, and compare the index map with your cluster map.
+- Combine the analyses into a recommendation: which clusters and regions should the outreach team prioritize, and what kind of message or channel would fit each? Note at least one limitation of GWR or of your classification.
 
 Two practical notes:
 
@@ -50,5 +51,5 @@ Submit your polished knitted .html to the Homework 8 assignment on Canvas.
 
 | Part | Points | Criteria |
 |---|---|---|
-| Analysis and visualizations | 6 | Maps and describes uninsurance with appropriate statistics (0.5); correctly fits and interprets OLS (1); correctly fits GWR, explains bandwidth choice, and maps local coefficients and local R² (2); builds and justifies a k-means classification on standardized variables, with a cluster map and cluster profiles (2); clear, well-designed maps and figures (0.5) |
-| Discussion | 4 | Explains Medicaid expansion and uneven uninsurance with external sources (1); interprets how relationships vary across the state and how GWR changes the OLS story (1); gives a clear, evidence-based outreach recommendation tied to clusters and regions, with a limitation (1); polished, well-organized report for the outreach team (1) |
+| Analysis and visualizations | 6 | Maps and describes uninsurance with appropriate statistics (0.5); correctly fits and interprets OLS (1); correctly fits GWR, explains bandwidth choice, and maps local coefficients and local R² (1.5); builds and justifies a k-means classification on standardized variables, with a cluster map and cluster profiles (1.5); builds a PCA index, interprets PC1 from its loadings, and maps it (1); clear, well-designed maps and figures (0.5) |
+| Discussion | 4 | Explains Medicaid expansion and uneven uninsurance with external sources (1); interprets how relationships vary across the state and how GWR changes the OLS story (1); gives a clear, evidence-based outreach recommendation tied to clusters, the need index and regions, with a limitation (1); polished, well-organized report for the outreach team (1) |

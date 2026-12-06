@@ -48,6 +48,13 @@ set.seed(391)
 wss_key <- map_dbl(1:8, function(k) kmeans(z_key, centers = k, nstart = 25)$tot.withinss)
 set.seed(391)
 km_key <- kmeans(z_key, centers = 4, nstart = 25)
+pca_vars <- c("pct_pov", "pct_less_hs", "pct_no_health_insur", "pct_no_veh", "pct_unemp", "median_age")
+pca_key <- prcomp(st_drop_geometry(nc_counties)[, pca_vars], scale. = TRUE)
+pca_flip <- sign(pca_key$rotation["pct_pov", 1])
+pc1_key <- pca_key$x[, 1] * pca_flip
+pve_key <- 100 * pca_key$sdev^2 / sum(pca_key$sdev^2)
+pc1_top <- nc_counties$county_name[order(-pc1_key)][1:4] |> str_remove(" County, North Carolina")
+pc1_low <- nc_counties$county_name[order(pc1_key)][1:3] |> str_remove(" County, North Carolina")
 ```
 
 ## Part 1: Walkthrough {#walkthrough}
@@ -168,6 +175,52 @@ tm_shape(nc_counties) +
               fill.legend = tm_legend(title = "County type"))
 ```
 
+### Step 6: Build an Index with PCA
+
+::: {.why}
+K-means sorts places into types. Sometimes we want one score instead, such as a single disadvantage index to map. Principal component analysis (PCA) combines standardized variables into components. PC1 is the combination that captures the most variation, and its scores can be mapped as an index. Here we use six variables that are often part of social vulnerability indices: `pct_pov` (percent in poverty), `pct_less_hs` (percent of adults without a high school diploma), `pct_no_health_insur` (percent without health insurance), `pct_no_veh` (percent of households without a vehicle), `pct_unemp` (percent unemployed) and `median_age`. `scale. = TRUE` standardizes them inside `prcomp()`.
+:::
+
+```{r}
+pca_vars <- c("pct_pov", "pct_less_hs", "pct_no_health_insur", "pct_no_veh", "pct_unemp", "median_age")
+
+county_pca <- nc_counties |>
+  st_drop_geometry() |>
+  select(all_of(pca_vars)) |>
+  prcomp(scale. = TRUE)
+
+#proportion of variance for each component
+summary(county_pca)
+
+#loadings: the weight each variable gets in each component
+round(county_pca$rotation[, 1:2], 2)
+```
+
+```{r, fig.alt = "Scree plot of the percent of variance captured by each of the six principal components for North Carolina counties. The first component captures about 45 percent, the second about 21 percent, and the rest 15 percent or less each, with the line flattening after the second component."}
+scree <- tibble(component = 1:6, pct_var = 100 * county_pca$sdev^2 / sum(county_pca$sdev^2))
+
+ggplot(scree, aes(x = component, y = pct_var)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 1:6) +
+  labs(x = "Principal component", y = "Percent of variance")
+```
+
+PC1 captures `r fmt(pve_key[1])`% of the variation in the six variables and PC2 captures `r fmt(pve_key[2])`%. Poverty, no vehicle, no diploma, unemployment and no health insurance all load in the same direction on PC1, and median age barely matters, so PC1 measures economic disadvantage. The sign of a component is arbitrary, so the code below flips PC1 if needed so that a high score means more poverty.
+
+```{r, fig.alt = "Map of North Carolina counties shaded by their PC1 disadvantage index, with a legend. The highest scores are in the northeast and the southern Coastal Plain, including Washington, Scotland, Robeson, Richmond and Halifax, and in Swain County in the mountains. The lowest scores are in the coastal resort counties and the suburban counties around Raleigh and Charlotte, such as Camden, Currituck, Brunswick, Dare, Chatham and Union."}
+#make high scores mean more poverty
+pc1_sign <- sign(county_pca$rotation["pct_pov", 1])
+nc_counties <- nc_counties |> mutate(disadvantage = county_pca$x[, 1] * pc1_sign)
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "disadvantage",
+              fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.or_rd"),
+              fill.legend = tm_legend(title = "Disadvantage index (PC1)"))
+```
+
+The most disadvantaged counties by this index are `r knitr::combine_words(pc1_top)`, and the least disadvantaged are `r knitr::combine_words(pc1_low)`. Compare this map with the cluster map in Step 5: the index ranks every county on one scale, while the clusters group counties into types.
+
 ## Part 2: Partner Practice {#partner-practice}
 
 Both partners classify `r nrow(meck_tracts)` census tracts in Mecklenburg County (Charlotte) from the 2019 to 2023 [American Community Survey](https://www.census.gov/programs-surveys/acs.html), using five variables: `pct_renter` (percent of households that rent), `median_age`, `pc_bach` (percent of adults with a bachelor's degree), `pct_no_veh` (percent of households without a vehicle) and `av_hh_size` (average household size). The code below drops tracts with 200 or fewer residents and tracts with missing values. Partner A uses k = 4 and Partner B uses k = 8. Each task tells you in parentheses which walkthrough step to reuse.
@@ -190,8 +243,9 @@ meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size"
 3. Run `set.seed(391)`, then k-means with k = 4 and `nstart = 25`. Write down `tot.withinss` and the size of the smallest cluster. *(Step 4)*
 4. Make the profile table and give each cluster a short name. *(Step 4)*
 5. Map the named clusters with `values = "brewer.set2"` and a legend. *(Step 5)*
+6. Run `prcomp()` on the same five variables with `scale. = TRUE`. Write down the percent of variance PC1 captures and the two variables with the largest loadings on PC1 (ignoring sign), then map the PC1 scores with a legend. *(Step 6)*
 
-When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names and map to Part 3.
+When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names, PC1 results and both maps to Part 3.
 :::
 
 ::: {.partner .partner-b}
@@ -202,8 +256,9 @@ When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size,
 3. Run `set.seed(391)`, then k-means with k = 8 and `nstart = 25`. Write down `tot.withinss` and the size of the smallest cluster. *(Step 4)*
 4. Make the profile table and give each cluster a short name. *(Step 4)*
 5. Map the named clusters with `values = "brewer.set2"` and a legend. *(Step 5)*
+6. Run `prcomp()` on the same five variables with `scale. = TRUE`. Write down the percent of variance PC2 captures and the two variables with the largest loadings on PC2 (ignoring sign), then map the PC2 scores with a legend. *(Step 6)*
 
-When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names and map to Part 3.
+When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size, cluster names, PC2 results and both maps to Part 3.
 :::
 ::::
 
@@ -212,14 +267,15 @@ When you finish, bring your elbow choice, `tot.withinss`, smallest cluster size,
 1. Fill in the table.
 2. Put your maps side by side. Which of Partner A's four clusters did Partner B's eight split apart, and which stayed together?
 3. Decide which set of neighborhood types is more useful for a transit agency planning new bus routes, and which is more useful for a short public report on Charlotte's neighborhoods.
+4. Give PC1 and PC2 each a short name based on their loadings. Which clusters have the highest and lowest PC1 scores?
 
-| Partner | k | Elbow you saw | tot.withinss | Smallest cluster (tracts) | Cluster names |
-|---|---|---|---|---|---|
-| A | 4 | | | | |
-| B | 8 | | | | |
+| Partner | k | Elbow you saw | tot.withinss | Smallest cluster (tracts) | Cluster names | Component | Percent of variance | Two largest loadings |
+|---|---|---|---|---|---|---|---|---|
+| A | 4 | | | | | PC1 | | |
+| B | 8 | | | | | PC2 | | |
 
 ::: {.deliver}
-Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3, and why.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, add two or three sentences saying which set of neighborhood types is more useful for each purpose in item 3, and why, and write your names for PC1 and PC2.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -240,6 +296,12 @@ p8 <- profile(km8)
 prow <- function(p, i, name) paste(i, p$tracts[i], name, fmt(p$pct_renter[i]), fmt(p$median_age[i]),
                                    fmt(p$pc_bach[i]), fmt(p$pct_no_veh[i]), fmt(p$av_hh_size[i], 2), sep = " | ")
 names4 <- c("Family Suburbs", "Renters Without Cars", "Established Owner Neighborhoods", "Young Professional Apartments")
+meck_pca <- prcomp(meck_z)
+meck_pve <- 100 * meck_pca$sdev^2 / sum(meck_pca$sdev^2)
+top2 <- function(j) {
+  l <- meck_pca$rotation[, j]
+  paste0("`", names(sort(abs(l), decreasing = TRUE))[1:2], "` (", fmt(l[names(sort(abs(l), decreasing = TRUE))[1:2]], 2), ")", collapse = " and ")
+}
 names8 <- c("Mixed Renter Neighborhoods", "Older Owner Neighborhoods", "Highly Educated Mixed Neighborhoods",
             "Larger Renter Households", "Young Professional Apartments", "Renters Without Cars",
             "Affluent Family Suburbs", "Family Suburbs")
@@ -277,6 +339,15 @@ The names below are examples. Any short name that matches the profile is fine.
 | `r prow(p8, 8, names8[8])` |
 
 A good exit ticket says something like this. With k = 8, the renters without cars become their own small cluster of `r min(km8$size)` tracts, and the young professional apartments near Uptown separate from mixed renter neighborhoods, so k = 8 is more useful for a transit agency, which needs to find the tracts where many households have no car. The owner neighborhoods also split into older and family suburbs. With k = 4, each type is larger and easier to describe, so k = 4 is more useful for a short public report. More clusters always lower `tot.withinss`, so the choice depends on the purpose, not on the number alone.
+
+**PCA (both partners)**
+
+| Component | Percent of variance | Two largest loadings | Example name |
+|---|---|---|---|
+| PC1 | `r fmt(meck_pve[1])`% | `r top2(1)` | Renting Without a Car |
+| PC2 | `r fmt(meck_pve[2])`% | `r top2(2)` | Education vs. Household Size |
+
+The signs may be flipped in your output, which is fine. PC1 puts tracts with many renters and many households without a car at one end, and older owner tracts with larger households at the other, so it lines up closely with the clusters: Renters Without Cars and Young Professional Apartments score at the renter end, and Established Owner Neighborhoods and Family Suburbs at the owner end. PC2 separates highly educated tracts from tracts with larger households, which is part of what separates the owner neighborhoods into older and family suburbs when k = 8.
 
 ```{r, eval = FALSE}
 meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
@@ -323,6 +394,18 @@ tm_shape(meck_tracts) +
   tm_polygons(fill = "cluster_name",
               fill.scale = tm_scale_categorical(values = "brewer.set2"),
               fill.legend = tm_legend(title = "Neighborhood type"))
+
+#6: PCA on the same five variables (meck_z is already standardized)
+meck_pca <- prcomp(meck_z)
+summary(meck_pca)
+round(meck_pca$rotation[, 1:2], 2)
+
+#Partner A maps PC1 (Partner B: change [, 1] to [, 2] and the legend title)
+meck_tracts <- meck_tracts |> mutate(pc_score = meck_pca$x[, 1])
+tm_shape(meck_tracts) +
+  tm_polygons(fill = "pc_score",
+              fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.pu_or"),
+              fill.legend = tm_legend(title = "PC1 score"))
 
 #Partner B names (k = 8)
 # c("1" = "Mixed Renter Neighborhoods", "2" = "Older Owner Neighborhoods",

@@ -36,7 +36,7 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 31,2027-03-31,,13,4,C10,concept,Geographically weighted regression,Geographically Weighted Regression tutorial,beyond-one-model#part 1 (GWR),gwr,,,
 32,2027-04-02,,13,4,C11,concept,Continuous surfaces and IDW,"Continuous Surfaces tutorial, part 1: inverse distance weighting",continuous-surfaces#intro and IDW,continuous_surfaces,,,
 33,2027-04-05,,14,4,C11,concept,Kriging and comparing interpolators,"Continuous Surfaces tutorial, part 2: semivariograms and kriging",continuous-surfaces#kriging and covariates,continuous_surfaces,,,
-34,2027-04-07,,14,4,C10,concept,Geodemographic clustering,Geodemographic Clustering tutorial: k-means,beyond-one-model#part 2 (clustering),clustering,,,
+34,2027-04-07,,14,4,C10,concept,Geodemographic clustering and PCA,"Geodemographic Clustering tutorial: k-means and a PCA index","beyond-one-model#part 2 (clustering and PCA)",clustering,,,
 ,2027-04-09,,14,4,,off,No class,,,,,,
 ,2027-04-12,,15,4,,off,No class,,,,,,
 35,2027-04-14,,15,4,Unit 4,prep,Test 4 prep,Practice test in pairs,,,,HW 9,
