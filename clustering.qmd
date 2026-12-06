@@ -219,7 +219,7 @@ tm_shape(nc_counties) +
               fill.legend = tm_legend(title = "Disadvantage index (PC1)"))
 ```
 
-The most disadvantaged counties by this index are `r paste(pc1_top, collapse = ", ")`, and the least disadvantaged are `r paste(pc1_low, collapse = ", ")`. Compare this map with the cluster map in Step 5: the index ranks every county on one scale, while the clusters group counties into types.
+The most disadvantaged counties by this index are `r knitr::combine_words(pc1_top)`, and the least disadvantaged are `r knitr::combine_words(pc1_low)`. Compare this map with the cluster map in Step 5: the index ranks every county on one scale, while the clusters group counties into types.
 
 ## Part 2: Partner Practice {#partner-practice}
 
