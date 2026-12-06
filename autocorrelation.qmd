@@ -296,11 +296,11 @@ Each partner keeps the same data, neighbors and weights from Day 1. Each task te
 1. Run `set.seed(391)`, then local Moran's I on `meanpm_2016_2020`. *(Step 1)*
 2. Classify the clusters and count each type with `table()`. *(Step 2)*
 3. Map the clusters with the fixed colors, a legend and `col_alpha = 0`. *(Step 3)*
-4. Add each tract to its own neighborhood, run `set.seed(391)`, then run Gi\* on `meanpm_2016_2020` and count the hot and cold spots. Add `zero.policy = TRUE` to `nb2listw()` and `localG_perm()`, as you did on Day 1. *(Step 4)*
+4. Add each tract to its own neighborhood, run `set.seed(391)`, then run Gi\* on `meanpm_2016_2020` and count the hot and cold spots. Add `zero.policy = TRUE` to `nb2listw()` and `localG_perm()`. *(Step 4)*
 5. Map the hot and cold spots with the fixed colors, a legend and `col_alpha = 0`. *(Step 5)*
 6. Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi\* map.
 
-When you finish, bring your counts and your map to Day 2 Together.
+When you finish, bring your counts and your two maps to Day 2 Together.
 :::
 
 ::: {.partner .partner-b}
@@ -313,7 +313,7 @@ When you finish, bring your counts and your map to Day 2 Together.
 5. Map the hot and cold spots with `tm_dots()`, the fixed colors and a legend. *(Step 5)*
 6. Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi\* map.
 
-When you finish, bring your counts and your map to Day 2 Together.
+When you finish, bring your counts and your two maps to Day 2 Together.
 :::
 ::::
 

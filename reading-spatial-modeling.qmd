@@ -158,7 +158,7 @@ The result is a z-score. A large positive z-score means the neighborhood has a c
 
 Because Gi\* combines a location with its neighbors, it smooths over single places that stand out. A low-value county surrounded by high-value counties can still be part of a hot spot in Gi\*, while LISA would call that same county a Low-High outlier. This makes Gi\* a good tool for finding *where* high and low values concentrate, and LISA a good tool for finding places that do not match their surroundings.
 
-| | LISA (local Moran's I) | Getis-Ord Gi\* |
+| Feature | LISA (local Moran's I) | Getis-Ord Gi\* |
 |---|---|---|
 | Question | Is this location similar to its neighbors? | Are this location and its neighbors unusually high or low together? |
 | Includes the location itself | No | Yes |
