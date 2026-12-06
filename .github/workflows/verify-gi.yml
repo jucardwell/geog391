@@ -27,7 +27,7 @@ jobs:
         run: Rscript scratch/gi_check.R
       - name: Render tutorial
         run: |
-          mkdir -p /tmp/r && cp -r autocorrelation.qmd styles /tmp/r/ && cd /tmp/r && quarto render autocorrelation.qmd --to html 2>&1 | tail -40
+          mkdir -p /tmp/r && cp -r autocorrelation.qmd styles /tmp/r/ && cd /tmp/r && quarto render autocorrelation.qmd --to html -M embed-resources:true 2>&1 | tail -15
           cp /tmp/r/autocorrelation.html $GITHUB_WORKSPACE/scratch/ || true
       - name: Commit outputs
         run: |
