@@ -1,0 +1,89 @@
+---
+title: "Spatial Interaction"
+reading: spatial-interaction
+---
+
+## Overview
+
+Most of the data in this course describe places: the median income of a county, the location of a tornado touchdown, the PM2.5 concentration at a monitor. **Spatial interaction** data describe something different: the movement of people, goods, money or information *between* places. Commuters driving from Johnston County to Raleigh, families moving from Charlotte to the suburbs in Union County, and freight shipped from the Port of Wilmington are all spatial interactions.
+
+Interaction data are usually stored as **flows**. Each flow has an origin, a destination and a size (for instance, the number of commuters who live in county i and work in county j). A table of every origin and destination pair is called an **origin-destination (OD) matrix**. With 100 counties in North Carolina, the full OD matrix has 100 × 100 = 10,000 cells, although many of them are zero.
+
+Spatial interaction models try to explain why some flows are large and others are small. They are some of the oldest models in quantitative geography, and as you saw in the Quantitative Revolution reading, they borrow directly from physics.
+
+## Distance Decay
+
+The most consistent pattern in interaction data is **distance decay**: interaction between places declines as the distance between them increases. Most people commute to a nearby county, most migrants move a short distance, and most phone calls (at least before cell phones) were local. This is Tobler's First Law of Geography applied to movement: near places interact more than distant places.
+
+Distance matters because moving across it has costs. Geographers call this the **friction of distance**. The cost can be money (gas, tickets, shipping), time, effort, or information: we know more about places that are close to us, and we are more likely to have friends, family and job contacts there.
+
+Distance decay is usually described with one of two functions:
+
+- **Power function:** interaction is proportional to $d^{-\beta}$. Each time distance doubles, interaction is multiplied by the same amount ($2^{-\beta}$). With β = 2, doubling the distance cuts interaction to one quarter.
+- **Exponential function:** interaction is proportional to $e^{-\beta d}$. Each additional kilometer multiplies interaction by the same amount ($e^{-\beta}$). The exponential function falls more slowly at short distances and faster at long distances.
+
+In both functions, **β (beta)** is the **distance decay parameter**. A larger β means interaction falls off more steeply with distance, so the friction of distance is stronger. β is not a universal constant. It depends on the type of interaction (daily commuting has a steeper decay than migration, which people do only a few times in their lives), on transportation technology (β has generally fallen as travel has become cheaper), and on the study area and spatial units.
+
+![Interaction relative to a place 5 km away under a power function with β = 1, a power function with β = 2, and an exponential function with β = 0.02 per km.](readings/media/spatial-interaction/decay_curves.png){fig-alt="Line graph of relative interaction against distance from 5 to 300 km for three functions. The power function with beta = 2 drops almost to zero within about 30 km. The power function with beta = 1 drops quickly and then levels off with a long tail. The exponential function with beta = 0.02 per km falls gradually and reaches about 0.15 at 100 km."}
+
+## The Gravity Model
+
+Distance alone cannot explain flows. Far more people commute into Mecklenburg County than into Anson County, even from places that are the same distance away, because Mecklenburg has far more jobs. The **gravity model** combines the size of places with the distance between them. In its simplest form:
+
+$$
+T_{ij} = k \frac{P_i P_j}{d_{ij}^{\beta}}
+$$
+
+where:
+
+- $T_{ij}$ = the predicted flow from origin i to destination j
+- $P_i$ and $P_j$ = the size (mass) of the origin and destination, often their populations
+- $d_{ij}$ = the distance between them
+- β = the distance decay parameter
+- k = a constant that scales the predictions to the right total
+
+The model is named after Newton's law of gravitation, where the attraction between two objects depends on the product of their masses divided by the square of the distance between them (so β = 2). In the 1880s, Ravenstein's "laws of migration" observed that most migrants move short distances and that large cities attract migrants from far away. In the 1940s, George Zipf and the sociologist John Q. Stewart wrote down the gravity form. During the Quantitative Revolution, the gravity model became a workhorse for transportation planning, retail site selection and migration research.
+
+A more general version lets the origin and destination sizes have their own exponents (α and γ), because the size of a place may not matter in exact proportion:
+
+$$
+T_{ij} = k \frac{P_i^{\alpha} P_j^{\gamma}}{d_{ij}^{\beta}}
+$$
+
+## Calibrating a Gravity Model
+
+**Calibrating** a gravity model means finding the values of the parameters (especially β) that make the predicted flows match the observed flows as closely as possible. The usual trick is to take the natural log of both sides. Logs turn multiplication into addition and exponents into multipliers:
+
+$$
+\ln(T_{ij}) = \ln(k) + \alpha \ln(P_i) + \gamma \ln(P_j) - \beta \ln(d_{ij})
+$$
+
+Now the log of the flow is a straight-line (linear) function of the log of each size and the log of distance. If we plot the log of flow against the log of distance, a power-function decay shows up as a downward-sloping line, and the slope of that line is −β. With an exponential function, we use distance itself instead of its log, and the slope is −β per kilometer.
+
+Finding the best-fitting line is the job of **linear regression**, which we will cover in detail in Unit 3. For now, it is enough to know that R's `lm()` function finds the line that fits the points best, and that its output gives one coefficient for each variable. In a calibrated gravity model, the coefficient on log distance is −β. The **R²** value tells us the share of the variation in the (logged) flows that the model accounts for, from 0 (none) to 1 (all), so it can be used to compare a power function with an exponential function on the same flows.
+
+Interpreting β from a power function is easiest with a doubling. If β = 2, then doubling the distance multiplies the flow by $2^{-2}$ = 0.25 (a 75% decrease). If β = 0.5, doubling the distance multiplies the flow by $2^{-0.5}$ ≈ 0.71 (a 29% decrease).
+
+## Mapping Flows
+
+Flows are usually mapped as **desire lines** (also called flow lines): straight lines drawn from each origin to each destination, with line width or color showing the size of the flow. Desire lines show where interaction actually happens rather than the route it takes. Because an OD matrix has so many pairs, flow maps usually show only the largest flows, or the flows into or out of one place, so that the map does not become a tangle of lines.
+
+## Beyond the Simple Gravity Model
+
+The simple gravity model has been extended in many ways:
+
+- **Constrained models:** The simple gravity model does not guarantee that the predicted flows out of an origin add up to the number of people who actually live there. In the 1970s, Alan Wilson developed a family of **production-constrained**, **attraction-constrained** and **doubly constrained** models that force the predicted flows to match known totals. Retail models that predict how many shoppers each store will attract are production-constrained models.
+- **Intervening opportunities:** Samuel Stouffer argued in 1940 that the number of opportunities between two places matters more than distance itself. A job seeker in Durham may never look in Charlotte because there are so many jobs in Raleigh first.
+- **Count models:** Because flows are counts (and many are zero), modern gravity models are often fit with Poisson regression rather than with logs, which cannot handle zeros.
+
+## Cautions
+
+- **Zero flows:** The log of zero is undefined, so calibrating with `lm()` drops every pair with no flow. Those are mostly long-distance pairs, so dropping them can make the decay look less steep than it really is.
+- **Distance between areas:** With county data, distance is usually measured between county centroids. A commute between two neighboring counties might be 5 km or 50 km depending on where people live, so the spatial units shape the estimate of β (this is the MAUP again).
+- **Association, not cause:** A strong distance decay shows that flows and distance are associated. Distance itself does not stop anyone from moving. It stands in for cost, time, information and social ties, and a gravity model alone cannot tell us which of these matters most.
+- **Missing variables:** Two places of the same size and distance can have very different flows because of wages, housing costs, highways, universities or military bases. Large differences between observed and predicted flows (residuals) are often the most interesting part of the analysis, because they point to the processes the model leaves out.
+
+## Reading Quiz {.unnumbered}
+
+::: {.reading-quiz data-quiz="spatial-interaction"}
+:::

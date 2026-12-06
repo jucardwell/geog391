@@ -1,0 +1,319 @@
+---
+title: "Spatial Interaction"
+css: styles/tutorial.css
+---
+
+```{=html}
+<style>
+:root {
+  --t-ink: #26142A;
+  --t-title: #7D1F79;
+  --t-rule: #D9A9D5;
+  --t-link: #741B70;
+  --t-plan-bg: #F9EDF8;
+  --t-plan-edge: #8E2A89;
+  --t-why-bg: #E6F6F3;
+  --t-why-edge: #00897B;
+  --t-read-bg: #FBF3FA;
+  --t-read-edge: #C48BBF;
+  --t-a-bg: #F4E2F2;
+  --t-b-bg: #DDF3EF;
+  --t-deliver-bg: #CDEEE8;
+  --t-deliver-edge: #00695C;
+  --t-code-bg: #FBF4FA;
+  --t-code-edge: #A45A9E;
+  --t-key-edge: #00796B;
+  --t-button: #6E1A6A;
+}
+</style>
+```
+
+```{r setup, include = FALSE}
+library(tidyverse)
+library(sf)
+library(tmap)
+
+#course data (read once for the whole page)
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX", quiet = TRUE) |>
+  st_transform(32119)
+flow_url <- "https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/"
+centroids <- read_csv(paste0(flow_url, "nc_county_centroids.csv"), col_types = "ccdd") |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(32119)
+xy_key <- tibble(fips = centroids$fips, x = st_coordinates(centroids)[, 1], y = st_coordinates(centroids)[, 2])
+pop_key <- nc_counties |> st_drop_geometry() |> select(GEOID, total_pop)
+
+#the same preparation as Steps 1 and 2, for any flow file
+prep_flows <- function(file) {
+  read_csv(paste0(flow_url, file), col_types = "ccccdd") |>
+    filter(origin_fips != dest_fips) |>
+    left_join(xy_key, by = c("origin_fips" = "fips")) |> rename(x_o = x, y_o = y) |>
+    left_join(xy_key, by = c("dest_fips" = "fips")) |> rename(x_d = x, y_d = y) |>
+    mutate(dist_km = sqrt((x_o - x_d)^2 + (y_o - y_d)^2) / 1000) |>
+    left_join(pop_key, by = c("origin_fips" = "GEOID")) |> rename(pop_origin = total_pop) |>
+    left_join(pop_key, by = c("dest_fips" = "GEOID")) |> rename(pop_dest = total_pop)
+}
+commute_key <- prep_flows("nc_commuting_2016_2020.csv")
+grav_key <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + log(dist_km), data = commute_key)
+beta_key <- -coef(grav_key)[["log(dist_km)"]]
+r2_key <- summary(grav_key)$r.squared
+
+#numbers quoted in the text below come from here, so they stay right if the data changes
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
+```
+
+## Part 1: Walkthrough {#walkthrough}
+
+Run each chunk in your own .Rmd. You will reuse this code in Part 2.
+
+### Step 1: Load the Data
+
+::: {.why}
+The flows come from the Census Bureau's 2016 to 2020 American Community Survey county-to-county commuting table. Each row is one origin county (where workers live), one destination county (where they work) and `flow`, the number of workers. We also need each county's location (`nc_county_centroids.csv`, the Census internal point of each county) and its population (`total_pop` in the county ACS file). Everything is projected to NC State Plane in meters (EPSG 32119) so that distances come out in meters.
+:::
+
+```{r, eval = FALSE}
+#load libraries
+library(tidyverse)
+library(sf)
+library(tmap)
+
+#NC counties with ACS 2019-2023 estimates, projected to NC State Plane (meters)
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX") |>
+  st_transform(32119)
+
+#county-to-county commuting flows within North Carolina (ACS 2016-2020)
+flow_url <- "https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/"
+commute <- read_csv(paste0(flow_url, "nc_commuting_2016_2020.csv"), col_types = "ccccdd")
+
+#one point per county, projected to NC State Plane (meters)
+centroids <- read_csv(paste0(flow_url, "nc_county_centroids.csv"), col_types = "ccdd") |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(32119)
+```
+
+```{r}
+commute <- read_csv(paste0(flow_url, "nc_commuting_2016_2020.csv"), col_types = "ccccdd")
+head(commute)
+```
+
+### Step 2: Add Distances and Populations
+
+::: {.why}
+Rows where the origin and destination are the same county are people who work where they live. They have no distance between counties, so we drop them. Then we attach the x and y coordinates of each origin and destination and use the Pythagorean theorem to get the straight-line distance between them, divided by 1,000 to turn meters into kilometers. Last, we attach the population of the origin and the destination.
+:::
+
+```{r}
+#x and y coordinates of each county point
+county_xy <- tibble(fips = centroids$fips,
+                    x = st_coordinates(centroids)[, 1],
+                    y = st_coordinates(centroids)[, 2])
+
+#population of each county
+county_pop <- nc_counties |>
+  st_drop_geometry() |>
+  select(GEOID, total_pop)
+
+commute <- commute |>
+  filter(origin_fips != dest_fips) |>
+  left_join(county_xy, by = c("origin_fips" = "fips")) |>
+  rename(x_o = x, y_o = y) |>
+  left_join(county_xy, by = c("dest_fips" = "fips")) |>
+  rename(x_d = x, y_d = y) |>
+  mutate(dist_km = sqrt((x_o - x_d)^2 + (y_o - y_d)^2) / 1000) |>
+  left_join(county_pop, by = c("origin_fips" = "GEOID")) |>
+  rename(pop_origin = total_pop) |>
+  left_join(county_pop, by = c("dest_fips" = "GEOID")) |>
+  rename(pop_dest = total_pop)
+
+nrow(commute)
+summary(commute$dist_km)
+```
+
+There are `r fmt(nrow(commute_key), 0)` pairs of different counties with at least one commuter. Pairs with no commuters are not in the file.
+
+### Step 3: Plot Distance Decay
+
+::: {.why}
+Flows range from a handful of workers to tens of thousands, so we put both axes on a log scale. On log axes, a power-function decay looks like a straight line sloping down. `geom_smooth(method = "lm")` draws the best-fitting straight line through the points.
+:::
+
+```{r, fig.alt = "Scatterplot of commuters against distance between counties for North Carolina county pairs, with both axes on log scales. The points form a cloud that slopes downward from upper left to lower right, and a fitted straight line falls steeply, showing that commuting declines sharply with distance."}
+ggplot(commute, aes(x = dist_km, y = flow)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(title = "Commuting Between North Carolina Counties Falls With Distance",
+       x = "Distance between counties (km, log scale)", y = "Commuters (log scale)")
+```
+
+### Step 4: Calibrate the Gravity Model
+
+::: {.why}
+Taking logs turns the gravity model into a straight-line model: log(flow) = log(k) + α log(origin population) + γ log(destination population) − β log(distance). `lm()` finds the coefficients that fit best. We will cover `lm()` in detail in Unit 3. For now, read the coefficient on `log(dist_km)`: it is −β. R² is the share of the variation in log(flow) that the model accounts for.
+:::
+
+```{r}
+gravity <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + log(dist_km), data = commute)
+
+#coefficients (the one on log(dist_km) is -beta)
+round(coef(gravity), 3)
+
+#R-squared
+summary(gravity)$r.squared
+
+#what doubling the distance does to the flow
+beta <- -coef(gravity)[["log(dist_km)"]]
+2^(-beta)
+```
+
+β is `r fmt(beta_key)`, so doubling the distance between two counties multiplies the number of commuters by about `r fmt(2^(-beta_key))` (a `r fmt(100 * (1 - 2^(-beta_key)), 0)`% decrease), holding the populations the same. That is a steeper decay than Newton's β = 2. Together, the populations and distance account for `r fmt(100 * r2_key, 0)`% of the variation in the logged flows.
+
+### Step 5: Map the Largest Flows
+
+::: {.why}
+A desire line is a straight line from origin to destination. `st_linestring()` makes one line from a two-row matrix of coordinates, and `pmap()` does that for every row. We map only the 25 largest flows so the map stays readable, with line width showing the number of commuters.
+:::
+
+```{r, fig.alt = "Map of North Carolina counties with desire lines for the 25 largest county-to-county commuting flows, line width showing commuters. All of the lines are short and connect neighboring counties. They cluster around Charlotte (Union, Cabarrus, Gaston and Iredell into Mecklenburg), Raleigh and Durham (Wake, Durham, Johnston, Orange, Franklin and Harnett), the Triad (Forsyth, Randolph, Davidson, Rockingham and Stokes into Guilford or Forsyth), Fayetteville (Harnett and Hoke into Cumberland), Wilmington (Brunswick and Pender into New Hanover) and Asheville (Henderson into Buncombe). The widest lines are Wake to Durham and Union to Mecklenburg."}
+top_flows <- commute |>
+  slice_max(flow, n = 25) |>
+  mutate(geometry = st_sfc(pmap(list(x_o, y_o, x_d, y_d),
+                                function(x1, y1, x2, y2) st_linestring(matrix(c(x1, x2, y1, y2), ncol = 2))),
+                           crs = 32119)) |>
+  st_as_sf()
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "grey95", col = "grey70") +
+  tm_shape(top_flows) +
+  tm_lines(lwd = "flow", col = "#7D1F79",
+           lwd.scale = tm_scale_continuous(values.scale = 6),
+           lwd.legend = tm_legend(title = "Commuters")) +
+  tm_title("25 Largest County-to-County Commuting Flows")
+```
+
+## Part 2: Partner Practice {#partner-practice}
+
+Both partners use the 2016 to 2020 [American Community Survey](https://www.census.gov/topics/population/migration/guidance/county-to-county-migration-flows.html) county-to-county migration flows within North Carolina. Each row is one origin (where people lived a year earlier), one destination (where they live now) and `flow`, the number of people who moved. Partner A calibrates the gravity model with a power function (log distance, as in Step 4) and Partner B uses an exponential function (distance in km, not logged). Each task tells you in parentheses which walkthrough step to reuse.
+
+```{r, eval = FALSE}
+#county-to-county migration flows within North Carolina (both partners)
+migration <- read_csv(paste0(flow_url, "nc_migration_2016_2020.csv"), col_types = "ccccdd")
+```
+
+:::: {.partners}
+::: {.partner .partner-a}
+### Partner A: Power Function
+
+1. Drop same-county rows and add distances and populations. Write down the number of pairs. *(Step 2)*
+2. Plot migrants against distance with both axes on log scales and a fitted line. *(Step 3)*
+3. Calibrate the gravity model with `log(dist_km)`. Write down β, R² and what doubling the distance does to the flow. *(Step 4)*
+4. Map the 25 largest migration flows. *(Step 5)*
+
+When you finish, bring β, R², your doubling result and your map to Part 3.
+:::
+
+::: {.partner .partner-b}
+### Partner B: Exponential Function
+
+1. Drop same-county rows and add distances and populations. Write down the number of pairs. *(Step 2)*
+2. Plot migrants against distance with only the y axis on a log scale (remove `scale_x_log10()`) and a fitted line. *(Step 3)*
+3. Calibrate the gravity model with `dist_km` in place of `log(dist_km)`. The coefficient on `dist_km` is −β per km. Write down β, R² and what 100 more kilometers does to the flow, using `exp(-beta * 100)`. *(Step 4)*
+4. Map the 25 largest migration flows. *(Step 5)*
+
+When you finish, bring β, R², your 100 km result and your map to Part 3.
+:::
+::::
+
+## Part 3: Together {#together}
+
+1. Fill in the table.
+2. Which distance decay function fits migration better? Use R².
+3. Compare Partner A's β with the β for commuting in the walkthrough. Give two reasons migration falls off more slowly with distance than commuting.
+4. Compare your migration map with the commuting map in Step 5. Name one large flow and suggest a process, other than population and distance, that could explain it.
+
+| Partner | Function | Pairs | β | R² | Effect of distance |
+|---|---|---|---|---|---|
+| A | Power | | | | Doubling distance: |
+| B | Exponential | | | | 100 more km: |
+
+::: {.deliver}
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences answering items 2 and 3.
+:::
+
+## Answer Key {#answer-key .answer-key}
+
+```{r key-values, include = FALSE}
+mig <- prep_flows("nc_migration_2016_2020.csv")
+pow <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + log(dist_km), data = mig)
+expo <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + dist_km, data = mig)
+b_pow <- -coef(pow)[["log(dist_km)"]]
+b_exp <- -coef(expo)[["dist_km"]]
+r2_pow <- summary(pow)$r.squared
+r2_exp <- summary(expo)$r.squared
+top_mig <- mig |> slice_max(flow, n = 3)
+```
+
+| Partner | Function | Pairs | β | R² | Effect of distance |
+|---|---|---|---|---|---|
+| A | Power | `r fmt(nrow(mig), 0)` | `r fmt(b_pow)` | `r fmt(r2_pow)` | Doubling distance multiplies migrants by `r fmt(2^(-b_pow))` (a `r fmt(100 * (1 - 2^(-b_pow)), 0)`% decrease) |
+| B | Exponential | `r fmt(nrow(mig), 0)` | `r fmt(b_exp, 4)` per km | `r fmt(r2_exp)` | 100 more km multiplies migrants by `r fmt(exp(-100 * b_exp))` (a `r fmt(100 * (1 - exp(-100 * b_exp)), 0)`% decrease) |
+
+The power function fits better (R² of `r fmt(r2_pow)` against `r fmt(r2_exp)`). Migration's β (`r fmt(b_pow)`) is much smaller than commuting's (`r fmt(beta_key)`), so migration falls off far more slowly with distance. Commuters pay the cost of distance twice every workday, while a move happens once, and people move long distances for a new job, college, the military or retirement, often to places where they already have family or friends. The largest migration flows are `r knitr::combine_words(paste(str_remove(top_mig$origin_name, " County"), "to", str_remove(top_mig$dest_name, " County")))`: the same metro pairs as the largest commutes, as people move out to suburban counties (cheaper housing) or into the core (jobs and universities). Some long-distance flows are much larger than the model predicts, such as Wake to Watauga (Appalachian State) and Orange to Pitt (East Carolina). These are college moves, which population and distance alone cannot predict.
+
+```{r, eval = FALSE}
+migration <- read_csv(paste0(flow_url, "nc_migration_2016_2020.csv"), col_types = "ccccdd")
+
+#1: drop same-county rows, add distances and populations
+migration <- migration |>
+  filter(origin_fips != dest_fips) |>
+  left_join(county_xy, by = c("origin_fips" = "fips")) |>
+  rename(x_o = x, y_o = y) |>
+  left_join(county_xy, by = c("dest_fips" = "fips")) |>
+  rename(x_d = x, y_d = y) |>
+  mutate(dist_km = sqrt((x_o - x_d)^2 + (y_o - y_d)^2) / 1000) |>
+  left_join(county_pop, by = c("origin_fips" = "GEOID")) |>
+  rename(pop_origin = total_pop) |>
+  left_join(county_pop, by = c("dest_fips" = "GEOID")) |>
+  rename(pop_dest = total_pop)
+nrow(migration)
+
+#2: distance decay plot (Partner B: remove scale_x_log10())
+ggplot(migration, aes(x = dist_km, y = flow)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(x = "Distance between counties (km, log scale)", y = "Migrants (log scale)")
+
+#3, Partner A: power function
+gravity_pow <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + log(dist_km), data = migration)
+beta_pow <- -coef(gravity_pow)[["log(dist_km)"]]
+beta_pow
+summary(gravity_pow)$r.squared
+2^(-beta_pow)
+
+#3, Partner B: exponential function
+gravity_exp <- lm(log(flow) ~ log(pop_origin) + log(pop_dest) + dist_km, data = migration)
+beta_exp <- -coef(gravity_exp)[["dist_km"]]
+beta_exp
+summary(gravity_exp)$r.squared
+exp(-beta_exp * 100)
+
+#4: map the 25 largest flows
+top_mig <- migration |>
+  slice_max(flow, n = 25) |>
+  mutate(geometry = st_sfc(pmap(list(x_o, y_o, x_d, y_d),
+                                function(x1, y1, x2, y2) st_linestring(matrix(c(x1, x2, y1, y2), ncol = 2))),
+                           crs = 32119)) |>
+  st_as_sf()
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "grey95", col = "grey70") +
+  tm_shape(top_mig) +
+  tm_lines(lwd = "flow", col = "#00695C",
+           lwd.scale = tm_scale_continuous(values.scale = 6),
+           lwd.legend = tm_legend(title = "Migrants")) +
+  tm_title("25 Largest County-to-County Migration Flows")
+```

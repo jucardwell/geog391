@@ -1,0 +1,170 @@
+{
+ "reading": "spatial-interaction",
+ "questions": [
+  {
+   "q": "Spatial interaction data describe...",
+   "options": [
+    "the attributes of each place, like median income",
+    "movement of people, goods or information between places",
+    "the locations of point events",
+    "values measured at sample points"
+   ],
+   "answer": 1,
+   "why": "Flows have an origin, a destination and a size."
+  },
+  {
+   "q": "A table of the flow between every origin and every destination is called...",
+   "options": [
+    "a contingency table",
+    "a spatial weights matrix",
+    "an origin-destination (OD) matrix",
+    "a semivariogram"
+   ],
+   "answer": 2,
+   "why": "With 100 counties, the OD matrix has 10,000 cells, many of them zero."
+  },
+  {
+   "q": "Distance decay means that...",
+   "options": [
+    "interaction between places declines as the distance between them increases",
+    "flows are evenly spread across distances",
+    "larger places always have smaller flows",
+    "distance has no effect once population is included"
+   ],
+   "answer": 0,
+   "why": "It is Tobler's First Law applied to movement."
+  },
+  {
+   "q": "Which is NOT part of the friction of distance?",
+   "options": [
+    "Travel time",
+    "Gas or ticket costs",
+    "Knowing less about faraway places",
+    "The population of the destination"
+   ],
+   "answer": 3,
+   "why": "Population is the mass in the gravity model, not a cost of crossing distance."
+  },
+  {
+   "q": "With a power function and β = 2, doubling the distance multiplies the flow by...",
+   "options": [
+    "0.5",
+    "0.25",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "why": "2 to the power of -2 is 0.25, a 75% decrease."
+  },
+  {
+   "q": "A larger distance decay parameter (β) means...",
+   "options": [
+    "interaction falls off more steeply with distance",
+    "distance matters less",
+    "the places are larger",
+    "the model fits better"
+   ],
+   "answer": 0,
+   "why": "A larger β means a stronger friction of distance."
+  },
+  {
+   "q": "Which type of interaction would you expect to have the steepest distance decay?",
+   "options": [
+    "Migration to a new county",
+    "Daily commuting to work",
+    "International trade",
+    "Visiting a national park once"
+   ],
+   "answer": 1,
+   "why": "People make the trip every day, so the cost of distance adds up quickly."
+  },
+  {
+   "q": "In the gravity model, the flow between two places increases with...",
+   "options": [
+    "the distance between them",
+    "the product of their sizes",
+    "the number of zero flows",
+    "the value of k only"
+   ],
+   "answer": 1,
+   "why": "Flows are proportional to the sizes of the origin and destination and fall with distance."
+  },
+  {
+   "q": "The gravity model takes its name from...",
+   "options": [
+    "Newton's law of gravitation",
+    "Tobler's First Law",
+    "the Central Limit Theorem",
+    "the Poisson distribution"
+   ],
+   "answer": 0,
+   "why": "Newton's attraction depends on the product of masses divided by distance squared."
+  },
+  {
+   "q": "Why do we take the log of both sides of the gravity model before calibrating it?",
+   "options": [
+    "To remove all zero flows on purpose",
+    "To turn the model into a straight-line relationship we can fit with lm()",
+    "To make the distances shorter",
+    "Because R cannot store large numbers"
+   ],
+   "answer": 1,
+   "why": "Logs turn multiplication into addition and exponents into multipliers."
+  },
+  {
+   "q": "When you plot log(flow) against log(distance) for a power-function decay, β is...",
+   "options": [
+    "the y-intercept",
+    "the negative of the slope",
+    "the R² value",
+    "the largest flow"
+   ],
+   "answer": 1,
+   "why": "The slope of the line is −β."
+  },
+  {
+   "q": "R² from a calibrated gravity model tells you...",
+   "options": [
+    "the share of the variation in the logged flows that the model accounts for",
+    "the p-value of distance",
+    "the average flow",
+    "how many pairs were dropped"
+   ],
+   "answer": 0,
+   "why": "It runs from 0 to 1 and can compare a power function with an exponential function on the same flows."
+  },
+  {
+   "q": "Calibrating with lm() on logged flows drops every pair with zero flow. Why does this matter?",
+   "options": [
+    "It makes the model run faster",
+    "Zero flows are mostly long-distance pairs, so dropping them can make the decay look less steep",
+    "Zero flows are always errors",
+    "It has no effect on β"
+   ],
+   "answer": 1,
+   "why": "The log of zero is undefined, and the dropped pairs are not random."
+  },
+  {
+   "q": "A strong distance decay shows that...",
+   "options": [
+    "distance causes people not to move",
+    "flows and distance are associated, with distance standing in for cost, time, information and social ties",
+    "the model has no missing variables",
+    "all flows are local"
+   ],
+   "answer": 1,
+   "why": "The gravity model shows an association; it cannot say which part of distance matters."
+  },
+  {
+   "q": "A production-constrained gravity model...",
+   "options": [
+    "forces predicted flows out of each origin to add up to the known total",
+    "ignores distance",
+    "uses only the largest flows",
+    "is the same as a semivariogram"
+   ],
+   "answer": 0,
+   "why": "Wilson's family of constrained models matches known totals at origins, destinations or both."
+  }
+ ]
+}
