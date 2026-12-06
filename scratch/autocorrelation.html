@@ -2569,7 +2569,7 @@ alternative hypothesis: greater</code></pre>
 <section id="step-5-map-the-hot-and-cold-spots" class="level3">
 <h3 class="anchored" data-anchor-id="step-5-map-the-hot-and-cold-spots">Step 5: Map the Hot and Cold Spots</h3>
 <div class="why">
-<p>Hot spots get the same red as High-High and cold spots the same blue as Low-Low, so the two maps can be compared side by side. A county that LISA calls an outlier can still be part of a hot or cold spot in Gi<em>, because Gi</em> averages the county together with its neighbors.</p>
+<p>Hot spots get the same red as High-High and cold spots the same blue as Low-Low, so the two maps can be compared side by side. A county that LISA calls an outlier can still be part of a hot or cold spot in Gi*, because Gi* averages the county together with its neighbors.</p>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>gi_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Hot spot&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B2182B&quot;</span>, <span class="st">&quot;Cold spot&quot;</span> <span class="ot">=</span> <span class="st">&quot;#2166AC&quot;</span>, <span class="st">&quot;Not significant&quot;</span> <span class="ot">=</span> <span class="st">&quot;#E5E5E5&quot;</span>)</span>
@@ -2586,7 +2586,7 @@ alternative hypothesis: greater</code></pre>
 </div>
 </div>
 </div>
-<p>8 counties are hot spots and 3 are cold spots. 8 of the hot spots are also High-High in the LISA map. Rowan County is a High-Low outlier in the LISA map but part of the cold spot in the Gi* map, because its own poverty rate is averaged with the low rates in Mecklenburg, Iredell and Cabarrus.</p>
+<p>8 counties are hot spots and 3 are cold spots. 8 of the hot spots are also High-High in the LISA map. Rowan County is a High-Low outlier in the LISA map but part of the cold spot in the Gi* map, because its own poverty rate is averaged with the low rates in neighboring Iredell and Cabarrus.</p>
 </section>
 </section>
 <section id="partner-practice-2" class="level2">
