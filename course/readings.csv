@@ -8,5 +8,5 @@ sampling-and-estimation,Sampling and Estimation,ready,Sampling designs incl. spa
 hypothesis-testing,Hypothesis Testing,ready,"H0 and H1, Type I and II error, p-values, t-tests, chi-square, significance vs. importance"
 point-pattern-analysis,Point Pattern Analysis,ready,"CSR, first- and second-order structure, workflow"
 spatial-modeling,Spatial Modeling,ready,"Neighborhoods, Moran's I, LISA, Gi*, SLM, SEM; cut the BYM section"
-beyond-one-model,Beyond One Model: GWR and Clustering,ready,"GWR (bandwidth, local coefficients, reading coefficient maps); clustering (standardizing, k-means, choosing k, naming clusters)"
+beyond-one-model,"Beyond One Model: GWR, Clustering and PCA",ready,"GWR (bandwidth, local coefficients, reading coefficient maps); clustering (standardizing, k-means, choosing k, naming clusters); PCA (components, loadings, indices)"
 continuous-surfaces,Continuous Surfaces,ready,"IDW, kriging, semivariogram, covariates"

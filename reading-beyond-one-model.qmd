@@ -1,5 +1,5 @@
 ---
-title: "Beyond One Model: GWR and Clustering"
+title: "Beyond One Model: GWR, Clustering and PCA"
 reading: beyond-one-model
 ---
 
@@ -117,6 +117,56 @@ Geodemographic classifications are powerful summaries, but they have limitations
 - **Ecological fallacy:** A cluster describes the average characteristics of an area, not the individuals who live there. Not every resident of a "student neighborhood" tract is a student.
 - **Labels and stereotyping:** The names given to clusters are choices made by the analyst and can carry assumptions about the people who live there. Commercial classifications in particular have been critiqued for reinforcing stereotypes about race and class.
 - **MAUP:** As with any areal data, the clusters will depend on the spatial units used (see Introduction to Space).
+
+## Combining Variables: Principal Component Analysis
+
+### Too Many Variables That Say the Same Thing
+
+Census data give us dozens of variables for every place, and many of them move together. Counties with high poverty rates also tend to have more adults without a high school diploma and more households without a car. If we put all of these variables into a k-means clustering, we give extra weight to whatever they share (see Decisions in K-Means above). If we want one number that summarizes them, such as a single "vulnerability" score to map, we have to decide how to combine them.
+
+**Principal component analysis (PCA)** is a common way to do both. PCA takes a set of standardized variables and creates new variables, called **principal components**, that are weighted combinations of the originals. The components are built in order:
+
+- The **first principal component (PC1)** is the combination that captures as much of the variation in the data as possible.
+- The **second principal component (PC2)** captures as much of the remaining variation as possible, and it is uncorrelated with PC1.
+- This continues until there are as many components as there are original variables.
+
+Because the variables usually overlap, the first one or two components often capture a large share of the variation, so a handful of components can stand in for many variables. This is called **dimension reduction**. As with k-means, the variables are standardized into z-scores first, so that a variable measured in dollars does not outweigh one measured in percents.
+
+### Reading PCA Output
+
+Each component has three pieces of output that we use to interpret it:
+
+- **Proportion of variance:** The share of the total variation in the data that the component captures. A **scree plot** shows this for every component, and (like the elbow plot in k-means) we look for the point where adding another component stops adding much.
+- **Loadings:** The weight each original variable gets in the component. Variables with large loadings (positive or negative) are the ones the component mostly describes, and variables with loadings near zero barely matter to it. We use the loadings to name the component, the same way we use cluster profiles to name clusters.
+- **Scores:** Each place's value on the component. Scores are what we map, and a map of PC1 scores is an index built from all of the variables at once.
+
+The sign of a component is arbitrary. R may return a PC1 where high scores mean high poverty, or one where high scores mean low poverty, and both describe the same pattern. Always check the loadings before deciding what a high score means.
+
+| Variable | PC1 loading | PC2 loading |
+|---|---|---|
+| Percent in poverty | 0.55 | 0.03 |
+| Percent of households without a vehicle | 0.51 | -0.07 |
+| Percent of adults without a high school diploma | 0.47 | 0.30 |
+| Percent unemployed | 0.37 | -0.56 |
+| Percent without health insurance | 0.29 | 0.45 |
+| Median age | -0.07 | 0.63 |
+| **Proportion of variance** | **45%** | **21%** |
+
+: PCA of six standardized ACS 2023 variables for North Carolina's 100 counties
+
+In this North Carolina example, PC1 captures 45% of the variation in six variables. Poverty, no vehicle, no diploma, unemployment and no health insurance all load positively on it, and median age barely matters, so PC1 is a measure of economic disadvantage. The highest PC1 scores are in Washington, Scotland, Robeson and Richmond counties, and the lowest are in Camden, Currituck and Brunswick. PC2 captures another 21% and is mostly about age: older counties with more uninsured residents but lower unemployment score high on it.
+
+### Indices and Classifications
+
+One of the best-known uses of PCA in geography is the **Social Vulnerability Index (SoVI)**, developed by hazards geographers at the University of South Carolina. SoVI runs a PCA on about 30 census variables, names the components it keeps (such as wealth, age and race), and adds the component scores together into one index of how vulnerable each county is to disasters. PCA is also a common first step in geodemographic classification: many classifications run k-means on the component scores rather than on the original variables, so that overlapping variables do not count twice.
+
+A close cousin of PCA is **factor analysis**. PCA simply rearranges the variation in the data into components. Factor analysis instead assumes that a few unmeasured (latent) factors, like "deprivation," cause the variables we observe, and tries to estimate those factors. In practice the two often give similar results, and you will see both used to build indices.
+
+### Cautions With PCA
+
+- **The index is only as good as its variables:** PCA summarizes the variables we choose. A vulnerability index built without a housing or language variable cannot show those kinds of vulnerability.
+- **The names are ours:** Like cluster names, component names (such as "disadvantage") are interpretations of the loadings, not something PCA finds on its own.
+- **Not everything fits on PC1:** In the example above, 55% of the variation is not in PC1. Mapping only PC1 hides patterns, like age, that live in the other components.
 
 ## Reading Quiz {.unnumbered}
 

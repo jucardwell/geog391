@@ -90,7 +90,7 @@ def main():
         ("spatial-modeling", "Need for a Spatial Model"): "Spatial Modeling through Determining the Need for a Spatial Model",
         ("spatial-modeling", "SLM, SEM"): "Spatial Models and Interpreting and Comparing Models",
         ("beyond-one-model", "part 1 (GWR)"): "Geographically Weighted Regression (GWR)",
-        ("beyond-one-model", "part 2 (clustering)"): "Geodemographic Clustering",
+        ("beyond-one-model", "part 2 (clustering and PCA)"): "Geodemographic Clustering through Combining Variables: Principal Component Analysis",
         ("continuous-surfaces", "intro and IDW"): "Overview through Inverse Distance Weighting (IDW)",
         ("continuous-surfaces", "kriging and covariates"): "Moving from Deterministic to Probabilistic through Covariates",
     }
