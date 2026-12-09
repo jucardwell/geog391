@@ -17,8 +17,6 @@ There are many circumstances in which we might want to predict these continuous 
 
 Spatial interpolation is how we can estimate these unsampled values and is the main method used with geostatistical data. Spatial interpolation is built around the fundamental assumption of spatial autocorrelation---that nearby features are more similar than features that are further apart. That means that we can leverage the points nearby an unsampled location to come up with an estimate of the value at that location.
 
-This reading introduces two approaches to spatial interpolation (inverse distance weighting and kriging), how to compare interpolated surfaces using cross-validation, and how covariates can improve a surface.
-
 ## Deterministic Method: Inverse Distance Weighting (IDW)
 
 Inverse Distance Weighting is a deterministic method that predicts unsampled locations as a weighted average of nearby observations. Because it is deterministic, that means that IDW does not model uncertainty or randomness---the predicted values are determined entirely by the known sample points and the weighting scheme. There are two important parameters in an IDW. The first is the size of the prediction pixel. Since we are moving from point data to raster data, we must define the size of the pixel. This should be based on the scale of the phenomenon being modeled and the density of the input data. A fine resolution is more appropriate when data points are dense and there is a lot of spatial variation, whereas coarse resolution is often more appropriate when data are sparse or the phenomenon changes more gradually.
@@ -98,7 +96,7 @@ $$
 RMSE = \sqrt{\frac{\sum_{i=1}^{n} (Z(x_i) - \widehat{Z}(x_i))^2}{n}}
 $$
 
-The RMSE is in the units of the variable (for instance, degrees Fahrenheit), and it describes the typical size of a prediction error. A lower RMSE means a more accurate surface. Cross-validation can be used to choose the power in an IDW, to compare variogram models, or to compare different methods (for instance, IDW and kriging) on the same data.
+The RMSE is in the units of the variable (for instance, degrees Fahrenheit), and it describes the typical size of a prediction error, so a lower RMSE means a more accurate surface. Cross-validation can be used to choose the power in an IDW, to compare variogram models, or to compare different methods (for instance, IDW and kriging) on the same data.
 
 ## Covariates
 

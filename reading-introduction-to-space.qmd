@@ -13,27 +13,25 @@ Spatial data is any data that can be tied to a specific location on Earth. In ge
 
 ### Coordinate Systems
 
-There are two main types of coordinate systems. A **geographic coordinate system** records location as latitude and longitude, which are angles measured on a three-dimensional model of the Earth. Because they are angles rather than distances, a degree of longitude covers about 69 miles at the equator but only about 56 miles in North Carolina, and it shrinks to zero at the poles. A **projected coordinate system** flattens the Earth onto a two-dimensional surface and records location as x and y distances (for instance, meters or feet) from an origin.
+There are two main types of coordinate systems. A **geographic coordinate system** records location as latitude and longitude, which are angles measured on a three-dimensional model of the Earth. Because latitude and longitude are angles, the distance covered by one degree changes across the Earth, which means that a degree of longitude covers about 69 miles at the equator but only about 56 miles in North Carolina, and it shrinks to zero at the poles. A **projected coordinate system** flattens the Earth onto a two-dimensional surface and records location as x and y distances (for instance, meters or feet) from an origin.
 
 ![](readings/media/introduction-to-space/media/coordinate_systems.png){fig-alt="Two maps of North Carolina's 100 counties side by side. On the left, the axes are longitude from about -84 to -76 degrees and latitude from about 34 to 36.5 degrees. On the right, the same counties are in NC State Plane, with x and y axes in feet from the origin, running from about 0.4 to 3.0 million feet east and 0 to 1.0 million feet north."}
 
-Every projection distorts something (area, shape, distance, or direction), so projections are chosen to keep distortion small for a particular region and purpose. In this course we often use **NC State Plane**, which is designed to keep distortion very low within North Carolina. Any method that uses distance (which is most of the methods in this course) should be run on data in a projected coordinate system, and all of the layers in an analysis should be in the same coordinate system.
+Every projection distorts area, shape, distance, or direction in some way, so projections are chosen to keep distortion small for a particular region and purpose. In this course we often use **NC State Plane**, which is designed to keep distortion very low within North Carolina. Any method that uses distance (which is most of the methods in this course) should be run on data in a projected coordinate system, and all of the layers in an analysis should be in the same coordinate system.
 
-The figure below shows why the choice matters. Each circle has the same 800 km radius on the Earth. The Mercator projection keeps shapes and directions correct, so the circles stay round, but they grow larger and larger toward the poles. An equal-area projection keeps every circle the same size, but squashes their shapes toward the poles.
+In the figure below, each circle has the same 800 km radius on the Earth. The Mercator projection keeps shapes and directions correct, so the circles stay round, but they grow larger and larger toward the poles. An equal-area projection keeps every circle the same size, but the circles are squashed into ovals toward the poles.
 
 ![](readings/media/introduction-to-space/media/projection_distortion.png){fig-alt="Two world grids of latitude and longitude lines with rows of blue circles at 60 degrees south, 30 degrees south, the equator, 30 degrees north and 60 degrees north. On the Mercator grid, every circle is round, but the circles at 60 degrees north and south are about twice as wide as those at the equator. On the equal-area cylindrical grid, every circle covers the same area, but the circles at 60 degrees are flattened into wide ovals and the ones at the equator are stretched into tall ovals."}
 
 ## Kinds of Data
 
-Before analyzing any dataset, it is helpful to know how and why it was collected.
+Before you analyze any dataset, you should know how and why it was collected.
 
-- **Primary data:** Data you collect yourself for your own research question, for instance, a survey you design or air quality readings you take with a sensor. You control how the data are collected, but primary data are expensive and slow to collect, and they usually cover a small area or a small number of people.
-- **Secondary data:** Data that someone else collected, often for a different purpose, such as the American Community Survey or EPA air quality monitoring data. Most of the data in this course are secondary data. Secondary data are cheap and often cover large areas, but you have to work with the variables, units, and time periods that someone else chose.
+**Primary data** are data you collect yourself for your own research question (for instance, a survey you design or air quality readings you take with a sensor). You control how primary data are collected, but they are expensive and slow to collect, and they usually cover a small area or a small number of people.
 
-Data can also be recorded for individuals or for groups:
+**Secondary data** are data that someone else collected, often for a different purpose, such as the American Community Survey or EPA air quality monitoring data. Most of the data in this course are secondary data. Secondary data are cheap and often cover large areas, but you have to work with the variables, units, and time periods that someone else chose.
 
-- **Individual data:** Each observation is a single person, household, or event, such as the location of each car crash in Chapel Hill.
-- **Aggregated data:** Individual observations are summarized into areal units, such as the number of crashes per census tract or the median household income of a county. Aggregated data are much more common in human geography, often because of privacy. Aggregation changes what we can say: a statement about a county is not a statement about the people who live there (the **ecological fallacy**), and the results can depend on the units chosen (the Modifiable Areal Unit Problem, discussed below).
+Data can also be recorded for individuals or for groups. In **individual data**, each observation is a single person, household, or event, such as the location of each car crash in Chapel Hill. In **aggregated data**, individual observations are summarized into areal units, such as the number of crashes per census tract or the median household income of a county. Aggregated data are much more common in human geography, often because of privacy. Aggregation also changes what we can say, because a statement about a county does not describe each person who lives there (this mistake is called the **ecological fallacy**), and the results can depend on the units chosen (the Modifiable Areal Unit Problem, discussed below).
 
 ## Where Does Spatial Data Come From?
 
@@ -247,48 +245,43 @@ Raster with Multiple Resolutions, Source: National Ecological Observatory Networ
 
 ## Data Quality
 
-No dataset is a perfect record of the world. Before using a dataset, it is important to check its documentation (metadata) for the following dimensions of quality:
+No dataset is a perfect record of the world. Before you use a dataset, check its documentation (metadata) for the following dimensions of quality:
 
-- **Coverage:** What area and what population does the dataset include? A dataset of air quality monitors only covers the places that have monitors.
-- **Resolution:** How much detail does the dataset have? For raster data this is the pixel size, and for vector or areal data it is the size of the smallest unit (for instance, block groups vs. counties).
-- **Scale:** At what scale were the data meant to be used? A statewide road layer may be fine for a map of North Carolina but too generalized to measure the distance from a home to the nearest intersection.
-- **Temporality:** When were the data collected, and how often are they updated? ACS 5-year estimates, for example, describe a five-year period rather than a single year.
-- **Completeness:** Are there missing observations or missing values? Missing data are often not random. For instance, rural areas may have fewer monitoring stations, and some survey questions have lower response rates among certain groups.
-- **Positional accuracy:** How close is each recorded location to its true location? Geocoded addresses can be placed at the wrong spot on a street, and smartphone GPS can be off by tens of meters in a city.
-- **Bias:** Do the data systematically over- or under-represent some places or people? Crowdsourced and "new school" data tend to over-represent places with more smartphone users, more tourists, or wealthier residents.
+- **Coverage** is the area and population that the dataset includes. A dataset of air quality monitors only covers the places that have monitors.
+- **Resolution** is how much detail the dataset has. For raster data this is the pixel size, and for vector or areal data it is the size of the smallest unit (for instance, block groups vs. counties).
+- **Scale** is the scale the data were meant to be used at. A statewide road layer may be fine for a map of North Carolina but too generalized to measure the distance from a home to the nearest intersection.
+- **Temporality** is when the data were collected and how often they are updated. ACS 5-year estimates, for example, describe a five-year period instead of a single year.
+- **Completeness** is whether there are missing observations or missing values. Missing data are often not random (for instance, rural areas may have fewer monitoring stations, and some survey questions have lower response rates among certain groups).
+- **Positional accuracy** is how close each recorded location is to its true location. Geocoded addresses can be placed at the wrong spot on a street, and smartphone GPS can be off by tens of meters in a city.
+- **Bias** is whether the data systematically over- or under-represent some places or people. Crowdsourced and "new school" data tend to over-represent places with more smartphone users, more tourists, or wealthier residents.
 
-These dimensions affect every step that follows. For instance, a clustered pattern in a map of crowdsourced reports might reflect where people report things, rather than where things happen.
+These dimensions affect every analysis you run with the data. For instance, a clustered pattern in a map of crowdsourced reports might show where people report things, and not where things actually happen.
 
 ## Spatial is Special
 
 ### Spatial Patterns and Processes
 
-A **spatial pattern** is what you see: where the high and low values are and how they are arranged. Patterns can be clustered, dispersed, or random, and they can include gradients, boundaries, and outliers. A map can show a pattern.
+A **spatial pattern** is the arrangement you can see on a map, meaning where the high and low values are and how they are arranged. Patterns can be clustered, dispersed, or random, and they can include gradients, boundaries, and outliers.
 
-A **spatial process** is the mechanism that produces the pattern. Maps usually do not show processes directly. Instead, we hypothesize a process and then look for evidence of it. Describing a pattern is not the same as explaining it. "High-income block groups cluster in north Raleigh" describes a pattern. An explanation of that pattern has to say why location produces that outcome.
+A **spatial process** is the mechanism that produces the pattern. Maps usually do not show processes directly, so we hypothesize a process and then look for evidence of it. For example, "high-income block groups cluster in north Raleigh" describes a pattern, and an explanation of that pattern would have to say why location produces that outcome.
 
 There are several general processes that produce spatial patterns:
 
--   **Diffusion:** Something spreads from one location to nearby locations. Diseases spread through contact between nearby individuals, and new housing developments stimulate more development nearby. Because nearby locations influence one another, diffusion commonly produces clustered patterns. For example, Johnston County grew 27.9% from 2010 to 2020, the fastest in North Carolina, as development spread outward from Wake County.
+-   In **diffusion**, something spreads from one location to nearby locations. Diseases spread through contact between nearby individuals, and new housing developments stimulate more development nearby. Because nearby locations influence one another, diffusion commonly produces clustered patterns. For example, Johnston County grew 27.9% from 2010 to 2020, the fastest in North Carolina, as development spread outward from Wake County.
 
--   **Environmental constraints:** Physical characteristics of the environment influence where activities can occur and how landscapes develop. Steep slopes may limit development, climate influences vegetation, and water availability affects agriculture. For example, steep terrain and public land keep population density low across much of western North Carolina.
+-   **Environmental constraints** are physical characteristics of the environment that influence where activities can occur and how landscapes develop. Steep slopes may limit development, climate influences vegetation, and water availability affects agriculture. For example, steep terrain and public land keep population density low across much of western North Carolina.
 
--   **Social and economic processes:** People tend to live near jobs, transportation, family networks, and communities with similar social or cultural characteristics. Businesses locate near customers, suppliers, and major transportation routes. These decisions concentrate population, economic activity, wealth, and land uses. For example, median household income tends to be highest in tracts within commuting distance of job centers like Research Triangle Park.
+-   **Social and economic processes** come from the decisions people and businesses make. People tend to live near jobs, transportation, family networks, and communities with similar social or cultural characteristics. Businesses locate near customers, suppliers, and major transportation routes. These decisions concentrate population, economic activity, wealth, and land uses. For example, median household income tends to be highest in tracts within commuting distance of job centers like Research Triangle Park.
 
--   **Institutions and governance:** Zoning, school attendance boundaries, taxation districts, transportation investments, and protected areas influence how people and resources are distributed. These differences can persist for decades. For example, homeownership rates in Durham tracts can still reflect neighborhoods that were redlined in the 1930s.
+-   **Institutions and governance**, such as zoning, school attendance boundaries, taxation districts, transportation investments, and protected areas, influence how people and resources are distributed. These differences can persist for decades. For example, homeownership rates in Durham tracts can still reflect neighborhoods that were redlined in the 1930s.
 
--   **Unmeasured spatially structured variables:** Sometimes the variable we are studying is influenced by other factors that also vary across space, but those factors are not measured. For example, air pollution levels in a city might be affected by traffic volume, industrial activity, and local wind patterns. Because these unmeasured factors are spatially structured, nearby locations often have similar pollution levels.
+-   **Unmeasured spatially structured variables** are other factors that influence the variable we are studying and also vary across space, but are not measured. For example, air pollution levels in a city might be affected by traffic volume, industrial activity, and local wind patterns. Because these unmeasured factors are spatially structured, nearby locations often have similar pollution levels.
 
-These processes also move through space in a few common ways. Influence usually weakens with distance (**distance decay**), passes between neighbors (**adjacency**), follows roads and commuting routes (**connectivity**), or stops at barriers like rivers, borders, or rules.
+These processes also move through space in a few common ways. Influence usually weakens with distance (**distance decay**), passes between neighbors (**adjacency**), follows roads and commuting routes (**connectivity**), or stops at barriers like rivers, borders, or laws.
 
-A useful way to write a process hypothesis is to name the pattern, the process, the mechanism, and the evidence you would expect to see. For example:
+When you write a process hypothesis, name the pattern, the process, the mechanism, and the evidence you would expect to see. For example, block groups next to UNC have some of the lowest median household incomes in Orange County, surrounded by high-income block groups (the pattern). This could come from a social and economic process, which is that students choose housing within walking distance of campus. The mechanism is that most students report little household income, so block groups where they cluster show low medians even though many residents are not poor in the usual sense. If this hypothesis is right, low incomes should line up with a high share of college students and fade with distance from campus (the evidence).
 
--   **Pattern:** Block groups next to UNC have some of the lowest median household incomes in Orange County, surrounded by high-income block groups.
--   **Process:** A social and economic process: students choose housing within walking distance of campus.
--   **Mechanism:** Most students report little household income, so block groups where they cluster show low medians even though many residents are not poor in the usual sense.
--   **Evidence:** Low incomes should line up with a high share of college students and fade with distance from campus.
-
-Be careful of **confounding factors**, third variables that are related to both of the variables you are comparing. A confounding factor can create, hide, or reverse an apparent relationship. For instance, denser places have more electric vehicle charging stations and different incomes than rural places, so population density could explain part of an apparent relationship between charging stations and income.
+Be careful of **confounding factors** (third variables that are related to both of the variables you are comparing). A confounding factor can create, hide, or reverse an apparent relationship. For instance, denser places have more electric vehicle charging stations and different incomes than rural places, so population density could explain part of an apparent relationship between charging stations and income.
 
 ### Spatial Dependence
 

@@ -177,9 +177,9 @@ There is an inhomogeneous version of the K-function which can be used when there
 
 The K-function is highly sensitive to edge effects because points near the boundary of the study region have portions of their surrounding neighborhoods lying outside the observation window, causing neighbors to be missed and leading to systematic underestimation of interpoint counts at larger distances. Edge‐correction methods are therefore commonly applied to compensate for the truncated search area and reduce bias in the estimated K-function.
 
-We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. The null model does not have to be CSR. When a pattern has first-order structure, comparing it against CSR mixes the uneven intensity into the answer: the pattern will look clustered simply because events are more common in some parts of the study area. Instead, we can simulate patterns from an **inhomogeneous Poisson process** whose intensity comes from a kernel density estimate of the observed pattern. These simulated patterns have the same broad first-order variation as the data but no interaction between points. If the observed pattern is still clustered compared to them, there is evidence of second-order structure beyond what the uneven intensity explains. In R, the inhomogeneous versions are `Kinhom()` and `Linhom()`.
+We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. The null model does not have to be CSR. When a pattern has first-order structure, a comparison against CSR includes the effect of the uneven intensity, which means that the pattern will look clustered simply because events are more common in some parts of the study area. Instead, we can simulate patterns from an **inhomogeneous Poisson process** whose intensity comes from a kernel density estimate of the observed pattern. These simulated patterns have the same broad first-order variation as the data but no interaction between points. If the observed pattern is still clustered compared to them, there is evidence of second-order structure beyond what the uneven intensity explains. In R, the inhomogeneous versions are `Kinhom()` and `Linhom()`.
 
-This comparison should be interpreted with some caution. The inhomogeneous null model depends on the estimated intensity surface, so the result depends partly on choices like the KDE bandwidth, rather than on a fully specified process. A very small bandwidth, for instance, builds the clusters into the intensity surface itself and leaves little second-order structure to find.
+Be careful when you interpret this comparison. The inhomogeneous null model depends on the estimated intensity surface, so the result depends partly on choices like the KDE bandwidth. A very small bandwidth, for instance, puts the clusters into the intensity surface itself, which leaves little second-order structure to find.
 
 **L-Function**
 
@@ -187,11 +187,11 @@ The K-function grows quickly with distance, which makes plots of K hard to read.
 
 $$\widehat{L}(d) = \sqrt{\frac{\widehat{K}(d)}{\pi}}$$
 
-Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so that the CSR expectation is a flat line at 0. The interpretation is the same as for K, just easier to see:
+Under CSR, L(d) is approximately equal to d. It is common to plot L(d) − d, so that the CSR expectation is a flat line at 0. The interpretation is the same as for K, but it is easier to see:
 
-- L(d) − d above the simulation envelope: more neighbors within distance d than CSR would produce (clustering at that distance)
-- L(d) − d inside the envelope: consistent with CSR at that distance
-- L(d) − d below the envelope: fewer neighbors within distance d than CSR would produce (dispersion at that distance)
+- If L(d) − d is above the simulation envelope, there are more neighbors within distance d than CSR would produce (clustering at that distance)
+- If L(d) − d is inside the envelope, the pattern is consistent with CSR at that distance
+- If L(d) − d is below the envelope, there are fewer neighbors within distance d than CSR would produce (dispersion at that distance)
 
 Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of a few miles (because stations are concentrated in towns and cities).
 
@@ -199,17 +199,13 @@ The figure below shows a made-up pattern of 89 fire stations in a 30 by 30 mile 
 
 ![](readings/media/point-pattern-analysis/media/image9.png){fig-alt="Two panels. On the left, a map of 89 fire stations in a 30 by 30 mile square, grouped into several clusters of about ten stations with a few stations scattered between them. On the right, the L function plotted as L(r) minus r against distance from 0 to 6 miles. A dashed red line at 0 shows the CSR expectation and a gray band shows the range of 99 CSR simulations, about plus or minus 0.3 to 0.5 miles wide. The observed black line drops below the band to about minus 0.7 at distances under about 0.7 miles, then rises above the band by 1 mile, peaks near 1.9 at about 3 miles and stays well above the band out to 6 miles."}
 
-We read the plot from left to right:
-
-- **Under about 0.7 miles:** the observed line is below the envelope, so stations have fewer neighbors at these distances than CSR would produce. No two stations are within about 0.7 miles of each other, which is dispersion at a very short distance.
-- **From about 1 mile to 6 miles:** the observed line is above the envelope, so stations have more neighbors than CSR would produce. This is clustering, and it is strongest at about 3 miles, which is roughly the size of the groups of stations on the map.
-- **The dashed line and the envelope:** the dashed line at 0 is what we expect under CSR, and the envelope shows how far a random pattern can stray from it by chance. Only the parts of the observed line outside the envelope are evidence against CSR.
+The dashed line at 0 is what we expect under CSR, and the envelope shows how far a random pattern can move away from it by chance, so only the parts of the observed line outside the envelope are evidence against CSR. Reading the plot from left to right, the observed line is below the envelope at distances under about 0.7 miles, which means that stations have fewer neighbors at these distances than CSR would produce. No two stations are within about 0.7 miles of each other, which is dispersion at a very short distance. From about 1 mile to 6 miles, the observed line is above the envelope, so stations have more neighbors than CSR would produce. This is clustering, and it is strongest at about 3 miles, which is roughly the size of the groups of stations on the map.
 
 In R, `envelope(pattern, Lest, nsim = 99, transform = expression(. - r))` calculates the L-function with a simulation envelope under CSR and plots it as L(r) − r (R calls the distance r instead of d), and `Linhom()` is used with an inhomogeneous null model.
 
 ## Scale and the Study Window
 
-Every point pattern result depends on two choices made by the analyst. The first is **scale**. A quadrat test with a few large quadrats and one with many small quadrats can give different answers for the same pattern, and a kernel density surface changes with the bandwidth. The K and L-functions help with this problem by looking at many distances at once, and the distances where a pattern departs from CSR are often the most useful result, because they suggest the scale of the process.
+Every point pattern result depends on two choices made by the analyst, the scale and the study window. The first is **scale**. A quadrat test with a few large quadrats and one with many small quadrats can give different answers for the same pattern, and a kernel density surface changes with the bandwidth. The K and L-functions help with this problem because they look at many distances at once, and the distances where a pattern departs from CSR are often the most useful result, because they suggest the scale at which the process operates.
 
 The second is the **study window**. The window defines where events could have occurred. If the window is much larger than the area where events can actually happen (for instance, using a whole county as the window for a pattern of events that can only occur in its city), the pattern will look clustered even if events are random within the city. Points near the edge of the window also have fewer possible neighbors, which is why edge corrections are used. The window should be chosen to match the area where the process could actually produce events.
 
