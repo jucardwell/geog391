@@ -1,8 +1,17 @@
 name: Publish course site
 
+# The live site at the root is ALWAYS built from main. The draft branch is
+# built into a private preview folder inside the same Pages deployment, so a
+# change on draft never alters what students see. See CONTRIBUTING.md.
 on:
   push:
     branches: [main]
+  # "Draft changed" runs on every push to the draft branch. GitHub Pages only
+  # deploys from main, so the draft push hands off to this workflow, which
+  # runs as main.
+  workflow_run:
+    workflows: ["Draft changed"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -14,11 +23,25 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  PREVIEW_DIR: draft-preview-k7w2q9
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+
+      - name: Check out the draft branch
+        id: draft_checkout
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: draft
+          path: draft
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
@@ -62,26 +85,50 @@ jobs:
       - name: Install Python packages for the answer-key lock
         run: pip install cryptography beautifulsoup4
 
-      - name: Turn slide decks into PDFs
-        run: |
-          if ls slides/*.pptx >/dev/null 2>&1; then
-            sudo apt-get install -y libreoffice-impress
-            soffice --headless --convert-to pdf --outdir slides slides/*.pptx
-          fi
+      - name: Install LibreOffice for slide PDFs
+        run: sudo apt-get install -y libreoffice-impress
 
       # Quarto reads the include files before its pre-render step runs,
-      # so build them once here first.
-      - name: Build course pages from course/*.csv
-        run: python scripts/build_course.py
-
-      - name: Render site
+      # so build_course.py runs once by hand before each render.
+      - name: Render live site (main)
+        working-directory: live
         env:
           GEOG391_KEY_CODEWORDS: ${{ secrets.GEOG391_KEY_CODEWORDS }}
-        run: quarto render
+        run: |
+          if ls slides/*.pptx >/dev/null 2>&1; then
+            soffice --headless --convert-to pdf --outdir slides slides/*.pptx
+          fi
+          python scripts/build_course.py
+          quarto render
+
+      - name: Render draft preview (draft branch)
+        id: draft_render
+        if: steps.draft_checkout.outcome == 'success'
+        continue-on-error: true
+        working-directory: draft
+        env:
+          GEOG391_KEY_CODEWORDS: ${{ secrets.GEOG391_KEY_CODEWORDS }}
+        run: |
+          if ls slides/*.pptx >/dev/null 2>&1; then
+            soffice --headless --convert-to pdf --outdir slides slides/*.pptx
+          fi
+          python scripts/build_course.py
+          quarto render
+
+      - name: Put the live site and the draft preview together
+        run: |
+          cp -r live/_site site
+          mkdir -p "site/$PREVIEW_DIR"
+          if [ "${{ steps.draft_render.outcome }}" = "success" ]; then
+            cp -r draft/_site/. "site/$PREVIEW_DIR/"
+            python live/scripts/mark_preview.py "site/$PREVIEW_DIR" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          else
+            python live/scripts/mark_preview.py --failed "site/$PREVIEW_DIR" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
 
   deploy:
     needs: build

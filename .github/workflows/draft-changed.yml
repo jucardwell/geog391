@@ -1,0 +1,14 @@
+name: Draft changed
+
+# Runs on every push to the draft branch (including PRs merged into draft).
+# Its only job is to wake "Publish course site", which rebuilds the private
+# draft preview. The live site is still built from main.
+on:
+  push:
+    branches: [draft]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Draft branch changed at ${{ github.sha }}; the preview rebuilds next."
