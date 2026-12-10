@@ -46,10 +46,16 @@ if failed:
     )
     sys.exit(0)
 
+SEARCH = ('<meta name="claude:search" content="Private draft preview of the GEOG 391 Quantitative '
+          'Methods in Geography course website. Browse every page of the draft before it is published to the '
+          'live site. Topographic map sheet styling with a draft preview bar along the bottom.">')
+
 for page in root.rglob("*.html"):
     html = page.read_text(encoding="utf-8")
     if META not in html:
         html = re.sub(r"<head(\s[^>]*)?>", lambda m: m.group(0) + META, html, count=1)
+    if page == root / "index.html" and "claude:search" not in html:
+        html = html.replace("</title>", "</title>" + SEARCH, 1)
     # The bar goes last in the page so skip links and headings stay first in
     # reading order; it is pinned to the bottom of the window by CSS.
     html = html.replace("</body>", '<div style="height:40px" aria-hidden="true"></div>' + BAR + "</body>", 1)
