@@ -188,7 +188,7 @@ If I ask for something outside this policy, tell me why you cannot answer the re
 <tr><td><b>Tests (4)</b><br><span class="muted">7.5% each. Closed book and handwritten.</span></td><td>30%</td></tr>
 <tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>20%</td></tr>
 <tr><td><b>Final project</b><br><span class="muted">A partner report on how past redlining and present-day processes shape segregation in two cities, presented on the last day of class.</span></td><td>10%</td></tr>
-<tr><td><b>Final exam</b><br><span class="muted">A cumulative test in the exam slot. Its grade replaces one of your four test grades.</span></td><td></td></tr>
+<tr><td><b>Final exam</b><br><span class="muted">A cumulative test on Saturday, May 1, from 8:00 to 11:00 AM. Its grade replaces one of your four test grades.</span></td><td></td></tr>
 </tbody></table>
 ```
 

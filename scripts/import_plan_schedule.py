@@ -57,7 +57,7 @@ def main(src):
                 why = re.sub(r"^NO CLASS\s*\(?|\)$", "", topic).strip()
                 why = "" if "julia" in why.lower() else why
                 topic = f"No class: {why}" if why else "No class"
-        if kind == "final":
+        if kind == "final" and not re.match(r"^\d{4}-\d{2}-\d{2}$", date or ""):
             date = ""
         titles = {x["title"]: x["file"] for x in csv.DictReader(open(ROOT / "course" / "tutorials.csv", encoding="utf-8"))}
         titles["Regression"] = "regression"
