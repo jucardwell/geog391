@@ -1,0 +1,14 @@
+---
+title: "Kwan and Schwanen Discussion"
+---
+
+Read [The Quantitative Revolution](reading-quantitative-revolution.qmd) and Kwan and Schwanen (2009), [Quantitative Revolution 2: The Critical (Re)Turn](https://doi.org/10.1080/00330120902931903), before class. As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Next to each one, write a short note on why you marked it or a question it raises. Bring your marked copy (paper or digital) to class.
+
+1. In groups of three, take turns reading one marked passage aloud and sharing your note on it. Then pick the two passages your group disagrees about most.
+2. Discuss these questions.
+    - What do Kwan and Schwanen mean by a "critical (re)turn" in quantitative geography?
+    - Which critiques of the Quantitative Revolution do they accept, and which do they push back on?
+    - Pick one early law or model from the reading (Tobler's First Law, the gravity model or central place theory). How would a critical quantitative geographer use it differently than a geographer in the 1960s?
+3. Each group shares one point of disagreement with the class.
+
+**Exit ticket:** one claim from Kwan and Schwanen that your group agrees with and one that you question, each in one or two sentences, and one question you still have about the article.

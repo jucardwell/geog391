@@ -93,6 +93,12 @@
     });
     if (tut.length) groups.push(['Tutorials', tut]);
 
+    var act = [];
+    wrows.forEach(function (r) {
+      if (r.activity) act.push(item(r.label, '<a href="' + r.activity.href + '">' + esc(r.activity.title) + '</a>'));
+    });
+    if (act.length) groups.push(['In-Class Activities', act]);
+
     var hw = [], seen = {};
     rows.forEach(function (r) {
       var m = /^HW (\d+)/.exec(r.due || '');
@@ -242,6 +248,30 @@
       pager.innerHTML = (prev ? '<a href="' + prev.file + '.html"><small>← Previous</small><b>' + esc(prev.title) + '</b></a>' : '<span></span>') +
         (next ? '<a href="' + next.file + '.html"><small>Next →</small><b>' + esc(next.title) + '</b></a>' : '');
       main.appendChild(pager);
+    }
+  }
+
+  // ---- In-class activity pages -------------------------------------------
+  var activities = (C.activities || []).filter(function (a) { return a.ready; });
+  if (page === 'activities' && location.hash) {
+    var old = activities.filter(function (a) { return '#' + a.anchor === location.hash; })[0];
+    if (old) location.replace(old.file + '.html');
+  }
+  var aIdx = -1;
+  activities.forEach(function (a, i) { if (a.file === page) aIdx = i; });
+  if (aIdx >= 0) {
+    var act = activities[aIdx];
+    if (sidebar) {
+      var day = classDays(function (r) { return r.date === act.date; });
+      if (day) sidebar.appendChild(sideBlock('In Class', day));
+    }
+    var amain = document.querySelector('main');
+    if (amain) {
+      var aprev = activities[aIdx - 1], anext = activities[aIdx + 1];
+      var apager = el('div', { 'class': 'sheet-pager' });
+      apager.innerHTML = (aprev ? '<a href="' + aprev.file + '.html"><small>← Previous</small><b>' + esc(aprev.title) + '</b></a>' : '<span></span>') +
+        (anext ? '<a href="' + anext.file + '.html"><small>Next →</small><b>' + esc(anext.title) + '</b></a>' : '');
+      amain.appendChild(apager);
     }
   }
 

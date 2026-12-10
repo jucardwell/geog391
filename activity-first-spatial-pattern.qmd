@@ -1,0 +1,19 @@
+---
+title: "Geographer's First Spatial Pattern"
+---
+
+With a partner, answer these questions for each of the three maps below.
+
+1. Describe the spatial pattern. Where are the high and low values? Are similar values clustered together or spread apart?
+2. Describe the scale of the data. What is the unit of analysis, and would you expect the pattern to look different at another scale?
+3. Name two spatial processes that could produce the pattern, such as economic, social, environmental or diffusion processes. Say whether each one operates at the same scale as the data and why that matters.
+4. Name one process that likely operates at a different scale than the data.
+5. Describe one way one of your processes could work differently in different places (non-stationarity).
+
+The maps:
+
+- [EMS response times by US county](https://www.researchgate.net/figure/Total-EMS-response-times-among-US-counties-Times-displayed-are-estimated-as-the-NEMSIS_fig1_297675506)
+- [ELA proficiency by North Carolina school district](https://statetestscoreresults.substack.com/p/north-carolina-2025-assessment-results)
+- [Afternoon urban heat islands in Durham](https://compass.durhamnc.gov/en/compass/AFTERNOON-HEAT-ISLANDS/tract/)
+
+**Exit ticket:** for one map, the pattern in one sentence, one process that matches the scale of the data, one process that does not, and one way a process could be non-stationary.

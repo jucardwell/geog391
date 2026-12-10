@@ -1,0 +1,24 @@
+---
+title: "Connecting Units 1 and 2"
+---
+
+In groups of three, draw a concept map on paper that connects the ideas from Units 1 and 2. Put "Spatial Pattern" in the center. Put each concept in a box, connect related concepts with arrows, and write a short phrase on each arrow that explains the relationship.
+
+Use all of these terms and at least five more of your own:
+
+- Tobler's First Law
+- Spatial dependence
+- MAUP
+- Stochastic process
+- Normal distribution
+- Sample and population
+- Central Limit Theorem
+- Confidence interval
+- Null hypothesis
+- p-value
+- Complete spatial randomness
+- First-order and second-order structure
+
+Leave your map on the table, then walk around and read two other groups' maps.
+
+**Exit ticket:** three of your labeled connections, written as concept, phrase, concept, and one connection from another group's map that changed how you think about a concept.

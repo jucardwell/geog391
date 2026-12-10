@@ -1,0 +1,7 @@
+---
+title: "Final Project Work Day: Analysis"
+---
+
+With your partner, run the OLS model for each city with standardized predictors, test the residuals with Moran's I, and fit a spatial error model where you need one. I check in with each pair during class.
+
+**Exit ticket:** the strongest predictor in each city with its coefficient, whether each city needed a spatial error model, and one sentence comparing the two cities.

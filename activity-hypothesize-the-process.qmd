@@ -1,0 +1,16 @@
+---
+title: "Hypothesize the Process"
+---
+
+First-order structure comes from the intensity of a process varying across space, because of external drivers like the environment, policy or infrastructure. Second-order structure comes from the events interacting with each other, through attraction or repulsion. With a partner, answer these questions for each map below.
+
+1. Does the pattern look clustered, random or dispersed?
+2. What first-order and second-order processes could produce it?
+
+The maps:
+
+- Small asteroids hitting the atmosphere, from the [NASA CNEOS fireball map](https://cneos.jpl.nasa.gov/fireballs/).
+- Earthquakes in the continental US over the past 30 days, from the [USGS earthquake map](https://earthquake.usgs.gov/earthquakes/map/).
+- Locations of collared wolves in Yellowstone National Park from 1995 to 2015, shown in class.
+
+**Exit ticket:** for each map, clustered, random or dispersed, and one first-order or second-order process, labeled as which.

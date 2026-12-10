@@ -1,0 +1,12 @@
+---
+title: "Designing a Sample"
+---
+
+The Town of Chapel Hill wants to estimate two things about its households: the average one-way commute time, and the share of households within a ten-minute walk of a bus stop. With a partner, plan the survey.
+
+1. Choose a sampling design (simple random, systematic, stratified, cluster or spatial) and explain why it fits the town. Name the strata or clusters if you use them.
+2. A pilot survey found a standard deviation of 12 minutes for commute time. Use n = (1.96 × s ÷ E)² to find the sample size for a 95% margin of error of E = 2 minutes. Then find it for E = 1 minute.
+3. For the bus stop share, use n = 1.96² × p(1 − p) ÷ E² with p = 0.5 to find the sample size for a margin of error of 5 percentage points.
+4. Name one source of bias that a larger sample would not fix, and how your design could reduce it.
+
+**Exit ticket:** your design and why, the three sample sizes, and the source of bias with your fix.

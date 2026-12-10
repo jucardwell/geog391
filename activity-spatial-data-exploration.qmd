@@ -1,0 +1,19 @@
+---
+title: "Spatial Data Exploration"
+---
+
+Before using any spatial dataset, ask who produced it and why, how it is organized and stored, what its resolution is, how its attributes are represented and where its errors could come from. With a partner, answer those questions for both datasets below. Then decide whether each dataset can answer each research question.
+
+**Scenario 1.** You are a public health researcher studying mobility during COVID-19 with the [Google COVID-19 Community Mobility Reports](https://www.google.com/covid19/mobility/).
+
+- Is there an association between county stay-at-home orders and decreased mobility?
+- Is there an association between county mobility and the percent of the population that is unhoused?
+- How do neighborhood socioeconomic characteristics influence mobility patterns across counties?
+
+**Scenario 2.** You are a researcher at the UNC Highway Safety Research Center using the [NCDOT Traffic Incident Management dashboard](https://www.arcgis.com/apps/dashboards/d16841a31ea3487f803384f7233c6d53).
+
+- What patterns exist in road closures on private and very low-volume roads in North Carolina over the past year?
+- What are the spatial and temporal patterns of reported road closures on state-maintained roads?
+- How do the timing and location of road closures differ during flash floods compared with typical conditions?
+
+**Exit ticket:** for each scenario, the research question the dataset fits best, the question it fits worst, and the main reason it fails that question (for example a scale mismatch, missing roads or people, or resolution).
