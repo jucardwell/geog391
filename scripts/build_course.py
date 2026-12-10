@@ -53,6 +53,11 @@ def main():
     readings = {r["slug"]: r for r in read_csv("readings.csv")}
     tutorials = read_csv("tutorials.csv")
     tut_by_file = {t["file"]: t for t in tutorials}
+    activities = read_csv("activities.csv")
+    for a in activities:
+        a["ready"] = (ROOT / f'{a["file"]}.qmd').exists()
+        a["label"] = day_label(a["date"])
+    act_by_date = {a["date"]: a for a in activities if a["ready"]}
     units = {u["unit_no"]: u for u in read_csv("units.csv")}
     hw_titles = {h["n"]: h["title"] for h in read_csv("homeworks.csv")}
 
@@ -138,6 +143,8 @@ def main():
             "readings": reading_items(s["readings"]),
             "tutorial": ({"file": t["file"], "title": t["title"],
                           "href": f"{t['file']}.html" if t["ready"] else ""} if t else None),
+            "activity": ({"file": act_by_date[s["date"]]["file"], "title": act_by_date[s["date"]]["title"],
+                          "href": f'{act_by_date[s["date"]]["file"]}.html'} if s["date"] in act_by_date else None),
             "slides": slides.get(s["date"], ""),
         })
 
@@ -219,6 +226,8 @@ def main():
         inclass = esc(r["in_class"])
         if r["tutorial"] and r["tutorial"]["href"]:
             inclass += f'<span class="row-links"><a href="{r["tutorial"]["href"]}">Tutorial</a></span>'
+        if r["activity"]:
+            inclass += f'<span class="row-links"><a href="{r["activity"]["href"]}">Activity</a></span>'
         if r["note"]:
             inclass += f' <span class="muted">({esc(r["note"])})</span>'
         concept = esc(r["concept"]) if k != "final" else "Final"
@@ -243,6 +252,15 @@ def main():
             out.append(f'<div class="sheet soon">{body}<span class="muted">Coming soon</span></div>')
     out.append("</div>")
     (GEN / "tutorials.md").write_text(raw("\n".join(out)), encoding="utf-8")
+
+    # ---- In-class activities index -----------------------------------------
+    out = ['<div class="sheet-index">']
+    for a in activities:
+        if a["ready"]:
+            out.append(f'<a class="sheet" href="{a["file"]}.html"><span class="sheet-code">{esc(a["label"])}</span>'
+                       f'<span class="sheet-title">{esc(a["title"])}</span></a>')
+    out.append("</div>")
+    (GEN / "activities.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- Readings list ----------------------------------------------------
     used = {}
@@ -294,7 +312,7 @@ def main():
     data = {"rows": rows, "contours": svg,
             "contourColors": [v["--t-plan-edge"] for v in palettes.values()], "units": units, "cases": cases,
             "readings": list(readings.values()),
-            "tutorials": tutorials, "quizzes": quizzes,
+            "tutorials": tutorials, "activities": activities, "quizzes": quizzes,
             "homeworks": list(labs.values())}
     (ROOT / "assets" / "course.js").write_text(
         "window.COURSE = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")

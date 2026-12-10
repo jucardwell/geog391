@@ -1,0 +1,14 @@
+---
+title: "Reading a Regression Table"
+---
+
+Before class, read [MLU-Explain: Linear Regression](https://mlu-explain.github.io/linear-regression/).
+
+Ryan, Sugg, Runkle and Matthews (2023), [Spatial Analysis of Greenspace and Mental Health in North Carolina](https://doi.org/10.1097/FCH.0000000000000363), model mental health emergency department visits in 802 North Carolina zip codes as a function of greenspace per person, controlling for race and income. The outcomes are log-transformed. Urban zip codes use OLS, and rural zip codes use a spatial error model because their values are spatially autocorrelated. With a partner, use Table 2 of the article to answer these questions.
+
+1. For anxiety in urban zip codes, interpret the private greenspace estimate (−2.572), its p-value and its R² (0.165) in plain words.
+2. Compare the private and public greenspace estimates. Why can't you say that private greenspace matters about ten times as much just from the estimates?
+3. Why did the authors use a spatial error model in rural zip codes? What would go wrong with OLS there?
+4. The authors write that greenspace "benefits" mental health. Is that a causal claim? What would you need to support it?
+
+**Exit ticket:** your interpretation for question 1, and your answer to question 4.

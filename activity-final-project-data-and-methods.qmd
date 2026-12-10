@@ -1,0 +1,7 @@
+---
+title: "Final Project Work Day: Data and Methods"
+---
+
+Choose your two cities and your primary city with your partner before class, using the city groups in the final project guidelines. In class, load the project data in R, filter it to your two cities, make the descriptive statistics table and the ICE map for each city, and run Moran's I and LISA for ICE.
+
+**Exit ticket:** your two cities with the primary city marked, the mean ICE and Moran's I for each city, and one sentence describing each city's LISA map.

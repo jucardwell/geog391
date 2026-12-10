@@ -1,0 +1,7 @@
+---
+title: "Test 2 Prep"
+---
+
+With a partner, work the Practice Questions in the [Test 2 study guide](tests.qmd#test-2). Write your answers by hand, without code or notes, the way you will on the test. We go over the answers together in the last ten minutes.
+
+**Exit ticket:** your full answer to the practice question I name at the start of class, and one topic from the study guide that you still need to review.

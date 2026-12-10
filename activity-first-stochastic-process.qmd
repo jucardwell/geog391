@@ -1,0 +1,16 @@
+---
+title: "Geographer's First Stochastic Process"
+---
+
+A stochastic process has both structure and randomness. Even when we know some of what drives a pattern, many interacting factors, unmeasured influences and chance events make individual outcomes unpredictable. With a partner, answer these two questions for each map below.
+
+1. What creates structure in the pattern? Think about physical geography, infrastructure, environmental conditions, policy and human activity.
+2. What makes the process partly random or unpredictable? Think about changing conditions, interacting variables, incomplete information, human behavior and chance.
+
+The maps:
+
+- Traffic congestion in the Triangle right now, from the traffic layer in [Google Maps](https://www.google.com/maps).
+- Active wildfires in North Carolina, from the [NIFC current wildfire map](https://www.nifc.gov/fire-information/maps).
+- Crime incidents in Chapel Hill last month, from the Town of Chapel Hill's [Police Incident Reports Written](https://catalog.data.gov/dataset/police-incident-reports-written) dataset.
+
+**Exit ticket:** for each map, one source of structure and one source of randomness.

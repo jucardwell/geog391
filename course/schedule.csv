@@ -1,7 +1,7 @@
 n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,due,note
 1,2027-01-06,,1,1,Intro,concept,Getting started in R and RStudio,Working in R and RStudio tutorial,,basic_R,,,
 2,2027-01-08,,1,1,Intro,concept,AI in this course,Facilitated discussion on AI,text:Read the Course AI Policy and its instruction template on Course Information,,,,
-3,2027-01-11,,2,1,C1,concept,The Quantitative Revolution and early laws,Discussion of Kwan and Schwanen (2009),quantitative-revolution;link:Kwan and Schwanen (2009) Quantitative Revolution 2|https://doi.org/10.1080/00330120902931903;text:As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Next to each one, write a short note on why you marked it or a question it raises. Bring your marked copy (paper or digital) to class.,,,,
+3,2027-01-11,,2,1,C1,concept,The Quantitative Revolution and early laws,Discussion of Kwan and Schwanen (2009),"quantitative-revolution;link:Kwan and Schwanen (2009) Quantitative Revolution 2|https://doi.org/10.1080/00330120902931903;text:As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Next to each one, write a short note on why you marked it or a question it raises. Bring your marked copy (paper or digital) to class.",,,,
 4,2027-01-13,,2,1,C1,concept,Spatial is special,Geographer's First Spatial Pattern,introduction-to-space#Spatial is Special,,,,
 5,2027-01-15,,2,1,C2,concept,Data and spatial data,Spatial Data Exploration,"introduction-to-space#data sources, categories, vector and raster",,,HW 1,
 ,2027-01-18,,3,1,,off,No class: MLK,,,,,,
@@ -45,4 +45,4 @@ n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,d
 38,2027-04-21,,16,4,Project,concept,Final project work day: analysis,"Pairs run the models, check-ins",,,,,
 39,2027-04-23,,16,4,Project,concept,Final project work day: presentation draft,"Pairs draft the presentation, peer feedback",,,,,
 40,2027-04-26,,17,4,Project,concept,Final project presentations,Pairs present (5 minutes each),,,,Final project,
-,,,,,Final,final,Final exam (cumulative test),Closed book. Its grade replaces one test grade.,,,,,
+,2027-05-01,,17,,Final,final,Final exam (cumulative test),"8:00 to 11:00 AM. Closed book. Its grade replaces one test grade.",,,,,

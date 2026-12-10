@@ -1,0 +1,15 @@
+---
+title: "Facilitated Discussion on AI"
+---
+
+Read the [Course AI Policy](course_information.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.
+
+1. In groups of three or four, discuss these questions for ten minutes.
+    - How do you use AI tools for coursework now, and what have they been good or bad at?
+    - What can go wrong when you run R code that you cannot explain line by line?
+    - Why might a course ask you to use only the methods and commands from class, even when AI could suggest others?
+    - What does an AI tool not know about your data, your study area or the question you are asking?
+2. Each group shares one answer with the class, and we discuss it together.
+3. We look at the instruction template and talk through how each of its rules changes what an AI tool gives you.
+
+**Exit ticket:** one way you plan to use AI in this course, one risk of using code you did not write, and one question you still have about AI in this course.
