@@ -83,8 +83,10 @@ By the end of the course, students will:
 - Conduct and interpret one-sample and two-sample t-tests and Chi-square tests
 - Differentiate statistical significance from substantive importance, and association from causation
 
-**Concept 7: Patterns in Events**
+**Concept 7: Patterns in Flows and Events**
 
+- Explain distance decay and the gravity model of spatial interaction
+- Estimate a distance decay parameter from observed flows and compare it across types of interaction
 - Distinguish random, clustered, and dispersed event patterns
 - Compute and interpret nearest-neighbor and density-based methods to assess complete spatial randomness (CSR) and determine statistical significance
 - Create point maps and kernel density surfaces of event patterns

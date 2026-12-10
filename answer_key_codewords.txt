@@ -14,3 +14,4 @@ regression: isobar
 continuous_surfaces: esker
 gwr: fjord
 clustering: meander
+spatial_interaction: drumlin

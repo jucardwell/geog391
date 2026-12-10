@@ -95,24 +95,6 @@ The Town of Chapel Hill wants to estimate two things about its households: the a
 
 **Exit ticket:** your design and why, the three sample sizes, and the source of bias with your fix.
 
-## Friday, February 19: Natural Samples and the Limits of Inference {#feb-19}
-
-Before class, read one of these two articles. Mark at least four passages where the authors use a statistical test, make a claim about cause, or choose a spatial unit.
-
-- Li et al. (2021), Modeling the Relationships Between Historical Redlining, Urban Heat, and Heat-Related Emergency Department Visits.
-- Wilson et al. (2012), The Spatial Distribution of Leaking Underground Storage Tanks in Charleston, South Carolina.
-
-Both studies analyze every unit they could observe rather than a random sample. These are natural samples.
-
-1. Pair up with someone who read the other article. Take five minutes each to explain your article's question, data, spatial unit and main result.
-2. Together, answer these questions for both articles.
-    - What is the population, and why do the authors still use inferential statistics?
-    - Does the evidence support a causal claim, or only an association? What would it take to support a causal claim?
-    - Name one confounding variable the authors did or did not account for.
-    - How might a different spatial unit change the result?
-
-**Exit ticket:** for each article, the main association in one sentence, whether it supports a causal claim and why, and one confounder.
-
 ## Monday, February 22: Hypothesize the Process {#feb-22}
 
 First-order structure comes from the intensity of a process varying across space, because of external drivers like the environment, policy or infrastructure. Second-order structure comes from the events interacting with each other, through attraction or repulsion. With a partner, answer these questions for each map below.

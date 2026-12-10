@@ -26,6 +26,7 @@ READ = [(r"^(?:NEW )?Quantitative Revolution \+ Kwan$", "quantitative-revolution
         (r"^Probability: (.*)$", r"probability#\1"),
         (r"^PPA: (.*)$", r"point-pattern-analysis#\1"),
         (r"^Spatial Modeling: (.*)$", r"spatial-modeling#\1"),
+        (r"^Spatial Interaction$", "spatial-interaction"),
         (r"^One of the two articles$", "link:Li et al. (2021) Redlining and urban heat|https://doi.org/10.1177/23998083211039854;link:Wilson et al. (2012) Underground storage tanks in Charleston|https://doi.org/10.1089/env.2012.0011"),
         (r"^MLU-Explain Linear Regression.*$", "link:MLU-Explain: Linear Regression|https://mlu-explain.github.io/linear-regression/"),
         (r"^(?:NEW )?Beyond One Model, (.*)$", r"beyond-one-model#\1"),

@@ -711,6 +711,62 @@ chi_test
 chi_test$expected
 ```
 
+## Spatial Interaction
+
+### Distances Between Origins and Destinations
+
+```{r, eval=F}
+#x and y coordinates of each place (POINTS must be projected, units in meters)
+place_xy <- tibble(ID = POINTS$ID_COLUMN,
+                   x = st_coordinates(POINTS)[, 1],
+                   y = st_coordinates(POINTS)[, 2])
+
+#drop flows from a place to itself, then add straight-line distance in km
+FLOWS <- FLOWS |>
+  filter(ORIGIN_ID != DEST_ID) |>
+  left_join(place_xy, by = c("ORIGIN_ID" = "ID")) |>
+  rename(x_o = x, y_o = y) |>
+  left_join(place_xy, by = c("DEST_ID" = "ID")) |>
+  rename(x_d = x, y_d = y) |>
+  mutate(dist_km = sqrt((x_o - x_d)^2 + (y_o - y_d)^2) / 1000)
+```
+
+### Gravity Model
+
+```{r, eval=F}
+#distance decay plot on log scales
+ggplot(FLOWS, aes(x = dist_km, y = FLOW)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_x_log10() +
+  scale_y_log10()
+
+#power function: the coefficient on log(dist_km) is -beta
+gravity <- lm(log(FLOW) ~ log(ORIGIN_POP) + log(DEST_POP) + log(dist_km), data = FLOWS)
+round(coef(gravity), 3)
+summary(gravity)$r.squared
+
+#exponential function: the coefficient on dist_km is -beta per km
+gravity_exp <- lm(log(FLOW) ~ log(ORIGIN_POP) + log(DEST_POP) + dist_km, data = FLOWS)
+```
+
+### Desire Lines (Flow Map)
+
+```{r, eval=F}
+#one straight line per flow, for the 25 largest flows
+top_flows <- FLOWS |>
+  slice_max(FLOW, n = 25) |>
+  mutate(geometry = st_sfc(pmap(list(x_o, y_o, x_d, y_d),
+                                function(x1, y1, x2, y2) st_linestring(matrix(c(x1, x2, y1, y2), ncol = 2))),
+                           crs = CRS_OF_POINTS)) |>
+  st_as_sf()
+
+tm_shape(POLYGONS) +
+  tm_polygons(fill = "grey95") +
+  tm_shape(top_flows) +
+  tm_lines(lwd = "FLOW", lwd.scale = tm_scale_continuous(values.scale = 6))
+```
+
 ## Point Pattern Analysis
 
 ### Making a Point Pattern

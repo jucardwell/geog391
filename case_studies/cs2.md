@@ -4,7 +4,7 @@
 
 - In class on Wednesday, March 3.
 - Closed book and handwritten. You will not write any code.
-- Eight questions, each worth 2 points.
+- Nine questions, each worth 2 points.
 - Most questions give you R output, graphs or maps from a dataset you have not seen before and ask you to interpret them.
 
 ### You Should Be Able To
@@ -17,6 +17,7 @@
 6. Explain complete spatial randomness and the difference between first-order and second-order structure, and propose a process for each ([Point Pattern Analysis reading](reading-point-pattern-analysis.qmd), [Point Pattern Analysis tutorial](ppa.qmd)).
 7. Interpret a quadrat test and a kernel density map, and explain how the bandwidth changes a kernel density map.
 8. Interpret an average nearest neighbor result and a K or L-function with a simulation envelope, and explain why comparing against an inhomogeneous Poisson process separates first-order from second-order structure.
+9. Interpret a distance decay plot and a calibrated gravity model: read β from the coefficient on log distance, say what doubling the distance does to a flow, and explain what distance stands in for ([Spatial Interaction reading](reading-spatial-interaction.qmd), [Spatial Interaction tutorial](spatial_interaction.qmd)).
 
 ### How to Read the Output
 
@@ -62,6 +63,15 @@
 - CSR as the null asks, "Is this pattern different from random?" First-order variation alone will make the answer "clustered."
 - An inhomogeneous Poisson process from a kernel density as the null asks, "Is there clustering beyond what the uneven intensity explains?" That isolates second-order structure. In R these are `Kinhom()` and `Linhom()`.
 
+**Distance decay and the gravity model**
+
+- A distance decay plot puts flow against distance, usually with both axes on log scales. A power-function decay looks like a straight line sloping down.
+- In `lm(log(flow) ~ log(pop_origin) + log(pop_dest) + log(dist_km))`, the coefficient on `log(dist_km)` is −β. A larger β means flows fall off more steeply with distance.
+- Doubling the distance multiplies the flow by 2^−β. With β = 2, the flow is one quarter as large.
+- With `dist_km` instead of `log(dist_km)` (an exponential function), the coefficient is −β per km, and 100 more km multiplies the flow by e^(−100β).
+- R² is the share of the variation in the logged flows that the model accounts for. Use it to compare a power and an exponential function on the same flows.
+- The model shows an association. Distance stands in for travel time, cost, information and social ties, and pairs far off the line point to processes the model leaves out.
+
 ### Practice Questions
 
 1. You are studying the percent decrease in workplace mobility during COVID-19 across counties in the Carolinas, and you think rural counties had smaller decreases. State the null and alternative hypotheses, choose a test, and name one assumption to check.
@@ -85,3 +95,4 @@
 6. A kernel density map of coffee shops in Durham is made with a bandwidth of 200 m and again with 5 km. Describe how the two maps would differ and which is better for comparing neighborhoods.
 7. Suppose the ANN for those cell towers is 1.31 times the value expected under CSR (p = 0.002). Describe the second-order structure and propose a process.
 8. An L-function compared against CSR is above the envelope from 0 to 10 km. Compared against an inhomogeneous Poisson process from a kernel density surface, it is inside the envelope everywhere. Explain what the two results together tell you about first-order and second-order structure.
+9. A gravity model of migration into Wake County gives a coefficient of −0.9 on log(dist_km). Interpret β, say what doubling the distance does to the number of migrants, and explain why β for migration is usually smaller than β for commuting.
