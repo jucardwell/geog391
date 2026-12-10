@@ -1,14 +1,92 @@
 name: Draft changed
 
 # Runs on every push to the draft branch (including PRs merged into draft).
-# Its only job is to wake "Publish course site", which rebuilds the private
-# draft preview. The live site is still built from main.
+# 1. Renders the draft site and saves the rendered files on the
+#    `draft-site` branch. A Claude thread publishes that branch as Julia's
+#    private "GEOG391 draft site" artifact (see CONTRIBUTING.md).
+# 2. Finishing also wakes "Publish course site" on main. The live site is
+#    still built only from main.
 on:
   push:
     branches: [draft]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: draft-site
+  cancel-in-progress: true
 
 jobs:
-  notify:
+  render:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Draft branch changed at ${{ github.sha }}; the preview rebuilds next."
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install system libraries for spatial R packages
+        run: sudo apt-get update && sudo apt-get install -y libudunits2-dev libgdal-dev libgeos-dev libproj-dev libglpk-dev
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::sf
+            any::tmap
+            any::spdep
+            any::spatialreg
+            any::GWmodel
+            any::sfdep
+            any::terra
+            any::stars
+            any::sp
+            any::gstat
+            any::tigris
+            any::spatstat
+            any::gt
+            any::e1071
+            any::maptiles
+            any::car
+            any::knitr
+            any::rmarkdown
+
+      - name: Install INLA
+        run: Rscript -e 'install.packages("INLA", repos = c(getOption("repos"), INLA = "https://inla.r-inla-download.org/R/stable"), dep = TRUE)'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages for the answer-key lock
+        run: pip install cryptography beautifulsoup4
+
+      - name: Install LibreOffice for slide PDFs
+        run: sudo apt-get install -y libreoffice-impress
+
+      - name: Render draft site
+        env:
+          GEOG391_KEY_CODEWORDS: ${{ secrets.GEOG391_KEY_CODEWORDS }}
+        run: |
+          if ls slides/*.pptx >/dev/null 2>&1; then
+            soffice --headless --convert-to pdf --outdir slides slides/*.pptx
+          fi
+          python scripts/build_course.py
+          quarto render
+
+      - name: Save rendered files on the draft-site branch
+        run: |
+          python scripts/mark_preview.py _site "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          echo "${{ github.sha }}" > _site/DRAFT_SOURCE_SHA.txt
+          cd _site
+          git init -q -b draft-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898388+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Rendered draft site from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" draft-site
