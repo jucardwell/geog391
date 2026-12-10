@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Final Project: Segregation in Two Formerly Redlined Cities – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#scenario" href="#scenario" id="toc-scenario">Scenario</a></li>
+<li><a class="nav-link" data-scroll-target="#objective" href="#objective" id="toc-objective">Objective</a></li>
+<li><a class="nav-link" data-scroll-target="#data" href="#data" id="toc-data">Data</a></li>
+<li><a class="nav-link" data-scroll-target="#tasks" href="#tasks" id="toc-tasks">Tasks</a></li>
+<li><a class="nav-link" data-scroll-target="#report" href="#report" id="toc-report">Report</a></li>
+<li><a class="nav-link" data-scroll-target="#presentation" href="#presentation" id="toc-presentation">Presentation</a></li>
+<li><a class="nav-link" data-scroll-target="#rubric-20-points" href="#rubric-20-points" id="toc-rubric-20-points">Rubric (20 Points)</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">This Week</a>
+<a href="course_information.html">Course Information</a>
+<a href="schedule.html">Schedule</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Final Project: Segregation in Two Formerly Redlined Cities</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<section class="level2" id="scenario">
+<h2 class="anchored" data-anchor-id="scenario">Scenario</h2>
+<p>A team of urban planners and policy analysts is interested in understanding how patterns of social segregation vary across U.S. cities. They are particularly interested in how the combination of historical processes, such as redlining, and contemporary urban spatial processes, such as housing markets and neighborhood development, shape these patterns of segregation.</p>
+<p>Thankfully, they know a well-trained (thanks Dr. Cardwell!) pair of quantitative geographers at UNC Chapel Hill who are up for the task. They have asked you and your partner to conduct a comparative spatial analysis of two formerly redlined U.S. metropolitan cities to better understand similarities and differences in patterns of social segregation and the processes that shape them.</p>
+</section>
+<section class="level2" id="objective">
+<h2 class="anchored" data-anchor-id="objective">Objective</h2>
+<p>Develop a well-structured analytical report that describes and visualizes spatial patterns of social segregation across two meaningfully different formerly redlined U.S. cities, evaluates how historical and contemporary spatial processes contribute to these patterns using regression analysis, and compares results across cities by interpreting differences in relationships and spatial structure in the context of each city.</p>
+</section>
+<section class="level2" id="data">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>All required data can be read into R using the following code:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1hxz7coJASXKz-yGC1Z7yVQPsqf8mIBzE"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level2" id="tasks">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section class="level3" id="select-cities">
+<h3 class="anchored" data-anchor-id="select-cities">Select Cities</h3>
+<p>To begin, you and your partner choose two formerly redlined cities to analyze. To make sure the cities are meaningfully different, you cannot choose two cities from the same group.</p>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Group 1: Large Coastal / High-Density</th>
+<th style="text-align: center;">Group 2: Large Sunbelt / Fast-Growing</th>
+<th style="text-align: center;">Group 3: Legacy Industrial</th>
+<th style="text-align: center;">Group 4: Mid-Sized / Smaller Metros</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">San Diego-Carlsbad, CA</td>
+<td style="text-align: center;">Denver-Aurora-Lakewood, CO</td>
+<td style="text-align: center;">Chicago-Naperville-Elgin, IL-I</td>
+<td style="text-align: center;">Indianapolis-Carmel-Anderson,</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Los Angeles-Long Beach, CA</td>
+<td style="text-align: center;">Miami-Fort Lauderdale-West Pal</td>
+<td style="text-align: center;">St. Louis, MO-IL</td>
+<td style="text-align: center;">Omaha-Council Bluffs, NE-IA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">San Francisco-Oakland-Hayward</td>
+<td style="text-align: center;">Tampa-St. Petersburg-Clearwate</td>
+<td style="text-align: center;">Detroit-Warren-Dearborn, MI</td>
+<td style="text-align: center;">Kansas City, MO-KS</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Boston-Cambridge-Newton, MA-NH</td>
+<td style="text-align: center;">Atlanta-Sandy Springs-Roswell</td>
+<td style="text-align: center;">Cleveland-Elyria, OH</td>
+<td style="text-align: center;">Louisville/Jefferson County, K</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">New York-Newark-Jersey City, N</td>
+<td style="text-align: center;">Dallas-Fort Worth-Arlington, T</td>
+<td style="text-align: center;">Buffalo-Cheektowaga-Niagara Fa</td>
+<td style="text-align: center;">New Orleans-Metairie, LA</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Seattle-Tacoma-Bellevue, WA</td>
+<td style="text-align: center;">Houston-The Woodlands-Sugar La</td>
+<td style="text-align: center;">Rochester, NY</td>
+<td style="text-align: center;">Baltimore-Columbia-Towson, MD</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">San Antonio-New Braunfels, TX</td>
+<td style="text-align: center;">Pittsburgh, PA</td>
+<td style="text-align: center;">Minneapolis-St. Paul-Bloomingt</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Virginia Beach-Norfolk-Newport</td>
+<td style="text-align: center;">Milwaukee-Waukesha-West Allis,</td>
+<td style="text-align: center;">Philadelphia-Camden-Wilmington</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Albany-Schenectady-Troy, NY</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Akron, OH</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Toledo, OH</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Columbus, OH</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Portland-Vancouver-Hillsboro,</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Providence-Warwick, RI-MA</td>
+</tr>
+</tbody>
+</table></div>
+<p>The names in the table match the <code>METRO_NAME</code> column exactly, including the ones that are cut off. Create two separate R objects for your two cities by filtering the larger dataset like:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a>boston <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> <span class="fu">filter</span>(METRO_NAME <span class="sc">==</span> <span class="st">"Boston-Cambridge-Newton, MA-NH"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="describe-and-visualize-social-segregation">
+<h3 class="anchored" data-anchor-id="describe-and-visualize-social-segregation">Describe and Visualize Social Segregation</h3>
+<p>Social segregation is the geographic separation of populations by various sociodemographic characteristics, including racial and ethnic identity and economic characteristics. High social segregation often results in unequal distribution of resources and representation, as well as persistent segregation over time. For your analysis, you will use a metric called the <a href="https://www.cdph.ca.gov/Programs/OHE/CDPH%20Document%20Library/Index_of_Concentration_at_the_Extremes_Data_and_Methods_Narrative_ADA.pdf">Index of Concentration at the Extremes</a> (ICE) to describe and visualize social segregation in your two cities. The ICE measures the degree to which the population in a given area is concentrated at the extremes of selected segregatory characteristics (race, ethnicity, and income). The index ranges from -1 to 1 where 1 indicates all high-income, non-Hispanic white households and -1 indicates all low-income, people of color households.</p>
+<p>For each of your two cities, you should:</p>
+<ul>
+<li>Create and interpret a descriptive statistics table of ICE across the city.</li>
+<li>Create a well-designed map of ICE across the city and describe the pattern. You should incorporate background research on the city into your interpretation. <strong>Any research should be cited in a consistent citation style.</strong></li>
+<li>Diagnose and interpret global spatial structure and local spatial structure using Moran’s I and LISA indicators. Map your LISA results.</li>
+<li>Identify hot spots and cold spots of ICE using the Getis-Ord Gi* statistic and map them. Compare your Gi* map with your LISA map: where do the two methods agree, where do they differ, and why?</li>
+</ul>
+</section>
+<section class="level3" id="hypothesize-on-spatial-processes">
+<h3 class="anchored" data-anchor-id="hypothesize-on-spatial-processes">Hypothesize on Spatial Processes</h3>
+<p>Like any spatial pattern, social segregation is shaped by a combination of spatial and non-spatial processes that unfold over time. Because cities develop through distinct historical and economic trajectories, these processes often operate differently across places. In particular, spatial relationships are highly nonstationary, meaning that the strength and nature of these processes may vary between your two selected cities. At the same time, some drivers of segregation are well-established and tend to exhibit broadly consistent associations with segregation across cities. However, while these relationships are generally present, their strength can differ substantially depending on local context.</p>
+<section class="level4" id="known-processes">
+<h4 class="anchored" data-anchor-id="known-processes">Known Processes</h4>
+<p>For this analysis, you will evaluate two processes that are known to influence social segregation:</p>
+<ul>
+<li><strong>Redlining (historical process):</strong> Historical housing policies and development patterns have been shown to contribute to present day social segregation. One example is the 1930s practice of <a href="https://dsl.richmond.edu/panorama/redlining/introduction">redlining</a>, which graded neighborhoods as A (most favorable) to D (least favorable). The least favorable neighborhoods were predominantly areas where Black residents lived. Over time, neighborhoods with higher grades saw continued investment, whereas formerly redlined areas were neglected, which has resulted in a strong present day association with social segregation. We will use a metric created by <a href="https://www.openicpsr.org/openicpsr/project/141121/version/V3/view">University of Michigan researchers</a> that assigns a continuous value from 1 to 4 based on the summed proportion of HOLC residential security grades multiplied by a weighting factor based on area within each census tract. A value closer to 1 means that most or all of that census tract was graded as A, whereas a value closer to 4 means that most or all of that census tract was graded as D.</li>
+<li><strong>Housing markets (contemporary process):</strong> High concentrations of high-value or low-value homes are associated with the spatial sorting of populations based on income and wealth. These dynamics reinforce patterns of inequality and contribute to the clustering of advantage and disadvantage across space. We will use median home value at the census tract level as a measure of housing market structure.</li>
+</ul>
+</section>
+<section class="level4" id="additional-process">
+<h4 class="anchored" data-anchor-id="additional-process">Additional Process</h4>
+<p>You must also generate and justify a hypothesis about one of the following processes:</p>
+<ul>
+<li><strong>Neighborhood Environmental Conditions</strong>, measured by a composite index constructed from measures of air pollution and proximity to infrastructure, including ozone exceedance days, particulate matter exceedance days, diesel particulate matter concentration, air toxics cancer risk, and proximity to railways and airports</li>
+<li><strong>Urban Accessibility (Walkability)</strong>, measured by the National Walkability Index</li>
+</ul>
+<p>You should choose the process that you expect to have the strongest and most meaningful relationship with segregation in your primary city based on background research.</p>
+</section>
+<section class="level4" id="developing-your-hypotheses">
+<h4 class="anchored" data-anchor-id="developing-your-hypotheses">Developing Your Hypotheses</h4>
+<p>Start by selecting a primary city (from your selected two) and supplementing your earlier background research by identifying and summarizing at least 2–3 credible sources (e.g., academic articles, planning reports, or reputable data sources) that describe patterns of segregation, housing, or inequality in your city.</p>
+<p>Based on this research, describe whether you expect the relationships between redlining and ICE and home value and ICE to be relatively stronger or weaker in your primary city, and explain why. Note that I am not asking you to hypothesize <em>whether</em> redlining and housing markets are related to segregation, or the direction of the relationship. We know that they are.</p>
+<p>For your selected additional process, describe:</p>
+<ul>
+<li>the expected direction of the relationship with ICE (positive or negative)</li>
+<li>the expected strength of the relationship (strong, moderate, or weak)</li>
+<li>why this process is likely to be important in your primary city, based on your research</li>
+</ul>
+</section>
+</section>
+<section class="level3" id="model-spatial-processes">
+<h3 class="anchored" data-anchor-id="model-spatial-processes">Model Spatial Processes</h3>
+<p>Now that you have selected your spatial processes, these will serve as the predictor variables in a model of social segregation. For each city, you will model ICE as a function of redlining, housing markets, and your selected third process.</p>
+<p>Starting with your primary city, you will run an OLS regression with ICE as the outcome variable and redlining, median home value, and your selected variable as predictors. Standardize your predictor variables (redlining, median home value, and your selected variable) within each city before running your regression. This ensures that each coefficient represents the change in ICE associated with a one standard deviation increase in that variable within the city (i.e., a value of 1 corresponds to one standard deviation above the city mean). This allows you to directly compare coefficients, where larger values (in absolute terms) indicate stronger relationships with segregation. You should use this code:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a>standardized_boston <span class="ot">&lt;-</span> boston <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>    <span class="at">redlining_z =</span> <span class="fu">scale</span>(redlining),</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>    <span class="at">home_value_z =</span> <span class="fu">scale</span>(median_home_value),</span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>    <span class="at">var3_z =</span> <span class="fu">scale</span>(var3)</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a>  )</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<p>Interpret the results by focusing on:</p>
+<ul>
+<li>The direction and relative strength of each coefficient</li>
+<li>Which processes appear to be most influential</li>
+<li>Whether your results align with your hypotheses</li>
+</ul>
+<p>Next, assess the spatial structure of the residuals by calculating Moran’s I. If the residuals exhibit spatial autocorrelation, this suggests that additional spatial structure is not captured by your model. If needed, run a spatial error model and compare the results to your OLS model. Interpret whether accounting for spatial structure changes your conclusions about the relationships between variables.</p>
+<p>Repeat this process for your second city using the same model specification. Finally, compare your results across the two cities. This is the most important part of your analysis. Focus on differences in:</p>
+<ul>
+<li>The strength and direction of relationships</li>
+<li>Which variables are most influential</li>
+<li>The presence or absence of spatial autocorrelation</li>
+</ul>
+<p>Relate these differences back to your earlier research and interpretation of each city. Use this comparison to explain how and why these processes may operate differently across space, and how this demonstrates spatial nonstationarity.</p>
+</section>
+<section class="level3" id="local-relationships-with-gwr">
+<h3 class="anchored" data-anchor-id="local-relationships-with-gwr">Local Relationships With GWR</h3>
+<p>Fit a geographically weighted regression for your primary city with the same outcome and standardized predictors. Report the bandwidth, map the local coefficients and mark where they are significant, and compare the GWR with your OLS model using AICc. Explain what the local coefficients show about how relationships vary within the city, and use this in your comparison of the two cities.</p>
+</section>
+</section>
+<section class="level2" id="report">
+<h2 class="anchored" data-anchor-id="report">Report</h2>
+<p>Your report should be a well-designed .Rmd (and knitted .html) that clearly communicates your analytical process and findings. The report should follow the structure of the assignment and include all required tables, maps, and model outputs. Each section of your report should include:</p>
+<ul>
+<li>A clear explanation of what you did</li>
+<li>A concise interpretation of what the results show</li>
+<li>A discussion of what the results mean in the context of your cities</li>
+</ul>
+<p>Your report should integrate your background research throughout. Rather than presenting research as a separate section, you should use it to:</p>
+<ul>
+<li>Support your hypotheses</li>
+<li>Help explain observed spatial patterns</li>
+<li>Interpret differences between your two cities</li>
+</ul>
+<p>Your final section should clearly compare your two cities and explain how and why the relationships you observed differ. This comparison should connect your statistical results to the historical and contemporary context of each city.</p>
+</section>
+<section class="level2" id="presentation">
+<h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
+<p>On the last day of class, you and your partner give a 5-minute presentation that succinctly presents results in a meaningful way. The presentation should be developed around key takeaways and interpretation, not a walk-through of the report.</p>
+</section>
+<section class="level2" id="rubric-20-points">
+<h2 class="anchored" data-anchor-id="rubric-20-points">Rubric (20 Points)</h2>
+<div aria-label="Table 2" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Points</th>
+<th>Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Segregation patterns</td>
+<td>4</td>
+<td>Descriptive statistics table of ICE for each city (1); well-designed ICE map for each city, interpreted with cited background research (1); correctly runs and interprets Moran’s I, LISA and Gi* for each city, with LISA and Gi* maps and a comparison of the two (2)</td>
+</tr>
+<tr class="even">
+<td>Hypotheses</td>
+<td>3</td>
+<td>Chooses a primary city and summarizes 2–3 credible sources (1); hypothesizes the relative strength of redlining and home value in the primary city (1); hypothesizes the direction, strength and importance of the additional process, with justification (1)</td>
+</tr>
+<tr class="odd">
+<td>Models</td>
+<td>5</td>
+<td>Correctly standardizes predictors, runs OLS for both cities and interprets the coefficients against the hypotheses (2); correctly tests the residuals with Moran’s I and, where needed, runs and interprets a spatial error model (1); correctly fits and interprets a GWR for the primary city, with local coefficient maps and an AICc comparison with OLS (2)</td>
+</tr>
+<tr class="even">
+<td>Comparison</td>
+<td>4</td>
+<td>Compares the strength and direction of relationships, the most influential variables and spatial autocorrelation across the two cities (2); explains the differences with each city’s history and context and connects them to spatial nonstationarity (2)</td>
+</tr>
+<tr class="odd">
+<td>Report</td>
+<td>2</td>
+<td>Polished, well-organized knitted .html that follows the assignment structure, integrates research throughout and cites sources consistently</td>
+</tr>
+<tr class="even">
+<td>Presentation</td>
+<td>2</td>
+<td>Five minutes, built around key takeaways rather than a walk-through, with both partners presenting</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

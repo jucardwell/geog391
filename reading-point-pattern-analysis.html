@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Point Pattern Analysis – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#the-poisson-distribution-and-complete-spatial-randomness-csr" id="toc-the-poisson-distribution-and-complete-spatial-randomness-csr" class="nav-link" data-scroll-target="#the-poisson-distribution-and-complete-spatial-randomness-csr">The Poisson Distribution and Complete Spatial Randomness (CSR)</a></li>
+  <li><a href="#a-minimal-workflow-for-diagnosing-structure-in-point-pattern-data" id="toc-a-minimal-workflow-for-diagnosing-structure-in-point-pattern-data" class="nav-link" data-scroll-target="#a-minimal-workflow-for-diagnosing-structure-in-point-pattern-data">A Minimal Workflow for Diagnosing Structure in Point Pattern Data</a></li>
+  <li><a href="#scale-and-the-study-window" id="toc-scale-and-the-study-window" class="nav-link" data-scroll-target="#scale-and-the-study-window">Scale and the Study Window</a></li>
+  <li><a href="#reading-quiz" id="toc-reading-quiz" class="nav-link" data-scroll-target="#reading-quiz">Reading Quiz</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav class="course-nav" aria-label="Course">
+  <a href="index.html">This Week</a>
+  <a href="course_information.html">Course Information</a>
+  <a href="schedule.html">Schedule</a>
+  <a href="activities.html">In-Class Activities</a>
+  <a href="tutorials.html">Tutorials</a>
+  <a href="readings.html">Readings</a>
+  <a href="homework.html">Homework</a>
+  <a href="tests.html">Tests</a>
+  <a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Point Pattern Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>A spatial point pattern consists of the locations of discrete events occurring within a defined study region. Events are treated as realizations of an underlying spatial process. Examples include species locations, lightning strikes, crime incidents, and cases of diseases. Point pattern analysis asks whether the observed arrangement of events is consistent with randomness or whether it exhibits structure like clustering or dispersion.</p>
+<p>The three possible spatial patterns are:</p>
+<ul>
+<li><p><strong>Complete Spatial Randomness (CSR):</strong> In this pattern, events occur independently and are equally likely anywhere within the study region. There is no attraction or repulsion, intensity is constant, and variation arises solely from chance.</p></li>
+<li><p><strong>Clustered</strong>: Events occur closer together than expected under CSR. This clustering can occur because of a first-order process which causes intensity variation (i.e.&nbsp;higher intensity in one part of the study region) or a second-order process (due to attraction)</p></li>
+</ul>
+<p><img src="readings/media/point-pattern-analysis/media/image1.png" class="img-fluid" alt="Two square point patterns. On the left, first-order structure: points become denser from left to right along an intensity gradient. On the right, second-order structure: points form many small tight clusters because they attract one another."></p>
+<ul>
+<li><strong>Dispersed</strong> (also called regular): Events are more evenly spaced than expected under CSR. Dispersion primarily arises from second-order processes (repulsion or competition)</li>
+</ul>
+<p>Across all types of spatial data, spatial patterns/structure can exist at two levels—first-order structure and second-order structure. First-order structure describes the spatial pattern resulting from the varying intensity of a process across space. It reflects the “global” external drivers (such as the environment, social policy, or infrastructure) that makes some areas inherently different from the others. Second-order structure describes the spatial pattern resulting from interaction between observations themselves.</p>
+</section>
+<section id="the-poisson-distribution-and-complete-spatial-randomness-csr" class="level2">
+<h2 class="anchored" data-anchor-id="the-poisson-distribution-and-complete-spatial-randomness-csr">The Poisson Distribution and Complete Spatial Randomness (CSR)</h2>
+<p>For analyzing point pattern structure, CSR serves as the baseline null model, representing the absence of spatial interaction or variance in intensity. Random does not mean evenly spaced; apparent clusters or gaps can still arise by chance. CSR is represented mathematically by the homogeneous Poisson point process. CSR is defined by two assumptions:</p>
+<ul>
+<li><p>Uniformity (homogeneity): Events are equally likely to occur anywhere within the study region. The expected event density, or intensity λ, is constant across space.</p></li>
+<li><p>Independence: The location of each event is unaffected by the locations of all other events. Events do not attract or repel each other.</p></li>
+</ul>
+<p>The Poisson distribution is considered the standard for modeling spatial patterns because it is specifically designed for discrete counts of “rare” events distributed over a continuous space. In the context of a spatial point process, the probability of an event occurring at any single location is extremely small (given that there is an infinite set of coordinate locations <span class="math inline">\((x,\ y)\)</span> within the study area) which aligns with the definition of a rare event.</p>
+<p>As noted, a point pattern is homogeneous when intensity is constant across the study region: λ(A)=λ. Real geographic systems often violate this assumption because environmental conditions vary in space. When intensity varies with location, the pattern is inhomogeneous, and the inhomogeneous Poisson process is used. Even with spatially varying intensity, independence between event locations is maintained in an inhomogeneous Poisson process: events respond to the environment but not directly to one another.</p>
+<p>It is important to distinguish between intensity and density, as they are related but conceptually distinct. Density is the observed number of points per unit area. Intensity is the underlying rate or likelihood that a point occurs at a location. Intensity is a property of the process generating the pattern. However, we often estimate intensity using observed data (density).</p>
+<p>If you are using density as an empirical estimate of intensity, you can calculate it as number of points over area:</p>
+<p><span class="math display">\[\widehat{\lambda} = \frac{n}{a}\]</span></p>
+<p>In the formulas below, a homogeneous Poisson process can be modeled by setting intensity to a constant.</p>
+<p><strong>Expected Number of Events</strong></p>
+<blockquote class="blockquote">
+<p><span class="math display">\[\mu(A) = \ \int_{A}^{}{\lambda(x)}dx\]</span></p>
+</blockquote>
+<p><span class="math inline">\(\mu(A)\)</span>: the expected (average) number of events in the region <span class="math inline">\(A\)</span></p>
+<p><span class="math inline">\(A\)</span>: the region we are looking at (area, volume, etc.)</p>
+<p><span class="math inline">\(\lambda(x)\)</span>: intensity at location <span class="math inline">\(x\)</span>, i.e., the rate of occurrence per unit space</p>
+<p><span class="math inline">\(\int_{A}^{}{\ldots dx}\)</span>: sum up the intensity over all points in <span class="math inline">\(A\)</span></p>
+<p>This formula calculates the expected total count of points in a region by integrating the intensity over all locations in A</p>
+<p>For instance, take the example intensity surfaces below. For both, the expected number of events is 40, but one estimates a homogeneous process and one an inhomogeneous process. However, the integral of the intensity is the same over the study area. The window is defined on (0,10) X (0,10), so the intensity values represent expected counts per unit square (i.e.&nbsp;the value corresponds to what would be expected within a 1x1 grid cell). The expected count is defined by summing up the intensity across the entire study region.</p>
+<p><img src="readings/media/point-pattern-analysis/media/image2.png" class="img-fluid" alt="Two intensity surfaces over a 10 by 10 window, both with an expected count of 40 events. The homogeneous surface has the same intensity of 0.4 everywhere. The bullseye surface has high intensity in the center that fades toward the edges."></p>
+<p><strong>Probability Distribution of the Number of Events</strong></p>
+<p><span class="math display">\[P\left( N(A) = n \right) = e^{- \mu(A)}\frac{\mu(A)^{n}}{n!}\]</span></p>
+<p><span class="math inline">\(P(N(A) = n)\)</span>: the probability that exactly <span class="math inline">\(n\)</span> events occur in region <span class="math inline">\(A\)</span></p>
+<p><span class="math inline">\(\mu(A)\)</span>: the expected number of events from Formula 1</p>
+<p><span class="math inline">\(n!\)</span>: factorial of <span class="math inline">\(n\)</span>(1×2×…×n) to account for all the different ways those n events could be arranged</p>
+<p>This formula uses the expected number of events <span class="math inline">\(\mu(A\)</span>) to calculate the exact odds of finding a specific number of points.</p>
+<p>Because the expected total number of events is the same for both intensity fields, the total count over the study window follows the same Poisson distribution in each case.</p>
+<p><img src="readings/media/point-pattern-analysis/media/image3.png" class="img-fluid" alt="Bar chart of the Poisson probability of each possible number of points in the window when the expected count is 40. The probabilities form a bell shape that peaks at 40 and is close to zero below 20 and above 60."></p>
+<p><strong>Location of Events</strong></p>
+<p><span class="math display">\[f(x) = \frac{\lambda(x)}{\mu(A)}\]</span></p>
+<p><span class="math inline">\(f(x)\)</span>: the probability density of an event occurring at location <span class="math inline">\(x\)</span>. It represents the relative likelihood of a single event occurring at that precise coordinate</p>
+<p><span class="math inline">\(\lambda(x)\)</span>: The raw "local intensity" or rate of occurrence per unit space at that point</p>
+<p><span class="math inline">\(\mu(A)\)</span>: The total intensity over the entire study region, as calculated in Formula 1. This value is used here to normalize the probability.</p>
+<p>Important clarification: f(x) is a density, not a probability. The probability of an event occurring at a single, exact point is 0. To obtain an actual probability, you must integrate the density over a region with non-zero area. For instance, for our (0, 10) X (0,10) window, we can assign a probability that at least 1 event occurs in each 1X1 grid:</p>
+<p><img src="readings/media/point-pattern-analysis/media/image4.png" class="img-fluid" alt="Two grids of 1 by 1 cells showing the probability that each cell contains at least one point. In the homogeneous process every cell is 0.33. In the bullseye process the probability is 0.94 near the center and close to 0 near the edges."></p>
+<p>We can then simulate realizations of our process!</p>
+<p><img src="readings/media/point-pattern-analysis/media/image5.png" class="img-fluid" alt="Six simulated point patterns. The three homogeneous simulations, with 48, 30 and 42 points, are spread across the whole window. The three bullseye simulations, with 35, 37 and 42 points, are concentrated in the center."></p>
+</section>
+<section id="a-minimal-workflow-for-diagnosing-structure-in-point-pattern-data" class="level2">
+<h2 class="anchored" data-anchor-id="a-minimal-workflow-for-diagnosing-structure-in-point-pattern-data">A Minimal Workflow for Diagnosing Structure in Point Pattern Data</h2>
+<p>This course emphasizes diagnosing spatial structure rather than formally modeling point processes because model-based inference requires strong assumptions about the underlying data-generating mechanism. Since these mechanisms are typically unknown at the outset, exploratory diagnostic methods are used first to determine whether departures from complete spatial randomness exist and to characterize their spatial scale</p>
+<p>Most point pattern analytical tests (with the exception of quadrat density tests) do not have a formal hypothesis testing framework because many spatial point-pattern statistics do not have tractable variance formulas under CSR, which prevents classical hypothesis testing. As a result, inference in point-pattern analysis is commonly performed using simulation-based methods. In this course, Monte Carlo simulation is used to generate realizations of homogeneous and inhomogeneous Poisson point patterns under CSR, allowing comparison between observed statistics and those expected under spatial randomness.</p>
+<section id="diagnosing-first-order-spatial-structure" class="level3">
+<h3 class="anchored" data-anchor-id="diagnosing-first-order-spatial-structure">Diagnosing First-Order Spatial Structure</h3>
+<p><strong>Step 1: Global Randomness Test</strong></p>
+<p>The quadrat density test allows us to test for CSR at a global level. Quadrat density testing involves dividing the study area into sub-regions (quadrats). For each quadrat, the local density is computed by dividing the number of points by the area of the quadrat. A quadrat test uses a Chi-squared test of CSR using quadrat counts to compare the expected distribution of events on quadrats under the null landscape to the observed distribution. The quadrat test calculates a residual based on the difference between the observed and expected number of events. The independence test is calculated from the residuals (squared sum of the Pearson residuals). The smaller this number is, the more likely that the observed pattern of events is not different from the null landscape (can be interpreted by the p-value). The quadrat test is highly sensitive to the number and size of quadrats, as well as the defined region of analysis.</p>
+<p>In the example below, the window is divided into nine quadrats. Under CSR, each quadrat expects 13.1 events, but the observed counts range from 1 to 27. Each quadrat also shows its residual, (observed − expected) / √expected. The quadrat with 27 events has a residual of 3.8 (many more events than CSR predicts), and the quadrat with 1 event has a residual of −3.3 (many fewer). Counts this uneven produce a large test statistic and a small p-value, which suggests first-order structure.</p>
+<p><img src="readings/media/point-pattern-analysis/media/image6.png" class="img-fluid" alt="A square window containing about 125 points, labeled sample pattern 1."><img src="readings/media/point-pattern-analysis/media/image7.png" class="img-fluid" alt="The same window divided into nine quadrats. Each quadrat shows its observed count, its expected count of 13.1 under complete spatial randomness, and its residual. Observed counts range from 1 to 27 and residuals from -3.3 to 3.8."></p>
+<p>Although the quadrat density test does have a formal hypothesis-testing framework based on the chi-squared distribution, we often also use Monte Carlo simulation to evaluate departures from CSR. The analytical chi-squared test relies on assumptions such as independent Poisson counts and sufficiently large expected frequencies, which are often only approximately satisfied in spatial datasets. In addition, quadrat tests are sensitive to quadrat size, placement, and study-area geometry. Monte Carlo simulation generates realizations of CSR within the observed study window and produces an empirical null distribution for the test statistic, providing a more robust and consistent basis for inference.</p>
+<p><strong>Step 2: Kernel Density Estimation</strong></p>
+<p>KDE is a method for estimating the spatial intensity of a point pattern by using a moving window controlled by a kernel, which is a mathematical function that defines how much influence each point has on the estimated intensity at a location. A kernel is typically defined by selecting a function that declines with increasing distance (i.e.&nbsp;greater weight is given to events that are close to the center of the window). A simple kernel is defined by the normal distribution (Gaussian kernel) where highest influence is at 0 distance. The shape of the Gaussian Kernel depends on the standard deviation, which controls how large the window is, which we call the kernel bandwidth. KDE is often used as an exploratory step to identify trends or hotspots that might suggest covariates that are leading to spatial order at the first-level.</p>
+<p><img src="readings/media/point-pattern-analysis/media/image8.png" class="img-fluid" alt="Kernel density surface of the sample pattern. Intensity is lowest in the upper left and highest in the lower right of the window."></p>
+<p>There is no formal hypothesis testing in KDE. Instead, KDE is often used as an exploratory step to identify trends or hotspots that might suggest covariates that are leading to spatial order at the first-level. Additionally, KDE outputs are often incorporated as inputs in subsequent analyses, such as inhomogeneous point process models, to examine second-order spatial effects while accounting for spatially varying intensity.</p>
+</section>
+<section id="diagnosing-second-order-spatial-structure" class="level3">
+<h3 class="anchored" data-anchor-id="diagnosing-second-order-spatial-structure">Diagnosing Second-Order Spatial Structure</h3>
+<p><strong>Average Nearest Neighbor (ANN)</strong></p>
+<p>The ANN statistic is a distance-based method for summarizing local spatial structure in a point pattern. ANN is focused specifically on the distance of each point to its nearest neighbor. Therefore, ANN is useful for identifying very local clustering.</p>
+<p>The expected nearest neighbor distance under Complete Spatial Randomness (CSR) is defined analytically as:</p>
+<p><span class="math display">\[ANN_{expected} = \frac{1}{2}\sqrt{\frac{A}{n}}
+\]</span></p>
+<p>The ANN ratio is then computed as:</p>
+<p><span class="math display">\[R = \frac{ANN_{observed}}{ANN_{expected}}
+\]</span></p>
+<p>R&lt; 1 indicates clustering</p>
+<p>R around 1 indicates randomness</p>
+<p>R &gt;1 indicates dispersion</p>
+<p>Monte Carlo simulation can be used to empirically calculate p-values. We can simulate many realizations of our null hypothesis (CSR) and compare our observed data to the data generated by our simulated process. If the point pattern exhibits first-order inhomogeneity, we can still simulate patterns under an inhomogeneous null model by using a KDE to approximate intensity across the study region and use that intensity to generate simulated patterns.</p>
+<p>The empirical p-value can be calculated as:</p>
+<p><span class="math display">\[p = 2 \times \min\left( \frac{N_{\text{greater}} + 1}{N + 1},\frac{N + 1 - N_{\text{greater}}}{N + 1} \right)\]</span></p>
+<p><strong>Where</strong> <span class="math inline">\(N_{greater}\)</span> is how many of the simulated values are more extreme (higher or lower) than our observed statistic.</p>
+<p><strong>K-Function</strong></p>
+<p>Ripley’s K-function summarizes the spatial clustering or dispersion of points across different distances. It compares the observed distribution of interpoint distances to what is expected under complete spatial randomness, with values above the theoretical line indicating clustering and values below indicating dispersion. The Homogeneous k-function is defined as:</p>
+<blockquote class="blockquote">
+<p><span class="math display">\[\widehat{K}(d) = \frac{A}{n(n - 1)}\sum_{i = 1}^{n}{\sum_{j \neq i}^{n}{I\left( d_{ij} \leq d \right)}}\]</span></p>
+<p>Where:</p>
+<p><span class="math inline">\(i\)</span>= reference point</p>
+<p><span class="math inline">\(j\)</span>= other points in the dataset (excluding <span class="math inline">\(i\)</span>)</p>
+<p><span class="math inline">\(d\)</span>= distance at which neighbors are counted</p>
+<p><span class="math inline">\(d_{ij}\)</span>= distance between points <span class="math inline">\(i\)</span>and <span class="math inline">\(j\)</span></p>
+<p><span class="math inline">\(I(d_{ij} \leq d)\)</span>= indicator function; 1 if <span class="math inline">\(d_{ij} \leq d\)</span>, 0 otherwise</p>
+<p><span class="math inline">\(\sum_{i = 1}^{n}\sum_{j \neq i}^{n}\)</span>sum over all distinct pairs of points</p>
+<p><span class="math inline">\(n(n - 1)\)</span>= total number of ordered pairs; normalizes the count</p>
+<p><span class="math inline">\(A\)</span>= area of the study region; scales the fraction to area units</p>
+</blockquote>
+<p>This can be interpreted as: for each point, count how many other points lie within distance d, then sum these counts across all points. Normalize by the total number of pairs and multiply by the study area so the result can be compared to what is expected under complete spatial randomness.</p>
+<p>There is an inhomogeneous version of the K-function which can be used when there is first-order structure. The inhomogeneous K-function modifies the pair counts by weighting each point pair by the reciprocal of their estimated densities (which can be estimated by a KDE), which accounts for spatial variation in the point density and allows the detection of clustering or dispersion that is not due to first-order intensity trends.</p>
+<p>The K-function is highly sensitive to edge effects because points near the boundary of the study region have portions of their surrounding neighborhoods lying outside the observation window, causing neighbors to be missed and leading to systematic underestimation of interpoint counts at larger distances. Edge‐correction methods are therefore commonly applied to compensate for the truncated search area and reduce bias in the estimated K-function.</p>
+<p>We can use Monte Carlo simulation to generate envelopes that demonstrate different realizations of CSR to formalize inferential testing. By simulating many realizations of the null model, we can empirically estimate the range of expected values at each distance and determine whether the observed pattern deviates significantly from randomness. The null model does not have to be CSR. When a pattern has first-order structure, a comparison against CSR includes the effect of the uneven intensity, which means that the pattern will look clustered simply because events are more common in some parts of the study area. Instead, we can simulate patterns from an <strong>inhomogeneous Poisson process</strong> whose intensity comes from a kernel density estimate of the observed pattern. These simulated patterns have the same broad first-order variation as the data but no interaction between points. If the observed pattern is still clustered compared to them, there is evidence of second-order structure beyond what the uneven intensity explains. In R, the inhomogeneous versions are <code>Kinhom()</code> and <code>Linhom()</code>.</p>
+<p>Be careful when you interpret this comparison. The inhomogeneous null model depends on the estimated intensity surface, so the result depends partly on choices like the KDE bandwidth. A very small bandwidth, for instance, puts the clusters into the intensity surface itself, which leaves little second-order structure to find.</p>
+<p><strong>L-Function</strong></p>
+<p>The K-function grows quickly with distance, which makes plots of K hard to read. The <strong>L-function</strong> is a rescaled version of K that turns the CSR expectation into a straight line:</p>
+<p><span class="math display">\[\widehat{L}(d) = \sqrt{\frac{\widehat{K}(d)}{\pi}}\]</span></p>
+<p>Under CSR, L(d) is approximately equal to d.&nbsp;It is common to plot L(d) − d, so that the CSR expectation is a flat line at 0. The interpretation is the same as for K, but it is easier to see:</p>
+<ul>
+<li>If L(d) − d is above the simulation envelope, there are more neighbors within distance d than CSR would produce (clustering at that distance)</li>
+<li>If L(d) − d is inside the envelope, the pattern is consistent with CSR at that distance</li>
+<li>If L(d) − d is below the envelope, there are fewer neighbors within distance d than CSR would produce (dispersion at that distance)</li>
+</ul>
+<p>Because the L-function is calculated across a range of distances, it can show that a pattern is clustered at some distances and random or dispersed at others. For example, fire stations might be dispersed at very short distances (two stations are rarely built next to each other) but clustered at a distance of a few miles (because stations are concentrated in towns and cities).</p>
+<p>The figure below shows a made-up pattern of 89 fire stations in a 30 by 30 mile region and its L-function, plotted as L(r) − r with an envelope from 99 simulations of CSR.</p>
+<p><img src="readings/media/point-pattern-analysis/media/image9.png" class="img-fluid" alt="Two panels. On the left, a map of 89 fire stations in a 30 by 30 mile square, grouped into several clusters of about ten stations with a few stations scattered between them. On the right, the L function plotted as L(r) minus r against distance from 0 to 6 miles. A dashed red line at 0 shows the CSR expectation and a gray band shows the range of 99 CSR simulations, about plus or minus 0.3 to 0.5 miles wide. The observed black line drops below the band to about minus 0.7 at distances under about 0.7 miles, then rises above the band by 1 mile, peaks near 1.9 at about 3 miles and stays well above the band out to 6 miles."></p>
+<p>The dashed line at 0 is what we expect under CSR, and the envelope shows how far a random pattern can move away from it by chance, so only the parts of the observed line outside the envelope are evidence against CSR. Reading the plot from left to right, the observed line is below the envelope at distances under about 0.7 miles, which means that stations have fewer neighbors at these distances than CSR would produce. No two stations are within about 0.7 miles of each other, which is dispersion at a very short distance. From about 1 mile to 6 miles, the observed line is above the envelope, so stations have more neighbors than CSR would produce. This is clustering, and it is strongest at about 3 miles, which is roughly the size of the groups of stations on the map.</p>
+<p>In R, <code>envelope(pattern, Lest, nsim = 99, transform = expression(. - r))</code> calculates the L-function with a simulation envelope under CSR and plots it as L(r) − r (R calls the distance r instead of d), and <code>Linhom()</code> is used with an inhomogeneous null model.</p>
+</section>
+</section>
+<section id="scale-and-the-study-window" class="level2">
+<h2 class="anchored" data-anchor-id="scale-and-the-study-window">Scale and the Study Window</h2>
+<p>Every point pattern result depends on two choices made by the analyst, the scale and the study window. The first is <strong>scale</strong>. A quadrat test with a few large quadrats and one with many small quadrats can give different answers for the same pattern, and a kernel density surface changes with the bandwidth. The K and L-functions help with this problem because they look at many distances at once, and the distances where a pattern departs from CSR are often the most useful result, because they suggest the scale at which the process operates.</p>
+<p>The second is the <strong>study window</strong>. The window defines where events could have occurred. If the window is much larger than the area where events can actually happen (for instance, using a whole county as the window for a pattern of events that can only occur in its city), the pattern will look clustered even if events are random within the city. Points near the edge of the window also have fewer possible neighbors, which is why edge corrections are used. The window should be chosen to match the area where the process could actually produce events.</p>
+</section>
+<section id="reading-quiz" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="reading-quiz">Reading Quiz</h2>
+<div class="reading-quiz" data-quiz="point-pattern-analysis">
+
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="course-foot">
+  <span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+  <span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

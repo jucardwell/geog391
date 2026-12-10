@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta name="robots" content="noindex, nofollow">
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Probability in Geography – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#probability-distributions" id="toc-probability-distributions" class="nav-link" data-scroll-target="#probability-distributions">Probability Distributions</a></li>
+  <li><a href="#the-binomial-distribution" id="toc-the-binomial-distribution" class="nav-link" data-scroll-target="#the-binomial-distribution">The Binomial Distribution</a></li>
+  <li><a href="#the-normal-distribution" id="toc-the-normal-distribution" class="nav-link" data-scroll-target="#the-normal-distribution">The Normal Distribution</a></li>
+  <li><a href="#the-poisson-distribution" id="toc-the-poisson-distribution" class="nav-link" data-scroll-target="#the-poisson-distribution">The Poisson Distribution</a></li>
+  <li><a href="#choosing-a-distribution" id="toc-choosing-a-distribution" class="nav-link" data-scroll-target="#choosing-a-distribution">Choosing a Distribution</a></li>
+  <li><a href="#using-probability" id="toc-using-probability" class="nav-link" data-scroll-target="#using-probability">Using Probability</a></li>
+  <li><a href="#a-note-on-natural-samples-in-geography" id="toc-a-note-on-natural-samples-in-geography" class="nav-link" data-scroll-target="#a-note-on-natural-samples-in-geography">A Note on Natural Samples in Geography</a></li>
+  <li><a href="#reading-quiz" id="toc-reading-quiz" class="nav-link" data-scroll-target="#reading-quiz">Reading Quiz</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav class="course-nav" aria-label="Course">
+  <a href="index.html">This Week</a>
+  <a href="course_information.html">Course Information</a>
+  <a href="schedule.html">Schedule</a>
+  <a href="activities.html">In-Class Activities</a>
+  <a href="tutorials.html">Tutorials</a>
+  <a href="readings.html">Readings</a>
+  <a href="homework.html">Homework</a>
+  <a href="tests.html">Tests</a>
+  <a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Probability in Geography</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>All the remaining methods that we are going to use in this course use aspects of probability. At the most basic level, probability is the study of uncertainty and the likelihood that particular events or outcomes will occur. If geographical processes were perfectly predictable, we would have no need for probability. However, pretty much all geographic data and geographic processes have some element of uncertainty.</p>
+<p>In geography, uncertainty emerges from several sources:</p>
+<ul>
+<li><p><strong>Stochasticity (randomness):</strong> Many environmental and social geographical processes are stochastic because they are shaped by numerous interacting factors, some of which are unobservable or inherently random, although the underlying processes are partly understood and can therefore be modelled probabilistically</p></li>
+<li><p><strong>Measurement error:</strong> Data collection methods are imperfect, and this introduces uncertainty</p></li>
+<li><p><strong>Sampling uncertainty:</strong> Geographers often work with samples rather than complete populations which introduces uncertainty</p></li>
+</ul>
+<p>Probability gives us a formal way to quantify uncertainty rather than just acknowledging that it exists, which allows us to make more informed interpretations of geographical data.</p>
+</section>
+<section id="probability-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="probability-distributions">Probability Distributions</h2>
+<p>The foundation of probability analysis is the probability distribution. A probability distribution describes the likelihood of all possible outcomes for a random variable. A random variable is any variable whose outcome involves uncertainty, regardless of the source of that uncertainty.</p>
+<p>Probability distributions can be either empirical or theoretical and either discrete or continuous.</p>
+<p>Empirical probability distributions are constructed directly from observed data. For example, if we have 50 years of recorded summer temperatures in a city, we can estimate the probability distribution of different temperatures based on historical observations. Theoretical probability distributions are mathematically defined models that describe how values are expected to be distributed based on certain assumptions about the underlying process. Unlike empirical distributions, they are not derived directly from observed frequencies, but from probability theory. These distributions are useful because they allow probabilities to be calculated analytically and generalized beyond the observed data.</p>
+<p>Discrete distributions describe variables that take on distinct countable values, for example: the number of traffic accidents at an intersection, the number of floods occurring in a decade, the number of households with internet access. For discrete variables, probabilities can be assigned to exact values. Continuous distributions describe variables measured along a continuum, such as temperature, elevation, distance, amount of rainfall. In continuous distributions, the probability of observing one exact value is effectively 0. Instead, probabilities are calculated over ranges of values.</p>
+<p>To understand how probability distributions work, consider the normal distribution shown below. The normal distribution is one of the most widely used theoretical probability distributions. It is characterized by a bell-shaped curve that is symmetric around its mean, with most observations concentrated near the center and fewer observations appearing farther from the mean. When working with a probability distribution, we are often interested in the probability that an observation falls below or above a specific value. In a normal distribution, this probability is represented by the area under the curve to the left or right of that value. By calculating or summing this area, we obtain the probability that a randomly selected observation is less than the specified value.</p>
+<p><img src="readings/media/probability/media/image1.png" class="img-fluid" alt="A normal probability density curve with a vertical line to the right of the mean. The area under the curve to the left of the line is shaded, showing the probability that a value falls below that point."></p>
+<p>Probability distributions can take many different shapes because different real-world phenomena produce different patterns of outcomes. Some variables tend to cluster symmetrically around an average value, while others are skewed toward larger or smaller values or contain greater variability. Despite these differences in shape, all probability distributions share the same underlying purpose: describing how probabilities are distributed across the possible values of a random variable.</p>
+<p><img src="readings/media/probability/media/image2.png" class="img-fluid" alt="Diagram of common probability distributions and how they are related, including the uniform, Bernoulli, binomial, hypergeometric, geometric, negative binomial, Poisson, exponential, Weibull, log normal, normal, Student's t, chi-squared, gamma and beta distributions, each with a small sketch of its shape."></p>
+<p>Selecting an appropriate probability distribution depends on the characteristics of the data, whether the variable is discrete or continuous, the underlying process being modeled, and the assumptions required by statistical methods. In many of the statistical tests that we are going to use in this class, the choice of probability distribution is already built into the method itself.</p>
+</section>
+<section id="the-binomial-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="the-binomial-distribution">The Binomial Distribution</h2>
+<p>The <strong>binomial distribution</strong> is a discrete distribution that describes the number of “successes” in a fixed number of trials (a success is whatever outcome we are counting, such as a day with bad air). The binomial distribution has two parameters, the number of trials (n) and the probability of success on each trial (p), and it assumes that:</p>
+<ul>
+<li>The number of trials, n, is set in advance (for instance, the 30 days in a month)</li>
+<li>Each trial has two outcomes, a success or not</li>
+<li>The probability of success, p, is the same on every trial</li>
+<li>Trials are independent, so the outcome of one trial does not affect the outcome of any other</li>
+</ul>
+<p>The probability of exactly k successes is:</p>
+<p><span class="math display">\[
+P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><strong>P(X = k):</strong> the probability that the random variable X, the number of successes, equals exactly k</li>
+<li><strong>n:</strong> the number of trials</li>
+<li><strong>k:</strong> the number of successes we are asking about, a whole number from 0 to n</li>
+<li><strong>p:</strong> the probability of a success on any one trial</li>
+<li><strong>1 − p:</strong> the probability that a trial is not a success</li>
+<li><strong>n − k:</strong> the number of trials that are not successes</li>
+<li><strong><span class="math inline">\(\binom{n}{k}\)</span>:</strong> read “n choose k,” the number of ways to choose which k of the n trials are the successes. It equals <span class="math inline">\(\frac{n!}{k!(n-k)!}\)</span>, where the ! (factorial) means multiplying a number by every whole number below it, so 4! = 4 × 3 × 2 × 1 = 24</li>
+</ul>
+<p>The <span class="math inline">\(p^k\)</span> part is the probability of getting k successes and <span class="math inline">\((1 - p)^{n - k}\)</span> is the probability of getting the other n − k trials as non-successes. Multiplying by <span class="math inline">\(\binom{n}{k}\)</span> counts every order in which those successes could happen.</p>
+<p>For example, suppose that 10% of days at an air quality monitor have PM2.5 above the EPA’s daily standard (p = 0.1), and we want to know about a 30-day month (n = 30). The probability of exactly 3 bad-air days is about 0.236, and the probability of 5 or more bad-air days is about 0.175. In R, <code>dbinom(3, 30, 0.1)</code> gives the probability of exactly 3 and <code>1 - pbinom(4, 30, 0.1)</code> gives the probability of 5 or more.</p>
+<p>In practice, these assumptions are often not fully met. Bad-air days tend to come in runs, because the weather that traps pollution can last for several days, so the days are not truly independent. Bad-air days are also more common in some seasons than others, so p is not really constant across the year. When an assumption is violated, the binomial probabilities can be noticeably different from what actually happens, which is why it is useful to compare a model probability with an empirical one.</p>
+</section>
+<section id="the-normal-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="the-normal-distribution">The Normal Distribution</h2>
+<p>The <strong>normal distribution</strong> is a continuous distribution with two parameters: the mean (μ), which sets its center, and the standard deviation (σ), which sets its spread. Because it is continuous, we calculate the probability of a range of values (the area under the curve) instead of the probability of one exact value.</p>
+<p>Any normal distribution can be converted to the <strong>standard normal distribution</strong> (mean 0, standard deviation 1) using a <strong>z-score</strong>, which measures how many standard deviations a value is from the mean:</p>
+<p><span class="math display">\[
+z = \frac{x - \mu}{\sigma}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><strong>z:</strong> the z-score, the number of standard deviations x is from the mean. A positive z is above the mean and a negative z is below it</li>
+<li><strong>x:</strong> the value we are converting, such as one year’s rainfall</li>
+<li><strong>μ (mu):</strong> the mean of the distribution</li>
+<li><strong>σ (sigma):</strong> the standard deviation of the distribution</li>
+<li><strong>x − μ:</strong> how far the value is from the mean, in the original units (such as inches)</li>
+</ul>
+<p>Dividing by σ turns that distance into standard deviation units, which is what lets us compare values from distributions with different means and spreads. Once we have z, we can find the probability from the standard normal distribution.</p>
+<p>For a normal distribution, about 68% of values fall within 1 standard deviation of the mean, about 95% fall within 2 (more precisely, 1.96), and about 99.7% fall within 3.</p>
+<p>For example, suppose annual rainfall at a weather station is approximately normal with a mean of 46 inches and a standard deviation of 6 inches. A year with 36 inches of rain has a z-score of (36 − 46) / 6 = −1.67, and the probability of a year that dry or drier is about 0.048. In R, <code>pnorm(36, mean = 46, sd = 6)</code> gives the probability of a value at or below 36, and <code>1 - pnorm(55, mean = 46, sd = 6)</code> gives the probability of a year with more than 55 inches (about 0.067).</p>
+<p>The normal distribution works well for variables that are roughly symmetric, like many temperature and rainfall measurements. It works poorly for strongly skewed variables like income or population density, and for the extremes of a distribution, where real data often have heavier tails than the normal model expects (remember kurtosis).</p>
+</section>
+<section id="the-poisson-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="the-poisson-distribution">The Poisson Distribution</h2>
+<p>The <strong>Poisson distribution</strong> is a discrete distribution that describes the number of events that happen in a fixed unit of space or time, such as the number of tornado touchdowns in a county in a year or the number of crimes on a city block in a month. Unlike the binomial, there is no fixed number of trials and no upper limit on the count. The Poisson distribution has one parameter, λ (lambda), which is the average number of events per unit, and it assumes that:</p>
+<ul>
+<li>Events happen at the same average rate everywhere in the unit</li>
+<li>Events are independent, so one event does not make another more or less likely</li>
+<li>Events happen one at a time, so two events do not happen at exactly the same place or moment</li>
+</ul>
+<p>The probability of exactly k events is:</p>
+<p><span class="math display">\[
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><strong>P(X = k):</strong> the probability that the random variable X, the number of events, equals exactly k</li>
+<li><strong>k:</strong> the number of events we are asking about (0, 1, 2 and so on)</li>
+<li><strong>λ (lambda):</strong> the average number of events per unit of space or time. In a Poisson distribution, λ is both the mean and the variance</li>
+<li><strong>e:</strong> a mathematical constant, about 2.718</li>
+<li><strong>k!:</strong> k factorial, k × (k − 1) × … × 1, with 0! defined as 1</li>
+</ul>
+<p>For example, suppose a county averages 2 tornado touchdowns per year (λ = 2). The probability of a year with no tornadoes is about 0.135, the probability of exactly 2 is about 0.271, and the probability of 4 or more is about 0.143. In R, <code>dpois(0, 2)</code> gives the probability of exactly 0 and <code>1 - ppois(3, 2)</code> gives the probability of 4 or more.</p>
+<p>Because the mean and the variance of a Poisson distribution are equal, we can compare them in real data. If counts vary much more than their mean, events are probably clustered. If they vary much less than their mean, events are probably spread out more evenly than chance would produce. We will use this idea later in the course to study patterns of points.</p>
+</section>
+<section id="choosing-a-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-a-distribution">Choosing a Distribution</h2>
+<p>To choose a distribution, first ask whether the variable is discrete or continuous, and then ask what process produced it. Some common choices are:</p>
+<ul>
+<li>The <strong>binomial</strong> distribution, for the number of successes out of a fixed number of yes/no trials, such as the number of bad-air days in a 30-day month or the number of surveyed households with solar panels</li>
+<li>The <strong>Poisson</strong> distribution, for the number of events in a unit of space or time with no fixed upper limit, such as tornado touchdowns per county or 911 calls per hour</li>
+<li>The <strong>uniform</strong> distribution, where every outcome (or every location) is equally likely, such as where a raindrop lands within a small square. A uniform distribution of locations is our starting model for “no pattern”</li>
+<li>The <strong>normal</strong> distribution, for a continuous variable that is roughly symmetric around its mean, such as summer high temperatures or annual rainfall at a station</li>
+<li>The <strong>t</strong> distribution, for a sample mean when the population standard deviation is unknown and must be estimated from the sample (as it almost always is). It looks like the normal but has heavier tails, especially for small samples</li>
+<li>The <strong>chi-square</strong> distribution, used to compare observed counts in categories with the counts we would expect, such as whether commute mode differs between neighborhood types</li>
+</ul>
+<p>If a variable is strongly skewed (income, home value, population density), the normal distribution is usually a poor fit, and a transformation or a method that does not assume normality is a better choice. When in doubt, plot the data with a histogram and compare it with the shape of the distribution you plan to use.</p>
+</section>
+<section id="using-probability" class="level2">
+<h2 class="anchored" data-anchor-id="using-probability">Using Probability</h2>
+<p>Probability shows up in different ways in our methods; the section below is intended to provide a very brief conceptual overview of how probability is used in different ways. We’ll go more into detail on all of these!</p>
+<section id="simple-event-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="simple-event-probabilities">Simple Event Probabilities</h3>
+<p>In simple event probabilities, we are interested in the chance of an event occurring. For instance, the chance that it rains tomorrow, or the chance that the temperature exceeds 92°F on July 15. Simple event probabilities are the most direct use of probability distributions, where the distribution itself is used to calculate the likelihood of outcomes.</p>
+<p>The uncertainty in simple event probabilities comes from the fact that future outcomes cannot be predicted perfectly since environmental and social systems contain randomness (stochasticity)</p>
+<p>There are two common approaches to calculating simple event probabilities: the empirical approach and the theoretical approach. In the empirical approach, probabilities are estimated directly from historical observations.</p>
+<p>For example:</p>
+<p><span class="math display">\[P(Temperature &gt; 92^{\circ}) = \frac{Number\ of\ days\ above\ 92^{\circ}}{Total\ number\ of\ observed\ days}
+\]</span></p>
+<p>In this case, the uncertainty is represented directly by the observed variability in the historical data.</p>
+<p>However, empirical distributions often approximate theoretical probability distributions. If this is true, researchers can fit a theoretical distribution to the data and calculate probabilities mathematically. For example, temperatures are often approximately Normally distributed, meaning probabilities can be calculated using the Normal distribution.</p>
+<p>Theoretical distributions are useful because they allow researchers to estimate probabilities for values that may not have been directly observed in the sample and provide a mathematically consistent model of uncertainty. However, these distributions still require parameters (mean and standard deviation) which are usually estimated from empirical data.</p>
+<p>Probabilities can also be <strong>mapped</strong>. If we calculate the same probability at many locations (for instance, the probability of a day below freezing at every weather station in North Carolina, using each station’s own mean and standard deviation), we can map the result to see where a risk is higher or lower. These maps show how the chance of an event varies across space, but the probability at each location is only as good as the model behind it, and the map does not tell us anything about places between the stations.</p>
+</section>
+<section id="estimation-in-sampling" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-in-sampling">Estimation in Sampling</h3>
+<p>Many geographical datasets are samples rather than complete populations. In this case, the uncertainty in estimation comes specifically from random sampling variability: different random samples would produce somewhat different estimates. Probability allows researchers to estimate population characteristics while accounting for this sampling variability.</p>
+<p>For example, let’s say we want to estimate the proportion of households with solar panels in a community. Instead of surveying every household we would probably collect a random sample. The sample proportion provides an estimate of the population value, but because the estimate depends on a sample, it is uncertain. Confidence intervals are used to quantify this uncertainty.</p>
+<p>Estimation in sampling commonly uses the z-distribution and t-distribution, both of which are bell-shaped probability distributions used to describe the behavior of sample estimates under repeated sampling.</p>
+</section>
+<section id="non-spatial-hypothesis-testing" class="level3">
+<h3 class="anchored" data-anchor-id="non-spatial-hypothesis-testing">Non-Spatial Hypothesis Testing</h3>
+<p>Building on estimation in sampling, non-spatial hypothesis testing uses probability distributions to evaluate whether observed differences or relationships in data are likely to reflect genuine patterns or could plausibly have occurred by random chance (the null hypothesis). The uncertainty in hypothesis testing comes primarily from sampling variability. Even if there were no true difference between groups in the population, random sampling could still produce differences in sample means or proportions.</p>
+<p>For example, a one-sample t-test might be used to determine whether the average rainfall in a region differs from a known historical average. A two-sample t-test could compare average household incomes between two cities, while a paired t-test might evaluate whether air pollution levels changed before and after a policy intervention in the same location. Chi-square tests, in contrast, are commonly used with categorical data and frequency counts, such as examining whether transportation mode differs across neighborhood types or whether voting preferences vary by age group.</p>
+<p>These methods compare observed sample statistics to probability distributions expected under a null hypothesis. Depending on the structure of the test, they typically rely on the t-distribution, chi-square distribution, F-distribution, or normal distribution to determine how likely the observed results would be if the null hypothesis were true.</p>
+</section>
+<section id="spatial-pattern-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-pattern-analysis">Spatial Pattern Analysis</h3>
+<p>Spatial pattern analysis asks whether observed spatial arrangements could reasonably have emerged by chance or whether they suggest the influence of an underlying spatial process. The uncertainty in spatial pattern analysis comes from stochastic spatial variation. Even completely random spatial processes can generate apparent clusters, gaps, or trends simply by chance.</p>
+<p>Spatial statistical methods compare observed spatial patterns to probability distributions representing random spatial arrangements. These reference distributions are often generated analytically or through randomization methods such as Monte Carlo simulation.</p>
+</section>
+<section id="spatial-modeling" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-modeling">Spatial Modeling</h3>
+<p>Spatial modeling extends probability-based reasoning to explain or predict geographical processes. Models such as ordinary least squares (OLS) regression estimate relationships between variables while accounting for uncertainty in the observed data.</p>
+<p>The uncertainty in spatial modeling comes from several sources:</p>
+<ul>
+<li><p>sampling variability</p></li>
+<li><p>measurement error</p></li>
+<li><p>omitted variables</p></li>
+<li><p>stochastic variation in the underlying process</p></li>
+</ul>
+<p>Probability distributions are used to model the uncertainty in regression coefficients, residual errors, predictions, and hypothesis tests.</p>
+<p>OLS regression typically assumes that residual errors follow a Normal distribution with constant variance. This assumption allows researchers to calculate confidence intervals, p-values, and prediction intervals. Spatial models extend these ideas by recognizing that observations located near one another are often not independent. Spatial regression models incorporate probability structures that explicitly account for spatial autocorrelation in the residuals or dependent variable.</p>
+<p>This allows researchers to separate meaningful spatial processes from random spatial variability and produce more reliable statistical inference.</p>
+</section>
+</section>
+<section id="a-note-on-natural-samples-in-geography" class="level2">
+<h2 class="anchored" data-anchor-id="a-note-on-natural-samples-in-geography">A Note on Natural Samples in Geography</h2>
+<p>An important distinction in statistics is the difference between a sample and a population. In classical statistical inference, probabilistic methods are primarily used when working with samples because the goal is to make inferences about a larger population that has not been fully observed. If the entire population is known, there is theoretically no sampling uncertainty and no need to estimate population parameters from a subset of observations.</p>
+<p>Geography, however, often operates differently from this idealized framework in two important ways. First, geographic data are frequently observational rather than the result of carefully designed probability samples. Researchers often work with administrative units, census data, historical records, remote sensing products, or other naturally occurring spatial units. In these situations, the data were not generated through a formal random sampling process, meaning that some of the assumptions underlying classical statistical inference may not be fully satisfied.</p>
+<p>Second, geographers are often interested in explaining the processes that generate observed spatial patterns rather than simply describing populations. Even when a dataset contains the entire population (for example, all neighborhoods in a city or all counties in a country), the observed arrangement is still understood as one possible realization of underlying spatial processes that contain randomness. This means that different spatial arrangements could emerge by chance rather than from a systematic geographic process. Probability therefore provides a way to evaluate whether an observed pattern is likely to reflect a systematic geographic process or could plausibly have arisen through random variation alone. In this case, probability is not only about uncertainty from sampling, but also about uncertainty arising from the processes generating the observed world itself.</p>
+<p>Because of these two features, probabilistic reasoning remains central in geography even when researchers are not working with traditional random samples. Statistical inference is therefore often used to evaluate whether observed spatial relationships are likely to reflect broader systematic processes rather than random variation alone.</p>
+</section>
+<section id="reading-quiz" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="reading-quiz">Reading Quiz</h2>
+<div class="reading-quiz" data-quiz="probability">
+
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="course-foot">
+  <span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+  <span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

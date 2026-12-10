@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Introduction to Space – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#overview" href="#overview" id="toc-overview">Overview</a></li>
+<li><a class="nav-link" data-scroll-target="#what-is-spatial-data" href="#what-is-spatial-data" id="toc-what-is-spatial-data">What Is Spatial Data?</a></li>
+<li><a class="nav-link" data-scroll-target="#kinds-of-data" href="#kinds-of-data" id="toc-kinds-of-data">Kinds of Data</a></li>
+<li><a class="nav-link" data-scroll-target="#where-does-spatial-data-come-from" href="#where-does-spatial-data-come-from" id="toc-where-does-spatial-data-come-from">Where Does Spatial Data Come From?</a></li>
+<li><a class="nav-link" data-scroll-target="#categories-of-spatial-data" href="#categories-of-spatial-data" id="toc-categories-of-spatial-data">Categories of Spatial Data</a></li>
+<li><a class="nav-link" data-scroll-target="#representing-spatial-data" href="#representing-spatial-data" id="toc-representing-spatial-data">Representing Spatial Data</a></li>
+<li><a class="nav-link" data-scroll-target="#data-quality" href="#data-quality" id="toc-data-quality">Data Quality</a></li>
+<li><a class="nav-link" data-scroll-target="#spatial-is-special" href="#spatial-is-special" id="toc-spatial-is-special">Spatial is Special</a></li>
+<li><a class="nav-link" data-scroll-target="#reading-quiz" href="#reading-quiz" id="toc-reading-quiz">Reading Quiz</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">This Week</a>
+<a href="course_information.html">Course Information</a>
+<a href="schedule.html">Schedule</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Introduction to Space</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<section class="level2" id="overview">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>A common headache in classical statistics is the '<a href="https://courses.ems.psu.edu/geog586/node/641">spatial problem</a>': the fact that spatial data inherently violate the fundamental assumption of independent observations. Observations are <strong>independent</strong> when knowing the value of one observation tells you nothing about the value of another. For example, if you flip a coin twice, the first flip does not change the chances of the second. Many classical statistical tests assume that every observation is independent like this. Spatial data rarely are: if one census tract has high home values, its neighbors probably do too, so each new observation is partly repeating information we already have. Rather than treating this as a problem, <strong>Quantitative Methods in Geography</strong> focus on leveraging the unique characteristics of spatial data to extract more information from data with a locational component. This reading conceptually introduces the unique components of spatial data, which will set you up to learn how to use these components to gain deeper insights from this type of data.</p>
+</section>
+<section class="level2" id="what-is-spatial-data">
+<h2 class="anchored" data-anchor-id="what-is-spatial-data">What Is Spatial Data?</h2>
+<p>Spatial data is any data that can be tied to a specific location on Earth. In general, spatial data includes both location and attribute components. The location tells us where a feature is in the world and must be represented using a coordinate system, which provides a standardized way of expressing position on the Earth’s surface. The attributes provide additional information about what exists or occurs at that location (i.e. the non-spatial variables).</p>
+<section class="level3" id="coordinate-systems">
+<h3 class="anchored" data-anchor-id="coordinate-systems">Coordinate Systems</h3>
+<p>There are two main types of coordinate systems. A <strong>geographic coordinate system</strong> records location as latitude and longitude, which are angles measured on a three-dimensional model of the Earth. Because latitude and longitude are angles, the distance covered by one degree changes across the Earth, which means that a degree of longitude covers about 69 miles at the equator but only about 56 miles in North Carolina, and it shrinks to zero at the poles. A <strong>projected coordinate system</strong> flattens the Earth onto a two-dimensional surface and records location as x and y distances (for instance, meters or feet) from an origin.</p>
+<p><img alt="Two maps of North Carolina's 100 counties side by side. On the left, the axes are longitude from about -84 to -76 degrees and latitude from about 34 to 36.5 degrees. On the right, the same counties are in NC State Plane, with x and y axes in feet from the origin, running from about 0.4 to 3.0 million feet east and 0 to 1.0 million feet north." class="img-fluid" src="readings/media/introduction-to-space/media/coordinate_systems.png"/></p>
+<p>Every projection distorts area, shape, distance, or direction in some way, so projections are chosen to keep distortion small for a particular region and purpose. In this course we often use <strong>NC State Plane</strong>, which is designed to keep distortion very low within North Carolina. Any method that uses distance (which is most of the methods in this course) should be run on data in a projected coordinate system, and all of the layers in an analysis should be in the same coordinate system.</p>
+<p>In the figure below, each circle has the same 800 km radius on the Earth. The Mercator projection keeps shapes and directions correct, so the circles stay round, but they grow larger and larger toward the poles. An equal-area projection keeps every circle the same size, but the circles are squashed into ovals toward the poles.</p>
+<p><img alt="Two world grids of latitude and longitude lines with rows of blue circles at 60 degrees south, 30 degrees south, the equator, 30 degrees north and 60 degrees north. On the Mercator grid, every circle is round, but the circles at 60 degrees north and south are about twice as wide as those at the equator. On the equal-area cylindrical grid, every circle covers the same area, but the circles at 60 degrees are flattened into wide ovals and the ones at the equator are stretched into tall ovals." class="img-fluid" src="readings/media/introduction-to-space/media/projection_distortion.png"/></p>
+</section>
+</section>
+<section class="level2" id="kinds-of-data">
+<h2 class="anchored" data-anchor-id="kinds-of-data">Kinds of Data</h2>
+<p>Before you analyze any dataset, you should know how and why it was collected.</p>
+<p><strong>Primary data</strong> are data you collect yourself for your own research question (for instance, a survey you design or air quality readings you take with a sensor). You control how primary data are collected, but they are expensive and slow to collect, and they usually cover a small area or a small number of people.</p>
+<p><strong>Secondary data</strong> are data that someone else collected, often for a different purpose, such as the American Community Survey or EPA air quality monitoring data. Most of the data in this course are secondary data. Secondary data are cheap and often cover large areas, but you have to work with the variables, units, and time periods that someone else chose.</p>
+<p>Data can also be recorded for individuals or for groups. In <strong>individual data</strong>, each observation is a single person, household, or event, such as the location of each car crash in Chapel Hill. In <strong>aggregated data</strong>, individual observations are summarized into areal units, such as the number of crashes per census tract or the median household income of a county. Aggregated data are much more common in human geography, often because of privacy. Aggregation also changes what we can say, because a statement about a county does not describe each person who lives there (this mistake is called the <strong>ecological fallacy</strong>), and the results can depend on the units chosen (the Modifiable Areal Unit Problem, discussed below).</p>
+</section>
+<section class="level2" id="where-does-spatial-data-come-from">
+<h2 class="anchored" data-anchor-id="where-does-spatial-data-come-from">Where Does Spatial Data Come From?</h2>
+<section class="level3" id="old-school-spatial-data">
+<h3 class="anchored" data-anchor-id="old-school-spatial-data">Old School Spatial Data</h3>
+<p>Historically, spatial data was collected almost exclusively by state institutions, militaries, and professional surveyors. These data sources were considered “authoritative” because they relied on credentialed experts, standardized tools, and formal methodologies. Authoritative data means that formal institutions, like governments, rely on them as trusted, decision-relevant datasets. Early data collection involved resource-intensive methods like land surveying, aerial photography for photogrammetry, remote sensing, and field data collection. The tools were expensive, slow, and required specialized training, but they produced high-quality data with thorough documentation (metadata).</p>
+<p>Some of the common sources of “authoritative” spatial data include:</p>
+<ul>
+<li><p>US Census Bureau</p>
+<ul>
+<li><p>Population counts and demographics (e.g., race, age, income)</p></li>
+<li><p>Housing and economic data</p></li>
+<li><p>Geographic boundaries (e.g., census tracts, block groups, ZIP code tabulation areas)</p></li>
+</ul></li>
+<li><p>US Geological Survey (USGS)</p>
+<ul>
+<li><p>Topographic maps</p></li>
+<li><p>Elevation and terrain (e.g., DEMs)</p></li>
+<li><p>Land cover and land use (e.g., NLCD)</p></li>
+<li><p>Hydrography (rivers, lakes, watersheds)</p></li>
+<li><p>Geologic and seismic data</p></li>
+</ul></li>
+<li><p>National Oceanic and Atmospheric Administration (NOAA)</p>
+<ul>
+<li><p>Weather and climate data</p></li>
+<li><p>Coastal and marine mapping (e.g., nautical charts, sea surface temperature)</p></li>
+<li><p>Storm surge models</p></li>
+<li><p>Fisheries and oceanographic data</p></li>
+</ul></li>
+<li><p>Federal Emergency Management Agency (FEMA)</p>
+<ul>
+<li>Flood zones (flood insurance rate maps)</li>
+</ul></li>
+<li><p>State and Local Governments</p>
+<ul>
+<li><p>Parcel and zoning data</p></li>
+<li><p>Transportation networks (roads, transit routes)</p></li>
+<li><p>Utilities and infrastructure (e.g., water lines, sewer systems)</p></li>
+<li><p>Land use plans and municipal boundaries</p></li>
+</ul></li>
+<li><p>EPA</p>
+<ul>
+<li><p>Air and water quality data</p></li>
+<li><p>Environmental justice mapping (e.g., EJScreen)</p></li>
+<li><p>Regulated facility locations</p></li>
+</ul></li>
+</ul>
+</section>
+<section class="level3" id="new-school-spatial-data">
+<h3 class="anchored" data-anchor-id="new-school-spatial-data">New School Spatial Data</h3>
+<p>Increasingly, spatial data are generated by non-traditional sources, including individuals, private companies, and automated systems. It is estimated that up to <a href="https://www.tandfonline.com/doi/full/10.1080/10095020.2020.1754138">80% of “big data” is spatial</a>. These data often come as a by-product of everyday activity, social interactions, or commercial operations. They tend to be high-volume, frequently updated, and cover fine-grained temporal and spatial scales. Because they are not collected through formal, documented methods, these data are not usually considered authoritative.</p>
+<p>Some of the common sources of “new school” spatial data include:</p>
+<ul>
+<li><p>Social Media and User-Generated Content</p>
+<ul>
+<li><p>Geotagged photos</p></li>
+<li><p>Check-ins or location tags</p></li>
+<li><p>Reviews or comments with location context (e.g. Yelp, Google Reviews)</p></li>
+</ul></li>
+<li><p>Mobility and Location Data</p>
+<ul>
+<li><p>Smartphone GPS data (from apps or system services)</p></li>
+<li><p>Cell tower and Wi-Fi data</p></li>
+<li><p>Ride-sharing and transit service data</p></li>
+</ul></li>
+<li><p>Commercial and Transactional Data</p>
+<ul>
+<li><p>Credit/debit card transactions</p></li>
+<li><p>Retail foot traffic and store visit data</p></li>
+<li><p>E-commerce delivery and logistics data</p></li>
+</ul></li>
+<li><p>Sensor and IoT Data</p>
+<ul>
+<li><p>Smart city sensors (traffic cameras, parking sensors)</p></li>
+<li><p>Wearable devices (fitness trackers, health monitors)</p></li>
+<li><p>Environmental sensors (temperature, air quality, noise)</p></li>
+</ul></li>
+<li><p>Imagery and Remote Sensing Data (non-governmental)</p>
+<ul>
+<li><p>Satellite imagery from private companies (e.g., Planet Labs, Maxar)</p></li>
+<li><p>Drone-collected imagery</p></li>
+</ul></li>
+</ul>
+</section>
+<section class="level3" id="crowdsourced-spatial-data">
+<h3 class="anchored" data-anchor-id="crowdsourced-spatial-data">Crowdsourced Spatial Data</h3>
+<p>Collecting spatial data is now easier than ever since almost every smartphone has a built-in GPS. Intentional spatial data collection by non-experts is often called crowdsourced data. Crowdsourced or community-collected geospatial data has become an increasingly important way to capture information that is intentionally or unintentionally missed by “authoritative” sources. These grassroots efforts often seek to fill data gaps that disproportionately affect marginalized communities. Some well-known examples of crowdsourced data include:</p>
+<ul>
+<li><p>OpenStreetMap: A free, crowdsourced map of the world built by millions of contributors, widely used in humanitarian efforts and mapping underserved areas.</p></li>
+<li><p>Mapillary: A platform where users upload street-level imagery to support navigation, urban development, and computer vision training.</p></li>
+<li><p>eBird: A citizen science project where birdwatchers record sightings, contributing to biodiversity monitoring and conservation.</p></li>
+<li><p>iNaturalist: A platform where people document observations of plants and animals, helping scientists track species distribution and ecological change.</p></li>
+</ul>
+</section>
+</section>
+<section class="level2" id="categories-of-spatial-data">
+<h2 class="anchored" data-anchor-id="categories-of-spatial-data">Categories of Spatial Data</h2>
+<p>Spatial features can be represented in different ways depending on the phenomenon being studied. These representations are models that aim to capture the feature’s real-world form and context. How a feature is represented influences the types of analysis, visualization, and interpretation that are possible.</p>
+<section class="level3" id="unmarked-point-data">
+<h3 class="anchored" data-anchor-id="unmarked-point-data">Unmarked Point Data</h3>
+<p>Unmarked point data consist of points that represent the locations of events or objects, but do not have any additional attributes. Examples include the locations of trees in a park, streetlights along a road, or car accident sites.</p>
+<p><img alt="Map of North Carolina counties with a black dot at each of 144 hospitals. Dots are packed most tightly around Charlotte, the Triad and the Triangle, and are spread thinly across the mountains and the eastern part of the state." class="img-fluid" src="readings/media/introduction-to-space/media/unmarked_points.png"/></p>
+</section>
+<section class="level3" id="marked-point-data">
+<h3 class="anchored" data-anchor-id="marked-point-data">Marked Point Data</h3>
+<p>Marked point data consist of points that represent locations with associated attributes or “marks”, which provide additional information about the feature at that location. For example, earthquake epicenters may include magnitude, houses may have assessed property values, or restaurants may include ratings.</p>
+<p><img alt="Map of the same 144 North Carolina hospitals, with each circle sized by its number of general acute care beds, from 2 to 976. The largest circles are in Charlotte, Winston-Salem, Greensboro, Durham, Chapel Hill, Raleigh, Asheville, Greenville and Wilmington, and most rural hospitals are small circles." class="img-fluid" src="readings/media/introduction-to-space/media/marked_points.png"/></p>
+</section>
+<section class="level3" id="areal-data">
+<h3 class="anchored" data-anchor-id="areal-data">Areal Data</h3>
+<p>Areal data represent spatial features as areas or zones with associated attributes. A common example of areal data is data released by the US Census Bureau. This data is always released at some level of aggregation to protect privacy (such as block groups, tracts, counties, etc.)</p>
+<p><img alt="Map of North Carolina's 100 counties shaded by percent of people in poverty from the 2019 to 2023 American Community Survey, in five quantile classes from 5.0 to 28.8 percent. The highest rates are in counties in the eastern and southeastern parts of the state, and the lowest are around the Triangle, the Charlotte suburbs and the Outer Banks." class="img-fluid" src="readings/media/introduction-to-space/media/areal_data.png"/></p>
+</section>
+<section class="level3" id="continuous-surfaces">
+<h3 class="anchored" data-anchor-id="continuous-surfaces">Continuous Surfaces</h3>
+<p>Continuous surfaces represent phenomena that vary continuously across space. Examples include temperature or elevation.</p>
+<p><img alt="Raster map of average summer temperature in North Carolina from the 1991 to 2020 climate normals, from about 57 to 80 degrees Fahrenheit. Temperatures are coolest along the high ridges of the western mountains and warm steadily toward the southeast, where most of the coastal plain is near 79 to 80 degrees." class="img-fluid" src="readings/media/introduction-to-space/media/continuous_surface.png"/></p>
+</section>
+</section>
+<section class="level2" id="representing-spatial-data">
+<h2 class="anchored" data-anchor-id="representing-spatial-data">Representing Spatial Data</h2>
+<p>When translating real-world features into geographic data, there are two main “conceptual” views of the world: the field view and the object view. A field view treats the world as a continuous surface, where each location is associated with one or more attributes (like the temperature and elevation surfaces described above). In contrast, an object view conceptualizes the world as made up of discrete entities that have clearly defined boundaries and exist in specific locations (like areal data and marked and unmarked points). Between these objects, there can be empty space with no associated features.</p>
+<p>These conceptual models align with two major data models used in spatial data. A vector-based model represents geographic features as sets of points, lines, or polygons. This is well-suited for discrete objects. A raster-based model, on the other hand, represents space as a grid of regularly spaced cells, each containing a value that represents an attribute at that location. This structure is ideal for continuous data, where each cell captures a small piece of a surface.</p>
+<section class="level3" id="vector-data">
+<h3 class="anchored" data-anchor-id="vector-data">Vector Data</h3>
+<p>Vector data is built around geometries, which are encoded into the file. The most basic geometry type is a point. A point is represented as a single coordinate pair (x, y).</p>
+<p><img alt="Points, Intro to GIS and Spatial Analysis, CC BY-NC 4.0" class="img-fluid" src="readings/media/introduction-to-space/media/image1.png"/></p>
+<p>Points, Intro to GIS and Spatial Analysis, CC BY-NC 4.0</p>
+<p>Points can then be combined to create lines and polygons. To create a line, at least two distinct points must be connected</p>
+<p><img alt="Line, Intro to GIS and Spatial Analysis, CC BY-NC 4.0" class="img-fluid" src="readings/media/introduction-to-space/media/image2.png"/></p>
+<p>Line, Intro to GIS and Spatial Analysis, CC BY-NC 4.0</p>
+<p>A polygon is created when three or more points are connected (meaning the starting and ending coordinate pairs must be the same). Of the three basic geometric primitives (point, line, polygon), only polygons have an area.</p>
+<p><img alt="Polygon, Intro to GIS and Spatial Analysis, CC BY-NC 4.0" class="img-fluid" src="readings/media/introduction-to-space/media/image3.png"/></p>
+<p>Polygon, Intro to GIS and Spatial Analysis, CC BY-NC 4.0</p>
+<p>With vector data, resolution is defined by several conditions:</p>
+<ol type="1">
+<li><p>The precision of the coordinates</p></li>
+<li><p>The complexity of the shape (for instance, how many vertices are used to represent the feature)</p></li>
+<li><p>The minimum mapping unit (MMU). This represents the smallest feature that would be included in the dataset</p></li>
+</ol>
+</section>
+<section class="level3" id="common-vector-data-file-types">
+<h3 class="anchored" data-anchor-id="common-vector-data-file-types">Common Vector Data File Types</h3>
+<p><strong>Shapefile (.shp):</strong> By far, the most common vector data file type you’ll encounter when accessing geospatial data is the Shapefile (.shp). This format, which is semi-proprietary (structured and maintained by ESRI), has become the dominant standard. This is not because it offers superior functionality, but because of ESRI’s early dominance in the GIS software market. Shapefiles are actually a set of files, including the .shp (geometry), .shx (shape index), .dbf (attribute table), .prj (projection), and sometimes others.</p>
+<p><strong>GeoPackage (.gpkg):</strong> GeoPackage is a relatively modern, open-source format developed by the Open Geospatial Consortium (OGC). Built on SQLite, it allows multiple layers and attribute tables to exist within a single .gpkg file, which helps streamline data management. This structure also supports more advanced querying, similar to what’s possible in a relational database.</p>
+<p><strong>GeoJSON (.geojson):</strong> GeoJSON is a lightweight, text-based format for encoding vector features using JavaScript Object Notation (JSON). It is especially popular in web mapping environments, where its structure is easily parsed by browsers and APIs.</p>
+<p><strong>File Geodatabase (.gdb)</strong>: The File Geodatabase is a high-capacity, high-performance format developed by ESRI for use with ArcGIS. It stores vector data, rasters, attribute tables, topological rules, subtypes, and more in a structured folder system. While its proprietary and not natively supported by all software, it provides powerful data management and analysis capabilities within the ESRI ecosystem.</p>
+</section>
+<section class="level3" id="raster-data">
+<h3 class="anchored" data-anchor-id="raster-data">Raster Data</h3>
+<p>In a raster model, real-life features are represented as an array of pixels. Instead of distinct geometries, a raster is made up of regularly spaced pixels of identical sizes, and each pixel is associated with a value.</p>
+<p><img alt="Raster, Intro to GIS and Spatial Analysis, CC BY-NC 4.0" class="img-fluid" src="readings/media/introduction-to-space/media/image4.png"/></p>
+<p>Raster, Intro to GIS and Spatial Analysis, CC BY-NC 4.0</p>
+</section>
+<section class="level3" id="resolution-in-raster-data">
+<h3 class="anchored" data-anchor-id="resolution-in-raster-data">Resolution in Raster Data</h3>
+<p>In raster data, resolution refers to the size of each pixel, typically expressed in ground units (e.g., feet or meters). Smaller pixels mean higher resolution, capturing more detail. Most raster sources, such as satellite imagery, have fixed native resolutions determined by the sensor’s capabilities.</p>
+<p><img alt="Raster with Multiple Resolutions, Source: National Ecological Observatory Network (NEON)" class="img-fluid" src="readings/media/introduction-to-space/media/image5.png"/></p>
+<p>Raster with Multiple Resolutions, Source: National Ecological Observatory Network (NEON)</p>
+</section>
+<section class="level3" id="common-raster-data-file-types">
+<h3 class="anchored" data-anchor-id="common-raster-data-file-types">Common Raster Data File Types</h3>
+<p><strong>GeoTIFF (.tif):</strong> GeoTIFF is the most widely used raster data format. It’s a standard TIFF image that includes embedded geographic metadata (like coordinate system, bounds, and resolution). GeoTIFFs are versatile, lossless, and widely supported across GIS platforms. They can store single-band or multi-band imagery, making them suitable for satellite images, elevation data, and classified rasters.</p>
+<p><strong>NetCDF (.nc):</strong> NetCDF (Network Common Data Form) is a format commonly used for storing multidimensional scientific data, such as climate variables. It supports time-series rasters, multiple dimensions (e.g., x, y, time, depth), and internal compression. NetCDFs are favored in academic and environmental modeling contexts but can be complex to manage without specialized tools.</p>
+</section>
+</section>
+<section class="level2" id="data-quality">
+<h2 class="anchored" data-anchor-id="data-quality">Data Quality</h2>
+<p>No dataset is a perfect record of the world. Before you use a dataset, check its documentation (metadata) for the following dimensions of quality:</p>
+<ul>
+<li><strong>Coverage</strong> is the area and population that the dataset includes. A dataset of air quality monitors only covers the places that have monitors.</li>
+<li><strong>Resolution</strong> is how much detail the dataset has. For raster data this is the pixel size, and for vector or areal data it is the size of the smallest unit (for instance, block groups vs. counties).</li>
+<li><strong>Scale</strong> is the scale the data were meant to be used at. A statewide road layer may be fine for a map of North Carolina but too generalized to measure the distance from a home to the nearest intersection.</li>
+<li><strong>Temporality</strong> is when the data were collected and how often they are updated. ACS 5-year estimates, for example, describe a five-year period instead of a single year.</li>
+<li><strong>Completeness</strong> is whether there are missing observations or missing values. Missing data are often not random (for instance, rural areas may have fewer monitoring stations, and some survey questions have lower response rates among certain groups).</li>
+<li><strong>Positional accuracy</strong> is how close each recorded location is to its true location. Geocoded addresses can be placed at the wrong spot on a street, and smartphone GPS can be off by tens of meters in a city.</li>
+<li><strong>Bias</strong> is whether the data systematically over- or under-represent some places or people. Crowdsourced and “new school” data tend to over-represent places with more smartphone users, more tourists, or wealthier residents.</li>
+</ul>
+<p>These dimensions affect every analysis you run with the data. For instance, a clustered pattern in a map of crowdsourced reports might show where people report things, and not where things actually happen.</p>
+</section>
+<section class="level2" id="spatial-is-special">
+<h2 class="anchored" data-anchor-id="spatial-is-special">Spatial is Special</h2>
+<section class="level3" id="spatial-patterns-and-processes">
+<h3 class="anchored" data-anchor-id="spatial-patterns-and-processes">Spatial Patterns and Processes</h3>
+<p>A <strong>spatial pattern</strong> is the arrangement you can see on a map, meaning where the high and low values are and how they are arranged. Patterns can be clustered, dispersed, or random, and they can include gradients, boundaries, and outliers.</p>
+<p>A <strong>spatial process</strong> is the mechanism that produces the pattern. Maps usually do not show processes directly, so we hypothesize a process and then look for evidence of it. For example, “high-income block groups cluster in north Raleigh” describes a pattern, and an explanation of that pattern would have to say why location produces that outcome.</p>
+<p>There are several general processes that produce spatial patterns:</p>
+<ul>
+<li><p>In <strong>diffusion</strong>, something spreads from one location to nearby locations. Diseases spread through contact between nearby individuals, and new housing developments stimulate more development nearby. Because nearby locations influence one another, diffusion commonly produces clustered patterns. For example, Johnston County grew 27.9% from 2010 to 2020, the fastest in North Carolina, as development spread outward from Wake County.</p></li>
+<li><p><strong>Environmental constraints</strong> are physical characteristics of the environment that influence where activities can occur and how landscapes develop. Steep slopes may limit development, climate influences vegetation, and water availability affects agriculture. For example, steep terrain and public land keep population density low across much of western North Carolina.</p></li>
+<li><p><strong>Social and economic processes</strong> come from the decisions people and businesses make. People tend to live near jobs, transportation, family networks, and communities with similar social or cultural characteristics. Businesses locate near customers, suppliers, and major transportation routes. These decisions concentrate population, economic activity, wealth, and land uses. For example, median household income tends to be highest in tracts within commuting distance of job centers like Research Triangle Park.</p></li>
+<li><p><strong>Institutions and governance</strong>, such as zoning, school attendance boundaries, taxation districts, transportation investments, and protected areas, influence how people and resources are distributed. These differences can persist for decades. For example, homeownership rates in Durham tracts can still reflect neighborhoods that were redlined in the 1930s.</p></li>
+<li><p><strong>Unmeasured spatially structured variables</strong> are other factors that influence the variable we are studying and also vary across space, but are not measured. For example, air pollution levels in a city might be affected by traffic volume, industrial activity, and local wind patterns. Because these unmeasured factors are spatially structured, nearby locations often have similar pollution levels.</p></li>
+</ul>
+<p>These processes also move through space in a few common ways. Influence usually weakens with distance (<strong>distance decay</strong>), passes between neighbors (<strong>adjacency</strong>), follows roads and commuting routes (<strong>connectivity</strong>), or stops at barriers like rivers, borders, or laws.</p>
+<p>When you write a process hypothesis, name the pattern, the process, the mechanism, and the evidence you would expect to see. For example, block groups next to UNC have some of the lowest median household incomes in Orange County, surrounded by high-income block groups (the pattern). This could come from a social and economic process, which is that students choose housing within walking distance of campus. The mechanism is that most students report little household income, so block groups where they cluster show low medians even though many residents are not poor in the usual sense. If this hypothesis is right, low incomes should line up with a high share of college students and fade with distance from campus (the evidence).</p>
+<p>Be careful of <strong>confounding factors</strong> (third variables that are related to both of the variables you are comparing). A confounding factor can create, hide, or reverse an apparent relationship. For instance, denser places have more electric vehicle charging stations and different incomes than rural places, so population density could explain part of an apparent relationship between charging stations and income.</p>
+</section>
+<section class="level3" id="spatial-dependence">
+<h3 class="anchored" data-anchor-id="spatial-dependence">Spatial Dependence</h3>
+<p>Tobler’s First Law of Geography states that “everything is related to everything else, but near things are more related than distant things”. Spatial dependence arises because the value of a variable at one location is often influenced by nearby locations. Diffusion, social and economic processes, and unmeasured spatially structured variables all create spatial dependence, which is why values like census estimates so often cluster. Spatial dependence can be quantified using measures of spatial autocorrelation.</p>
+<p>Spatial autocorrelation can be strongly positive (which results in a clustered pattern), weak (which results in a random spatial pattern), or strongly negative (which results in a dispersed pattern).</p>
+<p>The map below shows median home value by census tract in the Triangle region of North Carolina. This is an example of areal spatial data. Looking at this map, we can determine that there are clear clusters of high and low values (i.e. median home value is more similar in nearer locations). However, we cannot determine the strength of this spatial autocorrelation just using the map, this requires more advanced methodologies (which we will learn later in this course!).</p>
+<p><img alt="Choropleth map of median home value by census tract in the Triangle, in five classes from about 180,000 to 1,089,000 dollars. Tracts with high values sit next to other high-value tracts, and low-value tracts sit next to other low-value tracts." class="img-fluid" src="readings/media/introduction-to-space/media/image6.png"/></p>
+<p>In contrast, many species distributions, especially of territorial species, result in a dispersed spatial pattern. Individuals or groups maintain a certain distance from one another to reduce competition for resources such as food, nesting sites, or mating opportunities. Examples include wolves, foxes, and certain bird species, where each territory is spaced to minimize overlap with neighbors.</p>
+<p>If spatial autocorrelation is weak, it means that nearby locations are not consistently similar or dissimilar. This can happen when the underlying process is essentially random, when the factors influencing it are not spatially structured, or when multiple processes with opposing effects cancel each other out. Measurement or scale issues can also weaken apparent spatial dependence; for example, aggregating data over large regions can mask local patterns, making the distribution appear random.</p>
+</section>
+<section class="level3" id="spatial-non-stationarity">
+<h3 class="anchored" data-anchor-id="spatial-non-stationarity">Spatial Non-Stationarity</h3>
+<p>Spatial patterns are caused by a combination of non-spatial and spatial processes. In a spatial process, the location, proximity, or connectivity of features matters for how the process operates (i.e. the process itself <strong>DEPENDS</strong> on spatial relationships). This differs fundamentally from a non-spatial process, in which the outcome is independent of location or spatial arrangement.</p>
+<p>Taking our example of median home value, we could consider several potential spatial processes that result in the clustered spatial pattern– proximity effects (value of a home is influenced by nearby properties) and accessibility (homes closer to transit, downtown areas, or commercial hubs are more valuable). However, the pattern will also be influenced by non-spatial processes, such as home size, home age, and home quality.</p>
+<p>What is important to note about spatial processes is that they can be <strong>non-stationary</strong>. This means that the way that a process operates can change across space, which means that the relationships, mechanisms, or effects observed in one location might not be the same in another location. For example, distance to Raleigh may shape home values in Johnston County but mean little in the mountains. Recognizing non-stationarity is crucial for spatial analysis because it means that models that assume a uniform process (global models) might not accurately capture spatial dynamics.</p>
+<p>Going back to our example of home value, one hypothesized spatial process would be proximity to employment. We can use a <strong>Geographically Weighted Regression</strong> to explore how the relationship between these two variables vary across space. A geographically weighted regression creates a local regression model for each location by using nearby observations weighted by distance. We can use average commute as a proxy for proximity to major employment centers. The map below shows the coefficient of the GWR at different locations across the Triangle. This coefficient represents the <em>local association</em> between commute time and median home value, indicating how the relationship differs between the urban core and surrounding suburban areas. Negative coefficients in the central city suggest that longer commute times are associated with lower home values, reflecting the premium placed on accessibility, while positive coefficients in suburban areas suggest that longer commutes are associated with higher home values, likely capturing trade-offs between housing size, affordability, and distance from employment centers.</p>
+<p><img alt="Map of the local GWR coefficient for average commute time on median home value by census tract in the Triangle, ranging from about -53,500 to 75,500. Negative coefficients are concentrated in the urban core and positive coefficients in the surrounding suburban and rural tracts." class="img-fluid" src="readings/media/introduction-to-space/media/image7.png"/></p>
+</section>
+<section class="level3" id="scale-effects">
+<h3 class="anchored" data-anchor-id="scale-effects">Scale Effects</h3>
+<p>Spatial processes also differ across scales. For instance, we can consider that there are spatial processes at the local, city, or state level that might influence home value. At the local level, processes such as neighborhood clustering of high-amenity areas, street connectivity, or proximity to parks can influence home values. At the city level, processes like zoning, transit accessibility, or distribution of commercial centers shape housing prices across neighborhoods. At the state or regional level, spatial processes include the distribution of economic hubs, in-migration, and regional commuting flow. Because spatial processes differ across scales, analysis must account for scale to accurately capture the mechanisms influencing space.</p>
+</section>
+<section class="level3" id="special-issues-modifiable-areal-unit-problem">
+<h3 class="anchored" data-anchor-id="special-issues-modifiable-areal-unit-problem">Special Issues: Modifiable Areal Unit Problem</h3>
+<p>Individual (or point-level) spatial data is often aggregated to areal units. This happens for several reasons:</p>
+<ul>
+<li><p>Privacy</p>
+<ul>
+<li>Aggregating data protects sensitive information about individuals by reporting only summary values for larger areas</li>
+</ul></li>
+<li><p>Data availability</p>
+<ul>
+<li>Some data are only measured or published at aggregated levels</li>
+</ul></li>
+<li><p>Analytical convenience</p>
+<ul>
+<li>Aggregating data reduces complexity and makes spatial analysis more computationally manageable</li>
+</ul></li>
+<li><p>Alignment with policy or planning units</p>
+<ul>
+<li>Many decisions (for instance, in urban planning, public health, or transportation) are made at administrative or political boundaries</li>
+</ul></li>
+</ul>
+<p>While aggregating data is often necessary or useful, it introduces the Modifiable Areal Unit Problem (MAUP), where the choice of spatial units (size or boundaries) can influence statistical results and spatial patterns. These results can change significantly depending on how the boundaries are drawn (zone effect) and how large or small the units are (scale effect).</p>
+<p>Consider the summary statistics for percent poverty (ACS 2019 to 2023) across North Carolina’s 2,672 census tracts vs. its 100 counties to see the impact of the scale effect:</p>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Aggregation Unit</th>
+<th>Mean</th>
+<th>Median</th>
+<th>Min</th>
+<th>Max</th>
+<th>St. Dev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Census Tract</td>
+<td>13.94</td>
+<td>11.57</td>
+<td>0</td>
+<td>100</td>
+<td>10.48</td>
+</tr>
+<tr class="even">
+<td>County</td>
+<td>15.41</td>
+<td>14.46</td>
+<td>5.03</td>
+<td>28.78</td>
+<td>4.90</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aggregating data into larger units can smooth out local variation and reduce variability. For example, comparing the standard deviation at the census tract (10.48) to the county (4.90) shows that smaller units capture more heterogeneity.</p>
+<p>Because of the MAUP, we need to be careful when interpreting aggregated data, given that patterns observed at one scale or within a particular zoning scheme may not hold at another. Since spatial patterns are often scale-dependent, one way to mitigate the effects of the MAUP is to align the selection of areal units with the hypothesized scale of the underlying process. Robustness can also be assessed by comparing results across similar spatial units– for example, examining patterns at the census block group level versus the census tract level, or testing slightly different zoning schemes. Additionally, advanced methods such as hierarchical or multiscale modeling can explicitly account for variations across scales, providing a more accurate understanding of spatial dynamics.</p>
+</section>
+</section>
+<section class="level2 unnumbered" id="reading-quiz">
+<h2 class="unnumbered anchored" data-anchor-id="reading-quiz">Reading Quiz</h2>
+<div class="reading-quiz" data-quiz="introduction-to-space">
+</div>
+</section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

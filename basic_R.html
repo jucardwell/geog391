@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Working in R and RStudio – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">This Week</a>
+<a href="course_information.html">Course Information</a>
+<a href="schedule.html">Schedule</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Working in R and RStudio</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #182230;
+  --t-title: #0961BB;
+  --t-rule: #9BC1F1;
+  --t-link: #0859AC;
+  --t-plan-bg: #EDF4FE;
+  --t-plan-edge: #2171CC;
+  --t-why-bg: #FFF1DF;
+  --t-why-edge: #B2790C;
+  --t-read-bg: #F2F7FE;
+  --t-read-edge: #7EA7DC;
+  --t-a-bg: #E5F0FD;
+  --t-b-bg: #FEECD3;
+  --t-deliver-bg: #FEE3BF;
+  --t-deliver-edge: #7E5403;
+  --t-code-bg: #F2F7FE;
+  --t-code-edge: #5188CD;
+  --t-key-edge: #986600;
+  --t-button: #0053A4;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>This is not a coding class, but we will use R for our data analysis. You don’t need to write code from scratch. You do need to find your way around RStudio and change code that I give you. R is a free programming language that is very good at analyzing and mapping spatial data, and RStudio is the program we use to work in R.</p>
+<section class="level3" id="step-1-install-r-and-rstudio">
+<h3 class="anchored" data-anchor-id="step-1-install-r-and-rstudio">Step 1: Install R and RStudio</h3>
+<div class="why">
+<p>Install both programs: <a href="https://cran.rstudio.com/">download R</a> (pick the version for your operating system) and <a href="https://posit.co/download/rstudio-desktop/">download RStudio</a>. Then open RStudio and change one setting. You only need to do this once.</p>
+</div>
+<p>Go to <strong>Tools</strong> &gt; <strong>Global Options</strong>, uncheck “Restore .RData into workspace at startup”, and choose <strong>Never</strong> for “Save workspace to .RData on exit”.</p>
+</section>
+<section class="level3" id="step-2-find-the-four-panes">
+<h3 class="anchored" data-anchor-id="step-2-find-the-four-panes">Step 2: Find the Four Panes</h3>
+<div class="why">
+<p>RStudio has four panes. You write and run code in <strong>Source</strong>. <strong>Console</strong> runs one command at a time and saves nothing, so it is good for quick tests. <strong>Environment</strong> lists the objects you have made, and <strong>Output</strong> shows plots, maps and files.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="The RStudio window divided into four labeled panes: Source at top left with an R script open, Console at bottom left showing the same commands after they ran, Environment at top right listing the object mpg_plot, and Output at bottom right showing a scatter plot." class="img-fluid figure-img" src="images/rstudio-panes-labeled.jpeg"/></p>
+<figcaption>RStudio Panes</figcaption>
+</figure>
+</div>
+</section>
+<section class="level3" id="step-3-install-the-packages">
+<h3 class="anchored" data-anchor-id="step-3-install-the-packages">Step 3: Install the Packages</h3>
+<div class="why">
+<p>Packages add tools to R. Install them once, by pasting these lines into the <strong>Console</strong> one at a time. After that, you only load them with <code>library()</code>, and I will always tell you which ones to load.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)  <span class="co">#data analysis and ggplot2 graphics</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"sf"</span>)         <span class="co">#spatial data</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tmap"</span>)       <span class="co">#maps</span></span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"maptiles"</span>)   <span class="co">#basemaps</span></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"gt"</span>)         <span class="co">#tables</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"e1071"</span>)      <span class="co">#skewness and other statistics</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"car"</span>)        <span class="co">#statistical tests such as Levene's test</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"terra"</span>)      <span class="co">#rasters</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"stars"</span>)      <span class="co">#rasters and other gridded data</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"sp"</span>)         <span class="co">#older spatial data tools</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"sfdep"</span>)      <span class="co">#centrography and spdep tools for sf data</span></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"spdep"</span>)      <span class="co">#neighbors and spatial autocorrelation</span></span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"spatialreg"</span>) <span class="co">#spatial regression</span></span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"spatstat"</span>)   <span class="co">#point pattern analysis</span></span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"gstat"</span>)      <span class="co">#interpolation and kriging</span></span>
+<span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"GWmodel"</span>)    <span class="co">#geographically weighted regression</span></span>
+<span id="cb1-17"><a aria-hidden="true" href="#cb1-17" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tigris"</span>)     <span class="co">#census boundaries</span></span>
+<span id="cb1-18"><a aria-hidden="true" href="#cb1-18" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"cols4all"</span>)   <span class="co">#color palettes</span></span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="step-4-open-the-template-and-run-it">
+<h3 class="anchored" data-anchor-id="step-4-open-the-template-and-run-it">Step 4: Open the Template and Run It</h3>
+<div class="why">
+<p>An R Markdown file (.Rmd) holds text and code together. Code goes in <strong>chunks</strong>, and each chunk should do one task. <a href="https://drive.google.com/uc?export=download&amp;id=1t6PT4vNp1e1e10PDcEfOrQp9c9m8bVIu">Download the class template (.Rmd)</a> and save it in a GEOG391 folder, not in Downloads. To start your own later, use <strong>File</strong> &gt; <strong>New File</strong> &gt; <strong>R Markdown</strong>.</p>
+</div>
+<p>Open the template, change the header to your name and today’s date, and click the green arrow on the second chunk to run it. It loads the packages and the data on the 16 parks in Chapel Hill. <code>parks</code> then appears in the Environment pane, and double-clicking it opens it as a table.</p>
+<p><img alt="An .Rmd open in RStudio. Labels point to the Add Code Chunk button in the toolbar, the set up chunk, the green Run Code Chunk arrow at the right edge of the library and data chunk, and the parks object (16 obs. of 18 variables) that appears in the Environment pane after the chunk runs." class="img-fluid" src="images/run_codechunk.png"/></p>
+<p><img alt="The parks data opened as a table in RStudio, with 16 rows and columns OBJECTID, Park_Name, Address, Zipcode, Park_Hours and Rental_Opportunities. The first row is Homestead Park, 100 Northern Park Dr, Chapel Hill NC, 27516, Dawn to 10pm, Yes." class="img-fluid" src="images/view_object.png"/></p>
+</section>
+<section class="level3" id="step-5-make-a-map-and-knit">
+<h3 class="anchored" data-anchor-id="step-5-make-a-map-and-knit">Step 5: Make a Map and Knit</h3>
+<div class="why">
+<p>Add a new chunk with the <strong>+C</strong> button and put the code below in it. Start every command with a comment (<code>#</code>) that says what it does. Then click <strong>Knit</strong> to turn the .Rmd into an .html file with your text, code and output. The .html is saved in the same folder as the .Rmd.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">#map the parks in Chapel Hill, colored by their hours</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">tm_shape</span>(parks) <span class="sc">+</span> <span class="fu">tm_dots</span>(<span class="st">"Park_Hours"</span>, <span class="at">size =</span> <span class="fl">0.8</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<p><img alt="RStudio after running the chunks. Each comment line (load libraries, load data, create a map of parks in Chapel Hill) is boxed and labeled Comments. Below the last chunk is a map of park points in Chapel Hill colored by Park_Hours, with a legend listing 6-10pm, Dawn to 10pm, Dawn to 11pm, Dawn to Dusk, Public Space: 24hrs and Unknown." class="img-fluid" src="images/clipboard-2379786468.png"/></p>
+<p><img alt="The RStudio toolbar for r_practice.Rmd with the Knit button, a ball of yarn icon next to the word Knit, outlined in red." class="img-fluid" src="images/knit.png"/></p>
+<p>The bottom of the template shows how to make headings, <strong>bold</strong> and <em>italic</em> text, and the chunk options that hide code (<code>echo = FALSE</code>) or hide everything (<code>include = FALSE</code>).</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<p>Both partners work in their own copy of the template. Partner A maps which parks have playground equipment (<code>Playground_Equipment</code>), and Partner B maps which parks have trails (<code>Trails</code>). Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-playgrounds">
+<h3 class="anchored" data-anchor-id="partner-a-playgrounds">Partner A: Playgrounds</h3>
+<ol type="1">
+<li>Run the template’s data chunk, and open <code>parks</code> as a table. <em>(Step 4)</em></li>
+<li>In a new chunk with a comment, map the parks colored by <code>Playground_Equipment</code>. <em>(Step 5)</em></li>
+<li>In another chunk, count the parks with and without playground equipment with <code>table(parks$Playground_Equipment)</code>.</li>
+<li>Add a second-level heading and one sentence about your map, hide the code of your map chunk with <code>echo = FALSE</code>, and knit. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your knitted .html and the names of the parks with playground equipment to Part 3.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-trails">
+<h3 class="anchored" data-anchor-id="partner-b-trails">Partner B: Trails</h3>
+<ol type="1">
+<li>Run the template’s data chunk, and open <code>parks</code> as a table. <em>(Step 4)</em></li>
+<li>In a new chunk with a comment, map the parks colored by <code>Trails</code>. <em>(Step 5)</em></li>
+<li>In another chunk, count the parks with and without trails with <code>table(parks$Trails)</code>.</li>
+<li>Add a second-level heading and one sentence about your map, hide the code of your map chunk with <code>echo = FALSE</code>, and knit. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your knitted .html and the names of the parks with trails to Part 3.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<ol type="1">
+<li>Open both knitted files side by side. Check that each one hides the map code but still shows the map.</li>
+<li>Which parks have both playground equipment and trails?</li>
+<li>Where in town are those parks?</li>
+</ol>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, the number of parks with playground equipment and the number with trails, and the names of the parks that have both.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "6sOUMMx5ZQjHgKKF923phA==", "iv": "hNk8uyhXmqVcq2ny", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

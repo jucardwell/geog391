@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Sampling and Estimation – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-a070e22ccd590df19014d27c66912132.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#overview" href="#overview" id="toc-overview">Overview</a></li>
+<li><a class="nav-link" data-scroll-target="#populations-and-samples" href="#populations-and-samples" id="toc-populations-and-samples">Populations and Samples</a></li>
+<li><a class="nav-link" data-scroll-target="#sampling-designs" href="#sampling-designs" id="toc-sampling-designs">Sampling Designs</a></li>
+<li><a class="nav-link" data-scroll-target="#the-sampling-distribution" href="#the-sampling-distribution" id="toc-the-sampling-distribution">The Sampling Distribution</a></li>
+<li><a class="nav-link" data-scroll-target="#confidence-intervals" href="#confidence-intervals" id="toc-confidence-intervals">Confidence Intervals</a></li>
+<li><a class="nav-link" data-scroll-target="#reading-quiz" href="#reading-quiz" id="toc-reading-quiz">Reading Quiz</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">This Week</a>
+<a href="course_information.html">Course Information</a>
+<a href="schedule.html">Schedule</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Sampling and Estimation</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<section class="level2" id="overview">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>In most research, it is not possible to measure every member of a population. We cannot measure air quality at every location in North Carolina, survey every household in Durham, or count every tree in the Duke Forest. Instead, we collect a <strong>sample</strong> and use it to make inferences about the larger <strong>population</strong>. You have already seen that this introduces sampling uncertainty, because a different sample would produce a somewhat different result.</p>
+</section>
+<section class="level2" id="populations-and-samples">
+<h2 class="anchored" data-anchor-id="populations-and-samples">Populations and Samples</h2>
+<p>A <strong>population</strong> is the full set of individuals, objects, or locations that we are interested in, and a <strong>sample</strong> is the subset of the population that we actually observe. Values that describe a population are called <strong>parameters</strong>, and values that describe a sample are called <strong>statistics</strong>. We use sample statistics to estimate population parameters. By convention, population parameters are written with Greek letters and sample statistics are written with Latin letters:</p>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Population parameter</th>
+<th>Sample statistic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean</td>
+<td>μ</td>
+<td>x̄</td>
+</tr>
+<tr class="even">
+<td>Standard deviation</td>
+<td>σ</td>
+<td>s</td>
+</tr>
+<tr class="odd">
+<td>Proportion</td>
+<td>p</td>
+<td>p̂</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an estimate to be useful, the sample should be <strong>representative</strong> of the population. Two types of error can make a sample statistic differ from the population parameter.</p>
+<p><strong>Sampling error</strong> is the random difference between the sample and the population that occurs simply because we observed a subset. Sampling error cannot be eliminated, but it gets smaller as the sample size increases, and it can be quantified using probability.</p>
+<p><strong>Bias</strong> is a systematic difference between the sample and the population that is caused by how the sample was collected. For example, a survey about public transit conducted only at bus stops will overestimate transit use. Unlike sampling error, bias does not get smaller as the sample size increases, and it cannot be fixed with statistics.</p>
+</section>
+<section class="level2" id="sampling-designs">
+<h2 class="anchored" data-anchor-id="sampling-designs">Sampling Designs</h2>
+<p>The way a sample is selected is called the <strong>sampling design</strong>. In a <strong>probability sample</strong>, every member of the population has a known, nonzero chance of being selected, and classical statistical inference assumes a probability sample. In a <strong>non-probability sample</strong>, such as a convenience sample (surveying whoever is easiest to reach) or a volunteer sample, there is no way to know how representative the sample is. Remember that much geographic data is not a planned sample at all (these are the natural samples you have already seen).</p>
+<p>The common probability sampling designs are:</p>
+<ul>
+<li>In <strong>simple random sampling</strong>, every member of the population has an equal chance of being selected, and every selection is independent of the others. For instance, we could randomly select 200 addresses from a list of all addresses in Chapel Hill.</li>
+<li>In <strong>systematic sampling</strong>, members are selected at a regular interval (for instance, every 10th address on a list). Systematic sampling is easy to carry out, but it can be biased if there is a pattern in the list that lines up with the sampling interval.</li>
+<li>In <strong>stratified sampling</strong>, the population is divided into groups (strata) that share a characteristic, and a random sample is taken within each group. For example, a statewide survey might sample separately within urban, suburban, and rural counties to make sure each is represented. Stratified sampling is useful when the groups are different from one another and we want precise estimates for each group.</li>
+<li>In <strong>cluster sampling</strong>, the population is divided into groups (clusters), a random set of clusters is selected, and every member (or a random sample of members) within the selected clusters is observed. For example, we could randomly select 20 census block groups and survey households within them. Cluster sampling is often cheaper, since data collection is concentrated in fewer places, but it usually produces less precise estimates because members of the same cluster tend to be similar.</li>
+</ul>
+<section class="level3" id="spatial-sampling-designs">
+<h3 class="anchored" data-anchor-id="spatial-sampling-designs">Spatial Sampling Designs</h3>
+<p>When the population is a continuous surface (like elevation, soil moisture, or air quality), we sample <strong>locations</strong>. The same designs apply, but they are carried out in space:</p>
+<ul>
+<li>In <strong>random spatial sampling</strong>, sample locations are randomly placed across the study region. By chance, random sampling can leave large gaps or create clusters of sample points.</li>
+<li>In <strong>systematic (grid) sampling</strong>, sample locations are placed on a regular grid. Grid sampling gives even coverage of the study area, which is useful when we want to estimate values at unsampled locations (which we will do later in this course), but it can miss patterns that occur at a smaller scale than the grid spacing or that line up with the grid.</li>
+<li>In <strong>stratified spatial sampling</strong>, the study region is divided into zones (for instance, land cover types or ecoregions), and sample locations are randomly placed within each zone, which ensures that every zone is represented.</li>
+<li>In <strong>transect sampling</strong>, samples are taken at intervals along a line (for instance, from the coast inland, or across an urban to rural gradient). Transects are useful for studying how a variable changes along a known gradient.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="Four panels showing random, systematic grid, stratified, and transect sample locations" class="img-fluid figure-img" src="readings/media/sampling-and-estimation/se_sampling_designs.png"/></p>
+<figcaption>Random, systematic, stratified, and transect spatial sampling designs</figcaption>
+</figure>
+</div>
+<p>Because of spatial dependence, sample points located close together tend to have similar values, which means they provide less independent information than sample points that are farther apart. This is one reason that systematic and stratified designs are often preferred for spatial sampling.</p>
+<p>In practice, a lot of spatial data does not come from a planned sampling design. Air quality monitors, for example, are placed where agencies or individuals decide to put them. The EPA’s regulatory PM2.5 monitors in North Carolina are concentrated in and around larger cities, and low-cost sensor networks (like PurpleAir) tend to be more common in wealthier neighborhoods. Neither network is a random sample of locations, which can bias estimates of air quality across the state.</p>
+</section>
+</section>
+<section class="level2" id="the-sampling-distribution">
+<h2 class="anchored" data-anchor-id="the-sampling-distribution">The Sampling Distribution</h2>
+<p>If we took one random sample of 50 PM2.5 readings and calculated the mean, we would get one estimate of the population mean. If we took another random sample of 50, we would get a slightly different estimate. If we repeated this many times, we could plot all of the sample means as a histogram. This distribution of a statistic across repeated samples is called the <strong>sampling distribution</strong>.</p>
+<p>The sampling distribution is a theoretical idea, since in real research we usually only have one sample. However, it is the foundation of statistical inference, because it tells us how much a sample statistic is likely to vary from the true population value.</p>
+<p>The standard deviation of the sampling distribution is called the <strong>standard error (SE)</strong>. For the sample mean:</p>
+<p><span class="math display">\[
+SE = \frac{\sigma}{\sqrt{n}}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li>σ = population standard deviation (in practice, estimated using the sample standard deviation, s)</li>
+<li>n = sample size</li>
+</ul>
+<p>It is important to keep the standard error and the standard deviation separate. The standard deviation describes how much individual observations vary, and the standard error describes how much the sample <em>mean</em> varies from sample to sample. Because n is in the denominator, the standard error gets smaller as the sample size increases, which means that larger samples produce more precise estimates. However, because of the square root, the sample size must be four times as large to cut the standard error in half.</p>
+<section class="level3" id="the-central-limit-theorem">
+<h3 class="anchored" data-anchor-id="the-central-limit-theorem">The Central Limit Theorem</h3>
+<p>The <strong>Central Limit Theorem (CLT)</strong> states that, for a sufficiently large sample size, the sampling distribution of the sample mean will be approximately normally distributed, <em>regardless of the shape of the population distribution</em>. The sampling distribution will be centered on the population mean (μ), with a standard deviation equal to the standard error.</p>
+<p>This is a very useful result. Many geographic variables, like income or population density, are strongly skewed. The CLT tells us that even if the population is skewed, the means of repeated samples will still follow a normal distribution, which means we can use the normal distribution to calculate probabilities about the sample mean. A common rule of thumb is that a sample size of 30 or more is large enough for the CLT to apply, although strongly skewed populations may require larger samples.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="A right-skewed population distribution and the sampling distributions of the mean for n = 5, 30, and 100" class="img-fluid figure-img" src="readings/media/sampling-and-estimation/se_clt.png"/></p>
+<figcaption>The Central Limit Theorem (simulated data). The population is strongly right skewed, but the distribution of sample means becomes narrower and closer to normal (red line) as the sample size increases.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section class="level2" id="confidence-intervals">
+<h2 class="anchored" data-anchor-id="confidence-intervals">Confidence Intervals</h2>
+<p>A single sample statistic is called a <strong>point estimate</strong>. Because of sampling error, we know that the point estimate is almost certainly not exactly equal to the population parameter. A <strong>confidence interval</strong> gives a range of plausible values for the population parameter, based on the point estimate and the standard error.</p>
+<p>The general form of a confidence interval is:</p>
+<p><span class="math display">\[
+\text{point estimate} \pm (\text{critical value} \times SE)
+\]</span></p>
+<p>The critical value times the standard error is called the <strong>margin of error</strong>. The critical value comes from a probability distribution and depends on the <strong>confidence level</strong>, which is most commonly 95%.</p>
+<section class="level3" id="confidence-intervals-for-a-mean">
+<h3 class="anchored" data-anchor-id="confidence-intervals-for-a-mean">Confidence Intervals for a Mean</h3>
+<p>If the population standard deviation (σ) is known, the confidence interval uses the z-distribution (the standard normal distribution):</p>
+<p><span class="math display">\[
+\bar{x} \pm z^* \frac{\sigma}{\sqrt{n}}
+\]</span></p>
+<p>For a 95% confidence interval, z* = 1.96, since 95% of the area under the standard normal curve falls within 1.96 standard deviations of the mean.</p>
+<p>In practice, we almost never know σ, so we estimate it with the sample standard deviation (s). This adds more uncertainty, so we use the <strong>t-distribution</strong> instead of the z-distribution:</p>
+<p><span class="math display">\[
+\bar{x} \pm t^* \frac{s}{\sqrt{n}}
+\]</span></p>
+<p>The t-distribution is bell-shaped like the normal distribution but has heavier tails, which produces a wider interval. The shape of the t-distribution depends on the <strong>degrees of freedom</strong> (n − 1), and as the sample size increases, the t-distribution gets closer and closer to the normal distribution.</p>
+</section>
+<section class="level3" id="confidence-intervals-for-a-proportion">
+<h3 class="anchored" data-anchor-id="confidence-intervals-for-a-proportion">Confidence Intervals for a Proportion</h3>
+<p>For a proportion, such as the proportion of households with solar panels, the standard error is:</p>
+<p><span class="math display">\[
+SE = \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+\]</span></p>
+<p>and the confidence interval is:</p>
+<p><span class="math display">\[
+\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+\]</span></p>
+<p>For example, if 36 out of 300 randomly sampled households in a community have solar panels, p̂ = 0.12, the standard error is about 0.019, and the 95% confidence interval is approximately 0.12 ± 0.037, or 8.3% to 15.7%.</p>
+</section>
+<section class="level3" id="interpreting-confidence-intervals">
+<h3 class="anchored" data-anchor-id="interpreting-confidence-intervals">Interpreting Confidence Intervals</h3>
+<p>A 95% confidence interval means that if we repeated the sampling process many times and calculated a confidence interval from each sample, about 95% of those intervals would contain the true population parameter. The population parameter is a fixed value, so any one interval either contains it or does not, which means it is incorrect to say that there is a 95% probability that the parameter is in this particular interval. The 95% describes how often the <em>method</em> produces an interval that contains the parameter.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img alt="25 confidence intervals from repeated samples around the true population mean, with intervals that miss highlighted in red" class="img-fluid figure-img" src="readings/media/sampling-and-estimation/se_repeated_cis.png"/></p>
+<figcaption>95% confidence intervals from 25 repeated random samples (simulated data). Intervals in red do not contain the true population mean.</figcaption>
+</figure>
+</div>
+<p>The width of a confidence interval depends on the confidence level, the variability in the data, and the sample size. A higher confidence level (e.g., 99% instead of 95%) requires a larger critical value, which produces a wider interval. More variability in the data (a larger s) also produces a wider interval. A larger sample produces a smaller standard error, which produces a narrower interval.</p>
+</section>
+<section class="level3" id="margins-of-error-in-census-data">
+<h3 class="anchored" data-anchor-id="margins-of-error-in-census-data">Margins of Error in Census Data</h3>
+<p>One place you will see confidence intervals regularly is the American Community Survey (ACS). Unlike the decennial census, the ACS is a sample survey, so every ACS estimate comes with a <strong>margin of error (MOE)</strong>, which the Census Bureau reports at the 90% confidence level. For small areas like census tracts and block groups, the sample sizes are small and the margins of error can be very large compared to the estimate. When you compare two tracts, check whether their confidence intervals overlap before concluding that one is actually higher than the other.</p>
+</section>
+</section>
+<section class="level2 unnumbered" id="reading-quiz">
+<h2 class="unnumbered anchored" data-anchor-id="reading-quiz">Reading Quiz</h2>
+<div class="reading-quiz" data-quiz="sampling-and-estimation">
+</div>
+</section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 10, 2026 at 12:35 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>
