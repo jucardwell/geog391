@@ -1,6 +1,8 @@
 ---
 title: "The Quantitative Revolution"
 reading: quantitative-revolution
+ai: revised
+ai-source: "Based on my Spring 2026 lecture slides."
 ---
 
 ## Overview
@@ -95,7 +97,7 @@ Many geographers now practice **critical quantitative geography**, which uses nu
 
 Finally, the explosion of "new school" spatial data (from smartphones, sensors, and social media) has led to new fields like **geographic data science**, which in many ways continue the Quantitative Revolution's goals with much larger datasets and much more computing power.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="quantitative-revolution"}
 :::

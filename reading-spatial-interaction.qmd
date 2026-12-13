@@ -1,6 +1,7 @@
 ---
 title: "Spatial Interaction"
 reading: spatial-interaction
+ai: generated
 ---
 
 ## Overview
@@ -88,7 +89,7 @@ A strong distance decay shows that flows and distance are associated, and it doe
 
 Two places of the same size and the same distance apart can also have very different flows because of wages, housing costs, highways, universities or military bases, none of which are in the simple model. Large differences between observed and predicted flows (the residuals) are often the most interesting part of the analysis, because they point to the processes that the model leaves out (also, ask yourself which places in North Carolina you would expect to have much larger flows than the model predicts).
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="spatial-interaction"}
 :::

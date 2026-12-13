@@ -1,5 +1,6 @@
 ---
 title: "Facilitated Discussion on AI"
+ai: generated
 ---
 
 Read the [Course AI Policy](course_information.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.

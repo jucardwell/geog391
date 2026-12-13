@@ -1,6 +1,7 @@
 ---
 title: "Geodemographic Clustering"
 css: styles/tutorial.css
+ai: generated
 ---
 
 ```{=html}

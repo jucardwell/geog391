@@ -5,6 +5,7 @@ aliases:
   - schedule.html
 toc: false
 page-layout: full
+ai: revised
 ---
 
 {{< include _generated/week.md >}}

@@ -1,6 +1,7 @@
 ---
 title: "Spatial Autocorrelation"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -130,7 +131,7 @@ pov_moran <- moran.mc(nc_counties$pct_pov, nb2listw(poly2nb(nc_counties)), nsim 
 
 Moran's I is `r fmt(pov_moran$statistic)` with a p-value of `r fmt(pov_moran$p.value, 3)`, so high-poverty counties tend to sit near other high-poverty counties.
 
-## Day 1 Partner Practice {#partner-practice}
+## Day 1 Partner Practice {#partner-practice ai="generated"}
 
 Partner A uses mean PM2.5 (µg/m³) from 2016 to 2020 for `r fmt(nrow(pm), 0)` North Carolina census tracts, from the [CDC Environmental Public Health Tracking Network](https://ephtracking.cdc.gov/). Partner B uses `avg_sat_score` for `r nrow(schools)` North Carolina public high schools. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -168,7 +169,7 @@ When you finish, bring your Moran's I, its p-value and your scatterplot to Day 1
 :::
 ::::
 
-## Day 1 Together {#together}
+## Day 1 Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Both results are significant. Which variable is more strongly autocorrelated, and how can you tell from the scatterplots?
@@ -285,7 +286,7 @@ k_gclus <- ifelse(k_gp < 0.05, ifelse(as.numeric(k_gi) > 0, "Hot spot", "Cold sp
 
 `r sum(k_gclus == "Hot spot")` counties are hot spots and `r sum(k_gclus == "Cold spot")` are cold spots. `r sum(k_gclus == "Hot spot" & k_clus == "High-High")` of the hot spots are also High-High in the LISA map. Rowan County is a High-Low outlier in the LISA map but part of the cold spot in the Gi\* map, because its own poverty rate is averaged with the low rates in neighboring Iredell and Cabarrus.
 
-## Day 2 Partner Practice {#partner-practice-2}
+## Day 2 Partner Practice {#partner-practice-2 ai="generated"}
 
 Each partner keeps the same data, neighbors and weights from Day 1. Each task tells you in parentheses which Day 2 step to reuse.
 
@@ -317,7 +318,7 @@ When you finish, bring your counts and your two maps to Day 2 Together.
 :::
 ::::
 
-## Day 2 Together {#together-2}
+## Day 2 Together {#together-2 ai="generated"}
 
 1. Fill in the table.
 2. Put your maps side by side. Do any High-High PM2.5 areas line up with Low-Low SAT areas, or the other way around?
@@ -338,7 +339,7 @@ When you finish, bring your counts and your two maps to Day 2 Together.
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy both tables, add two or three sentences naming where each variable's High-High and Low-Low clusters are, and add one sentence on how the Gi\* hot and cold spots differ from the LISA clusters.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 pm_w <- nb2listw(poly2nb(pm, queen = TRUE), style = "W", zero.policy = TRUE)

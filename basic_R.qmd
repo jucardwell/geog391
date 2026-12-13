@@ -1,6 +1,7 @@
 ---
 title: "Working in R and RStudio"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -112,7 +113,7 @@ tm_shape(parks) + tm_dots("Park_Hours", size = 0.8)
 
 The bottom of the template shows how to make headings, **bold** and *italic* text, and the chunk options that hide code (`echo = FALSE`) or hide everything (`include = FALSE`).
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners work in their own copy of the template. Partner A maps which parks have playground equipment (`Playground_Equipment`), and Partner B maps which parks have trails (`Trails`). Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -140,7 +141,7 @@ When you finish, bring your knitted .html and the names of the parks with trails
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Open both knitted files side by side. Check that each one hides the map code but still shows the map.
 2. Which parks have both playground equipment and trails?
@@ -150,7 +151,7 @@ When you finish, bring your knitted .html and the names of the parks with trails
 Each pair turns in one exit ticket before leaving. Write both of your names on it, the number of parks with playground equipment and the number with trails, and the names of the parks that have both.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 n_play <- sum(parks$Playground_Equipment == "Yes")

@@ -1,6 +1,7 @@
 ---
 title: "Regression and Spatial Regression"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -127,7 +128,7 @@ lm.morantest(ols_model, county_w, zero.policy = TRUE)
 
 The residuals' Moran's I is `r fmt(lm.morantest(ols_key, cov_w_key, zero.policy = TRUE)$estimate[1])` (p `r pv(lm.morantest(ols_key, cov_w_key, zero.policy = TRUE)$p.value)`), so the OLS residuals are spatially autocorrelated.
 
-## Day 1 Partner Practice {#partner-practice}
+## Day 1 Partner Practice {#partner-practice ai="generated"}
 
 Both partners model `pct_no_health_insur`, the percent of people without health insurance, for North Carolina's 100 counties from the 2019 to 2023 [American Community Survey](https://www.census.gov/programs-surveys/acs.html). Partner A uses `pct_pov` (percent in poverty) as the predictor, and Partner B uses `pct_hisp` (percent Hispanic or Latino). Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -161,7 +162,7 @@ When you finish, bring your slope, p-value, R-squared, residual Moran's I and re
 :::
 ::::
 
-## Day 1 Together {#together}
+## Day 1 Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Write each slope as a plain sentence, for example "each additional point of poverty goes with ___ more points uninsured."
@@ -230,7 +231,7 @@ moran.test(residuals(lag_model), county_w, zero.policy = TRUE)
 
 Both simple tests are significant, and only the robust lag test is, so the tests point to a lag model. The lag model also has the lowest AIC (`r fmt(AIC(lag_key), 1)`, compared with `r fmt(AIC(err_key), 1)` for the error model and `r fmt(AIC(ols_key), 1)` for OLS). Rho is `r fmt(lag_key$rho)`, so a county's drop in workplace visits moves with its neighbors' drops. In a lag model the `pct_bachelors` coefficient (`r fmt(coef(lag_key)["pct_bachelors"])`) is not directly comparable with the OLS slope (`r fmt(coef(ols_key)[2])`), because a change in one county also spills over to its neighbors. `impacts(lag_model, listw = county_w)` adds those spillovers and gives a total effect of `r fmt(impacts(lag_key, listw = cov_w_key)$total)`.
 
-## Day 2 Partner Practice {#partner-practice-2}
+## Day 2 Partner Practice {#partner-practice-2 ai="generated"}
 
 Each partner keeps the same model, neighbors and weights from Day 1. Each task tells you in parentheses which Day 2 step to reuse.
 
@@ -258,7 +259,7 @@ When you finish, bring your LM test choice, coefficients, AICs and residual Mora
 :::
 ::::
 
-## Day 2 Together {#together-2}
+## Day 2 Together {#together-2 ai="generated"}
 
 1. Fill in the table.
 2. Did the Lagrange multiplier tests and AIC point to the same model?
@@ -273,7 +274,7 @@ When you finish, bring your LM test choice, coefficients, AICs and residual Mora
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 w_key <- nb2listw(poly2nb(nc_counties, queen = TRUE), style = "W")

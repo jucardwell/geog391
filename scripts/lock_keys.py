@@ -97,10 +97,15 @@ def lock_page(path: pathlib.Path, codeword: str | None) -> bool:
     heading = section.find(["h1", "h2", "h3"])
     if heading is not None:
         heading.extract()
+    ai_tag = section.find(class_="ai-tag")  # keep the AI disclosure visible
+    if ai_tag is not None:
+        ai_tag.extract()
     inner = section.decode_contents()
     section.clear()
     if heading is not None:
         section.append(heading)
+    if ai_tag is not None:
+        section.append(ai_tag)
 
     if not codeword:
         note = soup.new_tag("p")

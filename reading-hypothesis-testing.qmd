@@ -1,6 +1,8 @@
 ---
 title: "Hypothesis Testing"
 reading: hypothesis-testing
+ai: generated
+ai-source: "Based on my Spring 2026 lecture slides."
 ---
 
 ## Overview
@@ -122,7 +124,7 @@ For this reason, you should report the **effect size**, which describes the magn
 
 When you interpret a result, ask yourself whether the difference is large enough to matter for the people or places being studied, in addition to whether it is significant.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="hypothesis-testing"}
 :::

@@ -1,5 +1,6 @@
 ---
 title: "Kwan and Schwanen Discussion"
+ai: generated
 ---
 
 Read [The Quantitative Revolution](reading-quantitative-revolution.qmd) and Kwan and Schwanen (2009), [Quantitative Revolution 2: The Critical (Re)Turn](https://doi.org/10.1080/00330120902931903), before class. As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Next to each one, write a short note on why you marked it or a question it raises. Bring your marked copy (paper or digital) to class.

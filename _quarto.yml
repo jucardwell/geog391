@@ -25,6 +25,9 @@ website:
   page-navigation: false
   search: false
 
+filters:
+  - filters/ai-tag.lua
+
 format:
   html:
     theme:

@@ -1,6 +1,7 @@
 ---
 title: "Point Pattern Analysis"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -199,7 +200,7 @@ plot(station_l_inhom, legend = FALSE,
 
 In both plots the black line is the observed L(r) − r, the dashed red line is the expected value (0) and the gray band is the envelope. Against CSR, the stations are `r l_desc(station_l_csr)`. Against the inhomogeneous model, they are `r l_desc(station_l_inhom)`.
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners use all of North Carolina as the window. Partner A analyzes the `r nrow(nc_hosp)` licensed hospitals from [NC OneMap](https://www.nconemap.gov/datasets/hospitals), and Partner B analyzes the `r nrow(schools)` public high schools that reported an average SAT score. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -241,7 +242,7 @@ When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, A
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Compare your density maps. Where is each pattern most intense?
@@ -257,7 +258,7 @@ When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, A
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences describing the first-order and second-order structure of each pattern, with one process hypothesis for each.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 nc_outline <- st_union(nc_counties)

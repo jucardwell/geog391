@@ -1,5 +1,6 @@
 ---
 title: "Spatial Data Exploration"
+ai: edited
 ---
 
 Before using any spatial dataset, ask who produced it and why, how it is organized and stored, what its resolution is, how its attributes are represented and where its errors could come from. With a partner, answer those questions for both datasets below. Then decide whether each dataset can answer each research question.

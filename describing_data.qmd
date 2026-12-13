@@ -1,6 +1,7 @@
 ---
 title: "Describing Data"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -148,7 +149,7 @@ ggplot(climate_normals, aes(y = summer_temp)) +
   labs(y = "Summer temperature (°F)")
 ```
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners describe `pct_no_veh`, the percent of households without a vehicle, from the 2019 to 2023 [American Community Survey](https://data.census.gov/). Partner A uses North Carolina's 100 counties and Partner B uses its census tracts. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -184,7 +185,7 @@ When you finish, bring the mean, median, standard deviation and maximum to Part 
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Fill in the table with both sets of numbers.
 2. Explain to each other why the tract numbers are so much more spread out than the county numbers.
@@ -199,7 +200,7 @@ When you finish, bring the mean, median, standard deviation and maximum to Part 
 Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the eight numbers from the table, and add two or three sentences saying which scale the transit agency should use and why.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 describe <- function(d) {

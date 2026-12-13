@@ -1,6 +1,8 @@
 ---
 title: "Describing Spatial Data"
 reading: describing-spatial-data
+ai: generated
+ai-source: "Based on my Spring 2026 lecture slides."
 ---
 
 ## Overview
@@ -97,7 +99,7 @@ The mean center, standard distance, and standard deviational ellipse are calcula
 
 Spatial descriptive statistics are useful for describing and comparing spatial distributions, but they do not tell us *why* features are arranged the way they are, or whether the pattern is different from what we would expect by chance. We will answer those questions later in this class with point pattern analysis.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="describing-spatial-data"}
 :::

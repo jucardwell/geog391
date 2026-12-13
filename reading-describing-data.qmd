@@ -1,6 +1,8 @@
 ---
 title: "Describing Data"
 reading: describing-data
+ai: generated
+ai-source: "Based on my Spring 2026 lecture slides."
 ---
 
 ## Overview
@@ -134,7 +136,7 @@ This happens because aggregating data to larger units averages out local variati
 
 Another issue to be aware of is the difference between describing **places** and describing **people**. The mean of a variable across census tracts gives each tract equal weight, regardless of how many people live there, so a rural tract with 1,500 residents counts the same as an urban tract with 8,000 residents. If you want to describe the typical *person*, a population-weighted mean is more appropriate.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="describing-data"}
 :::

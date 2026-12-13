@@ -69,6 +69,9 @@ summary:focus-visible, [tabindex]:focus-visible, .nav-link:focus-visible {
   a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 }
 
+// AI disclosure tags (filters/ai-tag.lua)
+.ai-tag p { font-size: 0.95rem; color: $muted; margin: 0 0 1rem; }
+
 .course-foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
   padding: 10px 24px; border-top: 1px solid $ink; font-size: 12px; color: $muted;

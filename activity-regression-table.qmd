@@ -1,5 +1,6 @@
 ---
 title: "Reading a Regression Table"
+ai: generated
 ---
 
 Before class, read [MLU-Explain: Linear Regression](https://mlu-explain.github.io/linear-regression/).
