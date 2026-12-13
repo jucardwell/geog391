@@ -230,7 +230,7 @@
   }
   function classDays(test) {
     return rows.filter(test).map(function (r) {
-      return '<a href="schedule.html">' + esc(r.label) + ', ' + esc(r.topic) + '</a>';
+      return '<a href="index.html#full-schedule">' + esc(r.label) + ', ' + esc(r.topic) + '</a>';
     }).join('');
   }
 
