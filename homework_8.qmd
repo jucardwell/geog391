@@ -10,8 +10,8 @@ For this assignment you will create a well-designed knitted .html report that us
 
 North Carolina expanded Medicaid in December 2023, but many eligible residents still have not enrolled. You are an analyst at the North Carolina Department of Health and Human Services. The outreach team has a limited budget and wants to know two things before it plans the next enrollment campaign:
 
-1. **Do the factors linked to being uninsured differ from place to place?** If poverty or language barriers matter more in some regions than others, a single statewide message will miss people.
-2. **What kinds of places need different outreach strategies?** The team wants a small number of neighborhood types it can design campaigns around, rather than 2,600 individual census tracts.
+1. Do the factors linked to being uninsured differ from place to place? If poverty or language barriers matter more in some regions than others, a single statewide message will miss people.
+2. What kinds of places need different outreach strategies? The team wants a small number of neighborhood types it can design campaigns around, rather than 2,600 individual census tracts.
 
 ## Task
 

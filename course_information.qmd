@@ -143,13 +143,13 @@ Outside of class, you can use AI for non-content-generating purposes. Non-conten
 
 You may also use AI tools for limited content-generating tasks. The only acceptable content-generating tasks are:
 
-- **Code for one task at a time.** You can use AI to write or debug the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
+- You can use AI to write or debug the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
     - When you ask for new code, describe the one task you want to do in your own words.
     - When you debug, a single task is the code the error message points to, plus the minimal surrounding context needed to make the problem legible. Your debugging prompt must include (1) your description of the problem, (2) the exact error message and (3) a direct, specific question.
     - All of your code **must** use the functions, methods and commands in the [Command Compendium](command.qmd). Do not use functions or methods that are not in the Command Compendium.
-- **Writing for one piece at a time.** You can use AI to refine and extend writing and ideas that you produced first, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
-- **Workflows built on your own ideas.** Once you have an idea, you can use AI to suggest components of a workflow. A suggested workflow can name functions from the Command Compendium, but it should not include large chunks of code.
-- **Small-scale image generation** for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
+- You can use AI to refine and extend writing and ideas that you produced first, one piece at a time, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
+- Once you have your own idea, you can use AI to suggest components of a workflow. A suggested workflow can name functions from the Command Compendium, but it should not include large chunks of code.
+- You can use AI to generate small-scale images for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
 
 ### Citing AI Use
 
