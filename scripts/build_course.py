@@ -183,7 +183,6 @@ def main():
     def due_html(due):
         return "<br>".join(due_one(d.strip()) for d in (due or "").split(";")) if due else ""
 
-    quiz_slugs = {p.stem for p in (ROOT / "quizzes").glob("*.json")}
 
     def readings_html(items):
         parts = []
@@ -191,8 +190,6 @@ def main():
             if it["href"]:
                 title = esc(it["title"]) + (f', {esc(it["section"])}' if it.get("section") else "")
                 parts.append(f'<a href="{esc(it["href"])}">{title}</a>')
-                if it.get("slug") and it["slug"] in quiz_slugs:
-                    parts.append(f'<a href="{esc(it["page"])}#reading-quiz">Reading quiz</a>')
             elif it.get("soon"):
                 parts.append(f'{esc(it["title"])} <span class="muted">(coming soon)</span>')
             else:
