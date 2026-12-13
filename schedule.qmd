@@ -1,7 +1,0 @@
----
-title: "Schedule"
-toc: false
-page-layout: full
----
-
-{{< include _generated/schedule.md >}}
