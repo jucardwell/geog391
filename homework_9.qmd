@@ -1,5 +1,6 @@
 ---
 title: "Homework 9: Mapping Summer Heat Across North Carolina"
+ai: generated
 ---
 
 ## Overview

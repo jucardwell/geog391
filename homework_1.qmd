@@ -1,5 +1,6 @@
 ---
 title: "Homework 1: Critiquing a Quantitative Spatial Argument"
+ai: edited
 ---
 
 ## Overview

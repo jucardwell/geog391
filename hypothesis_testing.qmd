@@ -1,6 +1,7 @@
 ---
 title: "Hypothesis Testing"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -134,7 +135,7 @@ ggplot(summer_temp, aes(x = diff)) +
 t.test(summer_temp$av_summer_2010_2020, summer_temp$av_summer_2000_2010, paired = TRUE)
 ```
 
-## Day 1 Partner Practice {#partner-practice}
+## Day 1 Partner Practice {#partner-practice ai="generated"}
 
 Both partners use workplace mobility for North Carolina's 100 counties in 2020, from the [Google COVID-19 Community Mobility Reports](https://www.google.com/covid19/mobility/). `workplace_change` is the percent change in visits to workplaces from March to May 2020, compared with before the pandemic, and `workplace_change_may_dec` is the same for May to December 2020. Negative numbers mean fewer visits. Partner A compares rural and non-rural counties, and Partner B compares the two time periods. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -168,7 +169,7 @@ When you finish, bring your hypotheses, p-value and effect size to Day 1 Togethe
 :::
 ::::
 
-## Day 1 Together {#together}
+## Day 1 Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Which result is larger in real terms, the gap between rural and non-rural counties or the change over time?
@@ -236,7 +237,7 @@ inc_test$expected
 
 `r fmt(100 * prop.table(table(acs$rural, acs$low_inc), 1)["rural", "low income"], 1)`% of rural tracts are low income, compared with `r fmt(100 * prop.table(table(acs$rural, acs$low_inc), 1)["non-rural", "low income"], 1)`% of non-rural tracts, and the p-value is far below 0.05, so we reject H0.
 
-## Day 2 Partner Practice {#partner-practice-2}
+## Day 2 Partner Practice {#partner-practice-2 ai="generated"}
 
 Both partners use the same `acs` tracts. Partner A tests whether rural status and commute are related, and Partner B tests whether income and commute are related. Each task tells you in parentheses which Day 2 step to reuse.
 
@@ -264,7 +265,7 @@ When you finish, bring your table, the percentage of each group with a high comm
 :::
 ::::
 
-## Day 2 Together {#together-2}
+## Day 2 Together {#together-2 ai="generated"}
 
 1. Fill in the table.
 2. One of you should reject H0 and one should not. Use your row percentages to explain why.
@@ -279,7 +280,7 @@ When you finish, bring your table, the percentage of each group with a high comm
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining each result in plain language, using the percentages.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 a_test <- t.test(workplace_change ~ rural, data = mobility, var.equal = TRUE)

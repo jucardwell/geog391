@@ -1,6 +1,7 @@
 ---
 title: "Spatial Interaction"
 css: styles/tutorial.css
+ai: generated
 ---
 
 ```{=html}

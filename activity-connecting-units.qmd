@@ -1,5 +1,6 @@
 ---
 title: "Connecting Units 1 and 2"
+ai: edited
 ---
 
 In groups of three, draw a concept map on paper that connects the ideas from Units 1 and 2. Put "Spatial Pattern" in the center. Put each concept in a box, connect related concepts with arrows, and write a short phrase on each arrow that explains the relationship.

@@ -1,6 +1,8 @@
 ---
 title: "Sampling and Estimation"
 reading: sampling-and-estimation
+ai: generated
+ai-source: "Based on my Spring 2026 lecture slides."
 ---
 
 ## Overview
@@ -134,7 +136,7 @@ The width of a confidence interval depends on the confidence level, the variabil
 
 One place you will see confidence intervals regularly is the American Community Survey (ACS). Unlike the decennial census, the ACS is a sample survey, so every ACS estimate comes with a **margin of error (MOE)**, which the Census Bureau reports at the 90% confidence level. For small areas like census tracts and block groups, the sample sizes are small and the margins of error can be very large compared to the estimate. When you compare two tracts, check whether their confidence intervals overlap before concluding that one is actually higher than the other.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="sampling-and-estimation"}
 :::

@@ -1,6 +1,7 @@
 ---
 title: "Mapping with tmap"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -133,7 +134,7 @@ tm_shape(triangle) +
   tm_basemap("Esri.WorldGrayCanvas")
 ```
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners map `med_house_val`, the median value of owner-occupied homes, for the `r nrow(meck)` census tracts in Mecklenburg County (Charlotte). Partner A uses equal interval classes and Partner B uses quantile classes. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -166,7 +167,7 @@ When you finish, bring your class breaks and the number of tracts in each class 
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Put your two maps side by side and fill in the table.
 2. Find a tract that is in the top class on one map but not on the other, and explain why.
@@ -181,7 +182,7 @@ When you finish, bring your class breaks and the number of tracts in each class 
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the class breaks and counts from the table, and add two or three sentences saying which map the nonprofit should use and why.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 x <- meck$med_house_val[!is.na(meck$med_house_val)]

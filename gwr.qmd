@@ -1,6 +1,7 @@
 ---
 title: "Geographically Weighted Regression"
 css: styles/tutorial.css
+ai: generated
 ---
 
 ```{=html}

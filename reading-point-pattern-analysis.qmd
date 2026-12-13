@@ -1,6 +1,7 @@
 ---
 title: "Point Pattern Analysis"
 reading: point-pattern-analysis
+ai: edited
 ---
 
 ## Overview
@@ -209,7 +210,7 @@ Every point pattern result depends on two choices made by the analyst, the scale
 
 The second is the **study window**. The window defines where events could have occurred. If the window is much larger than the area where events can actually happen (for instance, using a whole county as the window for a pattern of events that can only occur in its city), the pattern will look clustered even if events are random within the city. Points near the edge of the window also have fewer possible neighbors, which is why edge corrections are used. The window should be chosen to match the area where the process could actually produce events.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="point-pattern-analysis"}
 :::

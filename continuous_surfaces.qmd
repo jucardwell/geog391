@@ -1,6 +1,7 @@
 ---
 title: "Continuous Surfaces"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -138,7 +139,7 @@ heat_rmse <- sapply(c(1, 2, 3), function(p) rmse(krige.cv(value ~ 1, locations =
 
 The RMSE is `r fmt(heat_rmse[1])`°F for power 1, `r fmt(heat_rmse[2])`°F for power 2 and `r fmt(heat_rmse[3])`°F for power 3, so power 2 predicts the stations best.
 
-## Day 1 Partner Practice {#partner-practice}
+## Day 1 Partner Practice {#partner-practice ai="generated"}
 
 Both partners use the average daily high temperature in January (°F) at `r nrow(jan_temp)` weather stations across North Carolina, in NC State Plane (feet). Partner A interpolates with power 1 and Partner B with power 3. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -171,7 +172,7 @@ When you finish, bring your map and RMSE to Day 1 Together.
 :::
 ::::
 
-## Day 1 Together {#together}
+## Day 1 Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Put your maps side by side. Which surface is smoother, and which shows bullseyes around stations?
@@ -250,7 +251,7 @@ heat_krige_rmse <- rmse(krige.cv(value ~ 1, locations = ~x + y, data = heat_df_k
 
 Kriging's RMSE is `r fmt(heat_krige_rmse)`°F, compared with `r fmt(heat_rmse[2])`°F for IDW with power 2. With this many stations the two are close, and kriging adds a map of where its predictions are least certain.
 
-## Day 2 Partner Practice {#partner-practice-2}
+## Day 2 Partner Practice {#partner-practice-2 ai="generated"}
 
 Both partners krige the January temperatures from Day 1. Partner A fits a spherical model and Partner B fits an exponential model. Each task tells you in parentheses which Day 2 step to reuse.
 
@@ -278,7 +279,7 @@ When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Tog
 :::
 ::::
 
-## Day 2 Together {#together-2}
+## Day 2 Together {#together-2 ai="generated"}
 
 1. Fill in the table, and add your best IDW RMSE from Day 1.
 2. Which variogram model predicts better? Which would `fit.variogram()` have chosen if you gave it both?
@@ -294,7 +295,7 @@ When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Tog
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 jan_df <- data.frame(x = st_coordinates(jan_temp)[, 1], y = st_coordinates(jan_temp)[, 2], value = jan_temp$value)

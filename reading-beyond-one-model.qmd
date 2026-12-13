@@ -1,6 +1,7 @@
 ---
 title: "Beyond One Model: GWR, Clustering and PCA"
 reading: beyond-one-model
+ai: generated
 ---
 
 ## Overview
@@ -180,7 +181,7 @@ Like cluster names, component names (such as "disadvantage") are our interpretat
 
 Finally, a single component rarely captures everything. In the example above, 55% of the variation is not in PC1, so mapping only PC1 hides patterns (like age) that are captured by the other components.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="beyond-one-model"}
 :::

@@ -1,6 +1,7 @@
 ---
 title: "Probability"
 css: styles/tutorial.css
+ai: edited
 ---
 
 ```{=html}
@@ -155,7 +156,7 @@ ggplot(rdu_jan, aes(x = max_temp)) +
 The normal model gives `r round(100 * (1 - pnorm(60, jan_mean, jan_sd)))`% of January days at 60°F or above. In the RDU record, `r round(100 * mean(rdu_jan$max_temp >= 60))`% of January days reached 60°F.
 :::
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners use daily PM2.5 estimates for 300 North Carolina census tracts, 2016 to 2020, from the [CDC Environmental Public Health Tracking Network](https://ephtracking.cdc.gov/). Each row is one day in one tract. A **bad-air day** is a day with PM2.5 above 9.0 µg/m³, the EPA "moderate" line since 2024. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -188,7 +189,7 @@ When you finish, bring the normal-model probability to Part 3, along with a sent
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Partner A runs Partner B's normal-model probability through the binomial: the chance of **more than 15** bad-air days in 30.
 2. Partner B explains to Partner A why the two daily probabilities differ, using the histogram.
@@ -203,7 +204,7 @@ When you finish, bring the normal-model probability to Part 3, along with a sent
 Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the four numbers from the table, and add two or three sentences saying which estimate the health department should use and why.
 :::
 
-## Answer Key {#answer-key .answer-key}
+## Answer Key {#answer-key .answer-key ai="generated"}
 
 ```{r key-values, include = FALSE}
 #Partner A

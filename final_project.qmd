@@ -1,5 +1,6 @@
 ---
 title: "Final Project: Segregation in Two Formerly Redlined Cities"
+ai: edited
 ---
 
 ## Scenario
@@ -147,7 +148,7 @@ Your final section should clearly compare your two cities and explain how and wh
 
 On the last day of class, you and your partner give a 5-minute presentation that succinctly presents results in a meaningful way. The presentation should be developed around key takeaways and interpretation, not a walk-through of the report.
 
-## Rubric (20 Points)
+## Rubric (20 Points) {ai="generated"}
 
 | Part | Points | Criteria |
 |---|---|---|

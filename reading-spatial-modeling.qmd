@@ -1,6 +1,7 @@
 ---
 title: "Spatial Modeling"
 reading: spatial-modeling
+ai: edited
 ---
 
 ## Overview
@@ -369,7 +370,7 @@ When we compare the three models, the residual Moran's I is 0.33 for OLS (p < 0.
 
 Because the two spatial models fit about equally well, the choice depends on the process we think is at work. If we think income in one county directly affects income in its neighbors, for instance through commuting and shared job markets, the lag model fits that hypothesis. If we think neighboring counties are similar because of things we left out of the model, like regional economies or distance to a large city, the error model fits that hypothesis better.
 
-## Reading Quiz {.unnumbered}
+## Reading Quiz {.unnumbered ai="generated"}
 
 ::: {.reading-quiz data-quiz="spatial-modeling"}
 :::
