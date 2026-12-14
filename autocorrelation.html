@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Spatial Autocorrelation – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-7e3dfb3eeae79a170f167bd9ac2a6a73.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Day 1 Walkthrough: Global Moran’s I</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Day 1 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Day 1 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#walkthrough-2" href="#walkthrough-2" id="toc-walkthrough-2">Day 2 Walkthrough: LISA and Getis-Ord Gi*</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice-2" href="#partner-practice-2" id="toc-partner-practice-2">Day 2 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together-2" href="#together-2" id="toc-together-2">Day 2 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Spatial Autocorrelation</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #0F252B;
+  --t-title: #016F82;
+  --t-rule: #7FCBDE;
+  --t-link: #046677;
+  --t-plan-bg: #E0F9FF;
+  --t-plan-edge: #067F94;
+  --t-why-bg: #FEF1E6;
+  --t-why-edge: #C36D05;
+  --t-read-bg: #ECFAFD;
+  --t-read-edge: #5AB3C8;
+  --t-a-bg: #D4F5FE;
+  --t-b-bg: #FEEADB;
+  --t-deliver-bg: #FFE2CB;
+  --t-deliver-edge: #8A4B01;
+  --t-code-bg: #F0F9FB;
+  --t-code-edge: #0A96AF;
+  --t-key-edge: #A65C03;
+  --t-button: #0C6070;
+}
+</style>
+<p>This tutorial runs over two class days. Day 1 covers neighbors and global Moran’s I, and Day 2 covers local Moran’s I (LISA) and Getis-Ord Gi* hot spots. Each day has its own walkthrough, partner practice and exit ticket.</p>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Day 1 Walkthrough: Global Moran’s I</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in the Day 1 partner practice.</p>
+<section class="level3" id="step-1-load-and-map-the-data">
+<h3 class="anchored" data-anchor-id="step-1-load-and-map-the-data">Step 1: Load and Map the Data</h3>
+<div class="why">
+<p>We’ll use <code>pct_pov</code>, the percent of people below the poverty line, for North Carolina’s 100 counties from the 2019 to 2023 <a href="https://www.census.gov/programs-surveys/acs.html">American Community Survey</a>. Spatial autocorrelation asks whether nearby places have similar values.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(spdep)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="co">#NC counties, projected to NC State Plane (feet)</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>nc_counties <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">tm_shape</span>(nc_counties) <span class="sc">+</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"pct_pov"</span>,</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"brewer.or_rd"</span>),</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"People in poverty (%)"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of percent of people in poverty by North Carolina county in five quantile classes, with a legend. The highest poverty rates are in the northeast and in Robeson and nearby counties in the southeast, and the lowest are around Raleigh and Charlotte and on parts of the coast." class="img-fluid figure-img" src="autocorrelation_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-define-neighbors">
+<h3 class="anchored" data-anchor-id="step-2-define-neighbors">Step 2: Define Neighbors</h3>
+<div class="why">
+<p>Moran’s I needs a definition of who counts as a neighbor. Queen contiguity makes two counties neighbors if they share any border or corner. For points, k-nearest neighbors makes each point’s k closest points its neighbors.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">#queen contiguity</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>county_nb <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(nc_counties, <span class="at">queen =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="fu">summary</span>(county_nb)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Neighbour list object:
+Number of regions: 100 
+Number of nonzero links: 512 
+Percentage nonzero weights: 5.12 
+Average number of links: 5.12 
+Link number distribution:
+
+ 2  3  4  5  6  7  8  9 
+ 3 12 21 24 20 16  2  2 
+3 least connected regions:
+53 69 98 with 2 links
+2 most connected regions:
+32 51 with 9 links</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">#draw the links between neighbors</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">st_geometry</span>(nc_counties), <span class="at">border =</span> <span class="st">"grey"</span>)</span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="fu">plot</span>(county_nb, <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(nc_counties))), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"black"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of North Carolina county outlines with a line connecting the center of each county to the center of every county that shares a border or corner with it." class="img-fluid figure-img" src="autocorrelation_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">#for points, k-nearest neighbors (here k = 6) would look like this:</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="co">#knn2nb(knearneigh(points_sf, k = 6))</span></span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="step-3-weights-and-morans-i">
+<h3 class="anchored" data-anchor-id="step-3-weights-and-morans-i">Step 3: Weights and Moran’s I</h3>
+<div class="why">
+<p><code>nb2listw()</code> turns neighbors into weights. <code>style = "W"</code> gives each county’s neighbors weights that add to 1. <code>moran.mc()</code> compares the observed Moran’s I with 999 random shuffles of the values. I near 0 means no autocorrelation, positive means similar values are near each other, and negative means unlike values are near each other.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a>county_w <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(county_nb, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="fu">moran.mc</span>(nc_counties<span class="sc">$</span>pct_pov, county_w, <span class="at">nsim =</span> <span class="dv">999</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Monte-Carlo simulation of Moran I
+
+data:  nc_counties$pct_pov 
+weights: county_w  
+number of simulations + 1: 1000 
+
+statistic = 0.30921, observed rank = 1000, p-value = 0.001
+alternative hypothesis: greater</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-moran-scatterplot">
+<h3 class="anchored" data-anchor-id="step-4-moran-scatterplot">Step 4: Moran Scatterplot</h3>
+<div class="why">
+<p>The scatterplot puts each county’s value on the x-axis and the average of its neighbors (the spatial lag) on the y-axis. The slope of the line is Moran’s I.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="fu">moran.plot</span>(nc_counties<span class="sc">$</span>pct_pov, county_w,</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">"People in poverty (%)"</span>, <span class="at">ylab =</span> <span class="st">"Neighbors' average (%)"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Moran scatterplot of county poverty rate against the average poverty rate of neighboring counties. The points slope upward from lower left to upper right, showing positive spatial autocorrelation." class="img-fluid figure-img" src="autocorrelation_files/figure-html/unnamed-chunk-5-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Moran’s I is 0.31 with a p-value of 0.001, so high-poverty counties tend to sit near other high-poverty counties.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Day 1 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Partner A uses mean PM2.5 (µg/m³) from 2016 to 2020 for 2,672 North Carolina census tracts, from the <a href="https://ephtracking.cdc.gov/">CDC Environmental Public Health Tracking Network</a>. Partner B uses <code>avg_sat_score</code> for 507 North Carolina public high schools. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="co">#Partner A: census tract PM2.5, projected to NC State Plane (feet)</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a>pm <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1zf1xk-7pOoSnEwGvGsNVa6XejFoPFzdJ"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>)</span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a></span>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a><span class="co">#Partner B: public high school SAT scores, with schools that share a location dropped</span></span>
+<span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a>schools <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1i-C2PF3ajbpHTlavh3m1QbWNObpobprZ"</span>)</span>
+<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>schools <span class="ot">&lt;-</span> schools <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">duplicated</span>(<span class="fu">st_coordinates</span>(schools)))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-pm2.5-in-census-tracts">
+<h3 class="anchored" data-anchor-id="partner-a-pm2.5-in-census-tracts">Partner A: PM2.5 in Census Tracts</h3>
+<ol type="1">
+<li>Map <code>meanpm_2016_2020</code> with a legend. Use <code>col_alpha = 0</code> in <code>tm_polygons()</code> to hide the tract borders. <em>(Step 1)</em></li>
+<li>Make queen contiguity neighbors. <em>(Step 2)</em></li>
+<li>Make the weights, run <code>set.seed(391)</code>, and run <code>moran.mc()</code>. <em>(Step 3)</em></li>
+<li>Make the Moran scatterplot. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your Moran’s I, its p-value and your scatterplot to Day 1 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-sat-scores-at-high-schools">
+<h3 class="anchored" data-anchor-id="partner-b-sat-scores-at-high-schools">Partner B: SAT Scores at High Schools</h3>
+<ol type="1">
+<li>Map <code>avg_sat_score</code> with <code>tm_dots()</code> and a legend. <em>(Step 1)</em></li>
+<li>Make k-nearest neighbors with k = 6. <em>(Step 2)</em></li>
+<li>Make the weights, run <code>set.seed(391)</code>, and run <code>moran.mc()</code>. <em>(Step 3)</em></li>
+<li>Make the Moran scatterplot. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your Moran’s I, its p-value and your scatterplot to Day 1 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Day 1 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Both results are significant. Which variable is more strongly autocorrelated, and how can you tell from the scatterplots?</li>
+<li>Give one reason PM2.5 might be so much more autocorrelated than SAT scores.</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Neighbors</th>
+<th>Moran’s I</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM2.5 in tracts (Partner A)</td>
+<td>Queen contiguity</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>SAT scores at schools (Partner B)</td>
+<td>6 nearest</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences comparing the strength of autocorrelation in the two variables and explaining why they differ.</p>
+</div>
+</section>
+<section class="level2" id="walkthrough-2">
+<h2 class="anchored" data-anchor-id="walkthrough-2">Day 2 Walkthrough: LISA and Getis-Ord Gi*</h2>
+<p>Use the county data, neighbors and weights from Day 1.</p>
+<section class="level3" id="step-1-local-morans-i">
+<h3 class="anchored" data-anchor-id="step-1-local-morans-i">Step 1: Local Moran’s I</h3>
+<div class="why">
+<p>Global Moran’s I gives one number for the whole map. Local Moran’s I gives one for each county and tests it against 999 random shuffles. <code>localmoran_perm()</code> returns a matrix, and its <code>quadr</code> attribute says which quadrant of the Moran scatterplot each county falls in.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a>county_lisa <span class="ot">&lt;-</span> <span class="fu">localmoran_perm</span>(nc_counties<span class="sc">$</span>pct_pov, county_w, <span class="at">nsim =</span> <span class="dv">999</span>)</span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="fu">head</span>(county_lisa)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Ii         E.Ii     Var.Ii       Z.Ii Pr(z != E(Ii))
+1  0.57068985 -0.016982408 0.11922980  1.7019342      0.0887677
+2  0.06149010 -0.003104092 0.01155663  0.6008662      0.5479291
+3  0.06647395  0.002832409 0.01468949  0.5250944      0.5995176
+4 -0.18188072  0.022539600 0.16246198 -0.5071637      0.6120399
+5  2.71870054 -0.091748448 1.44237347  2.3401131      0.0192779
+6  0.54409982  0.012179164 0.26903465  1.0255167      0.3051194
+  Pr(z != E(Ii)) Sim Pr(folded) Sim   Skewness   Kurtosis
+1              0.072          0.037 -0.1232865 -0.3176325
+2              0.592          0.297 -0.1372986 -0.2245716
+3              0.594          0.298 -0.2003113  0.2185074
+4              0.628          0.315 -0.2730357 -0.1615634
+5              0.020          0.011  0.2108562 -0.2027310
+6              0.314          0.158 -0.1777488 -0.1680627</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-classify-the-clusters">
+<h3 class="anchored" data-anchor-id="step-2-classify-the-clusters">Step 2: Classify the Clusters</h3>
+<div class="why">
+<p>A county is High-High if it is high and its neighbors are high, and Low-Low if both are low. High-Low and Low-High are outliers. Counties with a p-value of 0.05 or more are labeled not significant. Because we run one test per county, a few counties will be significant by chance alone.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a>nc_counties <span class="ot">&lt;-</span> nc_counties <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lisa_p =</span> county_lisa[, <span class="st">"Pr(z != E(Ii)) Sim"</span>],</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a>         <span class="at">lisa_quad =</span> <span class="fu">as.character</span>(<span class="fu">attr</span>(county_lisa, <span class="st">"quadr"</span>)<span class="sc">$</span>mean),</span>
+<span id="cb13-4"><a aria-hidden="true" href="#cb13-4" tabindex="-1"></a>         <span class="at">lisa_cluster =</span> <span class="fu">ifelse</span>(lisa_p <span class="sc">&lt;</span> <span class="fl">0.05</span>, lisa_quad, <span class="st">"Not significant"</span>))</span>
+<span id="cb13-5"><a aria-hidden="true" href="#cb13-5" tabindex="-1"></a></span>
+<span id="cb13-6"><a aria-hidden="true" href="#cb13-6" tabindex="-1"></a><span class="fu">table</span>(nc_counties<span class="sc">$</span>lisa_cluster)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+      High-High        High-Low         Low-Low Not significant 
+              8               1               3              88 </code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-3-map-the-clusters">
+<h3 class="anchored" data-anchor-id="step-3-map-the-clusters">Step 3: Map the Clusters</h3>
+<div class="why">
+<p>Give each cluster type a fixed color, and keep the legend so the map can be read without relying on color alone.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a>lisa_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"High-High"</span> <span class="ot">=</span> <span class="st">"#B2182B"</span>, <span class="st">"Low-Low"</span> <span class="ot">=</span> <span class="st">"#2166AC"</span>, <span class="st">"High-Low"</span> <span class="ot">=</span> <span class="st">"#F4A582"</span>,</span>
+<span id="cb15-2"><a aria-hidden="true" href="#cb15-2" tabindex="-1"></a>                 <span class="st">"Low-High"</span> <span class="ot">=</span> <span class="st">"#92C5DE"</span>, <span class="st">"Not significant"</span> <span class="ot">=</span> <span class="st">"#E5E5E5"</span>)</span>
+<span id="cb15-3"><a aria-hidden="true" href="#cb15-3" tabindex="-1"></a></span>
+<span id="cb15-4"><a aria-hidden="true" href="#cb15-4" tabindex="-1"></a><span class="fu">tm_shape</span>(nc_counties) <span class="sc">+</span></span>
+<span id="cb15-5"><a aria-hidden="true" href="#cb15-5" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"lisa_cluster"</span>,</span>
+<span id="cb15-6"><a aria-hidden="true" href="#cb15-6" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> lisa_colors),</span>
+<span id="cb15-7"><a aria-hidden="true" href="#cb15-7" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"LISA cluster"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="LISA cluster map of county poverty rates with a legend. A High-High cluster of high poverty covers counties in the northeast, such as Bertie, Northampton, Martin, Edgecombe and Pitt, and in the southeast around Robeson, Hoke and Scotland. A Low-Low cluster covers Mecklenburg, Cabarrus and Iredell, with one High-Low county beside it. Most counties are not significant." class="img-fluid figure-img" src="autocorrelation_files/figure-html/unnamed-chunk-10-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>8 counties are High-High and 3 are Low-Low. The other 89 are outliers or not significant.</p>
+</section>
+<section class="level3" id="step-4-getis-ord-gi">
+<h3 class="anchored" data-anchor-id="step-4-getis-ord-gi">Step 4: Getis-Ord Gi*</h3>
+<div class="why">
+<p>Getis-Ord Gi* asks a different question than LISA. LISA asks whether a county is like its neighbors. Gi* asks whether a county and its neighbors together have unusually high or unusually low values. The star means each county counts as part of its own neighborhood, so <code>include.self()</code> adds every county to its own neighbor list before making the weights. <code>localG_perm()</code> returns a z-score for each county and tests it against 999 random shuffles. A significant positive z-score is a hot spot and a significant negative z-score is a cold spot. Gi* has no outlier categories.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="co">#each county counts as its own neighbor for Gi*</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a>county_w_self <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(<span class="fu">include.self</span>(county_nb), <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a></span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a>county_gi <span class="ot">&lt;-</span> <span class="fu">localG_perm</span>(nc_counties<span class="sc">$</span>pct_pov, county_w_self, <span class="at">nsim =</span> <span class="dv">999</span>)</span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a></span>
+<span id="cb16-7"><a aria-hidden="true" href="#cb16-7" tabindex="-1"></a>nc_counties <span class="ot">&lt;-</span> nc_counties <span class="sc">|&gt;</span></span>
+<span id="cb16-8"><a aria-hidden="true" href="#cb16-8" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gi_z =</span> <span class="fu">as.numeric</span>(county_gi),</span>
+<span id="cb16-9"><a aria-hidden="true" href="#cb16-9" tabindex="-1"></a>         <span class="at">gi_p =</span> <span class="fu">attr</span>(county_gi, <span class="st">"internals"</span>)[, <span class="st">"Pr(z != E(Gi)) Sim"</span>],</span>
+<span id="cb16-10"><a aria-hidden="true" href="#cb16-10" tabindex="-1"></a>         <span class="at">gi_cluster =</span> <span class="fu">case_when</span>(gi_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> gi_z <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Hot spot"</span>,</span>
+<span id="cb16-11"><a aria-hidden="true" href="#cb16-11" tabindex="-1"></a>                                gi_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> gi_z <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Cold spot"</span>,</span>
+<span id="cb16-12"><a aria-hidden="true" href="#cb16-12" tabindex="-1"></a>                                <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Not significant"</span>))</span>
+<span id="cb16-13"><a aria-hidden="true" href="#cb16-13" tabindex="-1"></a></span>
+<span id="cb16-14"><a aria-hidden="true" href="#cb16-14" tabindex="-1"></a><span class="fu">table</span>(nc_counties<span class="sc">$</span>gi_cluster)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+      Cold spot        Hot spot Not significant 
+              3               8              89 </code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-5-map-the-hot-and-cold-spots">
+<h3 class="anchored" data-anchor-id="step-5-map-the-hot-and-cold-spots">Step 5: Map the Hot and Cold Spots</h3>
+<div class="why">
+<p>Hot spots get the same red as High-High and cold spots the same blue as Low-Low, so the two maps can be compared side by side. A county that LISA calls an outlier can still be part of a hot or cold spot in Gi*, because Gi* averages the county together with its neighbors.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" href="#cb18-1" tabindex="-1"></a>gi_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Hot spot"</span> <span class="ot">=</span> <span class="st">"#B2182B"</span>, <span class="st">"Cold spot"</span> <span class="ot">=</span> <span class="st">"#2166AC"</span>, <span class="st">"Not significant"</span> <span class="ot">=</span> <span class="st">"#E5E5E5"</span>)</span>
+<span id="cb18-2"><a aria-hidden="true" href="#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a aria-hidden="true" href="#cb18-3" tabindex="-1"></a><span class="fu">tm_shape</span>(nc_counties) <span class="sc">+</span></span>
+<span id="cb18-4"><a aria-hidden="true" href="#cb18-4" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"gi_cluster"</span>,</span>
+<span id="cb18-5"><a aria-hidden="true" href="#cb18-5" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> gi_colors),</span>
+<span id="cb18-6"><a aria-hidden="true" href="#cb18-6" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Gi* result"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of Getis-Ord Gi* results for county poverty rates with a legend. Hot spots of high poverty cover Northampton, Bertie, Martin, Edgecombe and Pitt counties in the northeast and Robeson, Hoke and Scotland counties in the southeast. Cold spots of low poverty cover Mecklenburg, Iredell and Rowan counties. All other counties are not significant." class="img-fluid figure-img" src="autocorrelation_files/figure-html/unnamed-chunk-13-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>8 counties are hot spots and 3 are cold spots. 8 of the hot spots are also High-High in the LISA map. Rowan County is a High-Low outlier in the LISA map but part of the cold spot in the Gi* map, because its own poverty rate is averaged with the low rates in neighboring Iredell and Cabarrus.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice-2">
+<h2 class="anchored" data-anchor-id="partner-practice-2">Day 2 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Each partner keeps the same data, neighbors and weights from Day 1. Each task tells you in parentheses which Day 2 step to reuse.</p>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-pm2.5-clusters">
+<h3 class="anchored" data-anchor-id="partner-a-pm2.5-clusters">Partner A: PM2.5 Clusters</h3>
+<ol type="1">
+<li>Run <code>set.seed(391)</code>, then local Moran’s I on <code>meanpm_2016_2020</code>. <em>(Step 1)</em></li>
+<li>Classify the clusters and count each type with <code>table()</code>. <em>(Step 2)</em></li>
+<li>Map the clusters with the fixed colors, a legend and <code>col_alpha = 0</code>. <em>(Step 3)</em></li>
+<li>Add each tract to its own neighborhood, run <code>set.seed(391)</code>, then run Gi* on <code>meanpm_2016_2020</code> and count the hot and cold spots. Add <code>zero.policy = TRUE</code> to <code>nb2listw()</code> and <code>localG_perm()</code>. <em>(Step 4)</em></li>
+<li>Map the hot and cold spots with the fixed colors, a legend and <code>col_alpha = 0</code>. <em>(Step 5)</em></li>
+<li>Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi* map.</li>
+</ol>
+<p>When you finish, bring your counts and your two maps to Day 2 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-sat-score-clusters">
+<h3 class="anchored" data-anchor-id="partner-b-sat-score-clusters">Partner B: SAT Score Clusters</h3>
+<ol type="1">
+<li>Run <code>set.seed(391)</code>, then local Moran’s I on <code>avg_sat_score</code>. <em>(Step 1)</em></li>
+<li>Classify the clusters and count each type with <code>table()</code>. <em>(Step 2)</em></li>
+<li>Map the clusters with <code>tm_dots()</code>, the fixed colors and a legend. <em>(Step 3)</em></li>
+<li>Add each school to its own neighborhood, run <code>set.seed(391)</code>, then run Gi* on <code>avg_sat_score</code> and count the hot and cold spots. <em>(Step 4)</em></li>
+<li>Map the hot and cold spots with <code>tm_dots()</code>, the fixed colors and a legend. <em>(Step 5)</em></li>
+<li>Write down which parts of the state are High-High and Low-Low in your LISA map, and which are hot and cold spots in your Gi* map.</li>
+</ol>
+<p>When you finish, bring your counts and your two maps to Day 2 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together-2">
+<h2 class="anchored" data-anchor-id="together-2">Day 2 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Put your maps side by side. Do any High-High PM2.5 areas line up with Low-Low SAT areas, or the other way around?</li>
+<li>What share of each dataset is in a significant cluster? How does that match what you found with global Moran’s I on Day 1?</li>
+<li>Compare your own LISA and Gi* maps. Are there places that one method flags and the other does not? Use the difference between the two methods to explain why.</li>
+</ol>
+<div aria-label="Table 2" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>High-High</th>
+<th>Low-Low</th>
+<th>High-Low</th>
+<th>Low-High</th>
+<th>Not significant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM2.5 in tracts (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>SAT scores at schools (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Table 3" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Hot spots</th>
+<th>Cold spots</th>
+<th>Not significant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM2.5 in tracts (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>SAT scores at schools (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy both tables, add two or three sentences naming where each variable’s High-High and Low-Low clusters are, and add one sentence on how the Gi* hot and cold spots differ from the LISA clusters.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "HvXO9xCJvLJfc8A1MTG2iA==", "iv": "1W+R/dOlo9LohjW9", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 13, 2026 at 8:04 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Continuous Surfaces – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-7e3dfb3eeae79a170f167bd9ac2a6a73.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Day 1 Walkthrough: Inverse Distance Weighting</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Day 1 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Day 1 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#walkthrough-2" href="#walkthrough-2" id="toc-walkthrough-2">Day 2 Walkthrough: Ordinary Kriging</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice-2" href="#partner-practice-2" id="toc-partner-practice-2">Day 2 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together-2" href="#together-2" id="toc-together-2">Day 2 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Continuous Surfaces</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #14261D;
+  --t-title: #04764C;
+  --t-rule: #90CEAC;
+  --t-link: #016C46;
+  --t-plan-bg: #E0FBEB;
+  --t-plan-edge: #028758;
+  --t-why-bg: #FEF1E3;
+  --t-why-edge: #B87609;
+  --t-read-bg: #EFFAF3;
+  --t-read-edge: #70B691;
+  --t-a-bg: #D6F8E4;
+  --t-b-bg: #FEEBD7;
+  --t-deliver-bg: #FDE3C6;
+  --t-deliver-edge: #825100;
+  --t-code-bg: #F1F9F4;
+  --t-code-edge: #339C6D;
+  --t-key-edge: #9C630A;
+  --t-button: #056641;
+}
+</style>
+<p>This tutorial runs over two class days. Day 1 covers inverse distance weighting (IDW) and Day 2 covers ordinary kriging. Each day has its own walkthrough, partner practice and exit ticket.</p>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Day 1 Walkthrough: Inverse Distance Weighting</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in the Day 1 partner practice.</p>
+<section class="level3" id="step-1-load-and-map-the-data">
+<h3 class="anchored" data-anchor-id="step-1-load-and-map-the-data">Step 1: Load and Map the Data</h3>
+<div class="why">
+<p>We’ll use air temperatures (°F) at 298 weather stations across North Carolina during the July 30, 2025 heat wave, from the <a href="https://products.climate.ncsu.edu/cardinal/user/">North Carolina State Climate Office</a>. Temperature exists everywhere, but we only measured it at these points. Interpolation predicts it everywhere else. Both files are in NC State Plane, so distances are in feet.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(gstat)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="co">#heat wave temperatures at weather stations</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>heat <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1tZQU5NwZ3Z1lBtFbJTvM7clB1z0sXMI9"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>  <span class="fu">distinct</span>()</span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="co">#North Carolina outline</span></span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a>nc_outline <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1SNy838Q7f7rvL6TFLmIZm-sKyRO7Htjw"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">tm_shape</span>(nc_outline) <span class="sc">+</span> <span class="fu">tm_borders</span>() <span class="sc">+</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="fu">tm_shape</span>(heat) <span class="sc">+</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"value"</span>, <span class="at">size =</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>          <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"-brewer.rd_yl_bu"</span>),</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>          <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Temperature (°F)"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of weather stations across North Carolina colored by temperature during the July 30, 2025 heat wave, in five quantile classes with a legend. The coolest stations are in the western mountains, and most stations in the Piedmont and coastal plain are in the low to high 90s." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-set-up-the-data-and-the-grid">
+<h3 class="anchored" data-anchor-id="step-2-set-up-the-data-and-the-grid">Step 2: Set Up the Data and the Grid</h3>
+<div class="why">
+<p><code>gstat</code> works with a plain table of x, y and the value. The prediction grid is an empty raster over North Carolina. A cell size of 10,000 feet (about 2 miles) is fine enough for a statewide map.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">#table of coordinates and values</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>heat_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">st_coordinates</span>(heat)[, <span class="dv">1</span>],</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>                      <span class="at">y =</span> <span class="fu">st_coordinates</span>(heat)[, <span class="dv">2</span>],</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>                      <span class="at">value =</span> heat<span class="sc">$</span>value)</span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a></span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="co">#empty raster covering North Carolina, 10,000 ft cells</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">vect</span>(nc_outline), <span class="at">resolution =</span> <span class="dv">10000</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="step-3-interpolate-with-idw">
+<h3 class="anchored" data-anchor-id="step-3-interpolate-with-idw">Step 3: Interpolate with IDW</h3>
+<div class="why">
+<p>IDW predicts each cell as a weighted average of the stations, with closer stations weighted more. The power (<code>idp</code>) sets how fast the weight falls with distance. A low power gives a smooth surface, and a high power lets each station dominate its own area.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a>idw_model <span class="ot">&lt;-</span> <span class="fu">gstat</span>(<span class="at">formula =</span> value <span class="sc">~</span> <span class="dv">1</span>, <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y, <span class="at">data =</span> heat_df,</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a>                   <span class="at">set =</span> <span class="fu">list</span>(<span class="at">idp =</span> <span class="dv">2</span>))</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>heat_idw <span class="ot">&lt;-</span> <span class="fu">interpolate</span>(grid, idw_model, <span class="at">debug.level =</span> <span class="dv">0</span>)</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>heat_idw <span class="ot">&lt;-</span> <span class="fu">mask</span>(heat_idw, <span class="fu">vect</span>(nc_outline))</span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="fu">tm_shape</span>(heat_idw[[<span class="st">"var1.pred"</span>]]) <span class="sc">+</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>  <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"-brewer.rd_yl_bu"</span>),</span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>            <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Predicted temperature (°F)"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of the IDW temperature surface for North Carolina with power 2, with a legend. Temperatures are lowest in the western mountains and highest across the eastern Piedmont and coastal plain, with small bullseye spots around individual stations." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-4-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-choose-the-power-with-cross-validation">
+<h3 class="anchored" data-anchor-id="step-4-choose-the-power-with-cross-validation">Step 4: Choose the Power with Cross-Validation</h3>
+<div class="why">
+<p>Leave-one-out cross-validation leaves out each station in turn, predicts it from the others, and records the error. The root mean square error (RMSE) summarizes the errors in °F. A lower RMSE is better.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">#leave-one-out cross-validation for three powers</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)) {</span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>  cv <span class="ot">&lt;-</span> <span class="fu">krige.cv</span>(value <span class="sc">~</span> <span class="dv">1</span>, <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y, <span class="at">data =</span> heat_df,</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>                 <span class="at">set =</span> <span class="fu">list</span>(<span class="at">idp =</span> p), <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">"idp"</span>, p, <span class="st">"RMSE"</span>, <span class="fu">round</span>(<span class="fu">sqrt</span>(<span class="fu">mean</span>(cv<span class="sc">$</span>residual<span class="sc">^</span><span class="dv">2</span>)), <span class="dv">2</span>)))</span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a>}</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "idp 1 RMSE 3.08"
+[1] "idp 2 RMSE 2.81"
+[1] "idp 3 RMSE 2.96"</code></pre>
+</div>
+</div>
+<p>The RMSE is 3.08°F for power 1, 2.81°F for power 2 and 2.96°F for power 3, so power 2 predicts the stations best.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Day 1 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners use the average daily high temperature in January (°F) at 42 weather stations across North Carolina, in NC State Plane (feet). Partner A interpolates with power 1 and Partner B with power 3. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">#January average high temperature at weather stations (both partners)</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a>jan_temp <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1Mtc7SXpWAx-atL5u1aFUuZli0wTMVTcT"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-power-1">
+<h3 class="anchored" data-anchor-id="partner-a-power-1">Partner A: Power 1</h3>
+<ol type="1">
+<li>Map the stations with a legend. <em>(Step 1)</em></li>
+<li>Make the table of x, y and value, and the 10,000-foot grid. <em>(Step 2)</em></li>
+<li>Interpolate with IDW using <code>idp = 1</code>, and map the surface. <em>(Step 3)</em></li>
+<li>Find the leave-one-out RMSE for <code>idp = 1</code>. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your map and RMSE to Day 1 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-power-3">
+<h3 class="anchored" data-anchor-id="partner-b-power-3">Partner B: Power 3</h3>
+<ol type="1">
+<li>Map the stations with a legend. <em>(Step 1)</em></li>
+<li>Make the table of x, y and value, and the 10,000-foot grid. <em>(Step 2)</em></li>
+<li>Interpolate with IDW using <code>idp = 3</code>, and map the surface. <em>(Step 3)</em></li>
+<li>Find the leave-one-out RMSE for <code>idp = 3</code>. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your map and RMSE to Day 1 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Day 1 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Put your maps side by side. Which surface is smoother, and which shows bullseyes around stations?</li>
+<li>There are only 42 stations. Where on the map are the predictions furthest from any station, and how much would you trust them?</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Power</th>
+<th>RMSE (°F)</th>
+<th>Smoother or more local?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 (Partner A)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>3 (Partner B)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which power you would use and why, using both the maps and the RMSE.</p>
+</div>
+</section>
+<section class="level2" id="walkthrough-2">
+<h2 class="anchored" data-anchor-id="walkthrough-2">Day 2 Walkthrough: Ordinary Kriging</h2>
+<p>Use <code>heat_df</code>, <code>grid</code> and <code>nc_outline</code> from Day 1.</p>
+<section class="level3" id="step-1-experimental-variogram">
+<h3 class="anchored" data-anchor-id="step-1-experimental-variogram">Step 1: Experimental Variogram</h3>
+<div class="why">
+<p>The variogram shows how different two stations’ values are, on average, as the distance between them grows. The nugget is the difference at almost no distance, the sill is where the curve levels off, and the range is the distance where it levels off. Beyond the range, stations are no longer related.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a>heat_vgm <span class="ot">&lt;-</span> <span class="fu">variogram</span>(value <span class="sc">~</span> <span class="dv">1</span>, <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y, <span class="at">data =</span> heat_df)</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="fu">plot</span>(heat_vgm)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Experimental variogram of heat wave temperatures. Semivariance rises from about 11 to about 17 over the first 150,000 feet, then scatters between about 14 and 20 with no clear trend." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-8-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-fit-a-variogram-model-automatically">
+<h3 class="anchored" data-anchor-id="step-2-fit-a-variogram-model-automatically">Step 2: Fit a Variogram Model Automatically</h3>
+<div class="why">
+<p><code>fit.variogram()</code> fits a curve to the variogram. Given a list of model shapes, it fits each one and keeps the best. Here we let it choose among spherical (<code>"Sph"</code>), exponential (<code>"Exp"</code>) and Gaussian (<code>"Gau"</code>). A “No convergence” warning means one of the shapes could not be fit well. <code>fit.variogram()</code> still returns the best of the others.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a>heat_fit <span class="ot">&lt;-</span> <span class="fu">fit.variogram</span>(heat_vgm, <span class="fu">vgm</span>(<span class="fu">c</span>(<span class="st">"Sph"</span>, <span class="st">"Exp"</span>, <span class="st">"Gau"</span>)))</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a>heat_fit</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  model    psill    range
+1   Nug 7.465140      0.0
+2   Sph 9.741941 137010.5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">plot</span>(heat_vgm, heat_fit)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Experimental variogram of heat wave temperatures with the fitted spherical model drawn as a line through the points, with a nugget of about 7, a sill near 17 and a range of about 137,000 feet." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-9-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-3-krige-and-map-the-prediction-and-variance">
+<h3 class="anchored" data-anchor-id="step-3-krige-and-map-the-prediction-and-variance">Step 3: Krige and Map the Prediction and Variance</h3>
+<div class="why">
+<p>Kriging uses the fitted variogram to weight the stations. It also gives a kriging variance for every cell, which is a measure of uncertainty: it is low near stations and high far from them.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a>krige_model <span class="ot">&lt;-</span> <span class="fu">gstat</span>(<span class="at">formula =</span> value <span class="sc">~</span> <span class="dv">1</span>, <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y, <span class="at">data =</span> heat_df,</span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a>                     <span class="at">model =</span> heat_fit)</span>
+<span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a>heat_krige <span class="ot">&lt;-</span> <span class="fu">interpolate</span>(grid, krige_model, <span class="at">debug.level =</span> <span class="dv">0</span>)</span>
+<span id="cb12-5"><a aria-hidden="true" href="#cb12-5" tabindex="-1"></a>heat_krige <span class="ot">&lt;-</span> <span class="fu">mask</span>(heat_krige, <span class="fu">vect</span>(nc_outline))</span>
+<span id="cb12-6"><a aria-hidden="true" href="#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a aria-hidden="true" href="#cb12-7" tabindex="-1"></a><span class="fu">tm_shape</span>(heat_krige[[<span class="st">"var1.pred"</span>]]) <span class="sc">+</span></span>
+<span id="cb12-8"><a aria-hidden="true" href="#cb12-8" tabindex="-1"></a>  <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"-brewer.rd_yl_bu"</span>),</span>
+<span id="cb12-9"><a aria-hidden="true" href="#cb12-9" tabindex="-1"></a>            <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Predicted temperature (°F)"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of the kriging prediction of heat wave temperature for North Carolina, with a legend. Like the IDW surface, it is coolest in the western mountains and hottest in the east, but it is smoother, without bullseyes around stations." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-10-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="fu">tm_shape</span>(heat_krige[[<span class="st">"var1.var"</span>]]) <span class="sc">+</span></span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a>  <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"brewer.purples"</span>),</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a>            <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Kriging variance"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of kriging variance for North Carolina, with a legend. Variance is lowest at the stations and highest in the gaps between them, so the map looks like a field of dark spots on a lighter background." class="img-fluid figure-img" src="continuous_surfaces_files/figure-html/unnamed-chunk-10-2.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-compare-with-idw">
+<h3 class="anchored" data-anchor-id="step-4-compare-with-idw">Step 4: Compare with IDW</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a>krige_cv <span class="ot">&lt;-</span> <span class="fu">krige.cv</span>(value <span class="sc">~</span> <span class="dv">1</span>, <span class="at">locations =</span> <span class="sc">~</span>x <span class="sc">+</span> y, <span class="at">data =</span> heat_df,</span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a>                     <span class="at">model =</span> heat_fit, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">mean</span>(krige_cv<span class="sc">$</span>residual<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.953722</code></pre>
+</div>
+</div>
+<p>Kriging’s RMSE is 2.95°F, compared with 2.81°F for IDW with power 2. With this many stations the two are close, and kriging adds a map of where its predictions are least certain.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice-2">
+<h2 class="anchored" data-anchor-id="partner-practice-2">Day 2 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners krige the January temperatures from Day 1. Partner A fits a spherical model and Partner B fits an exponential model. Each task tells you in parentheses which Day 2 step to reuse.</p>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-spherical-model">
+<h3 class="anchored" data-anchor-id="partner-a-spherical-model">Partner A: Spherical Model</h3>
+<ol type="1">
+<li>Plot the experimental variogram. <em>(Step 1)</em></li>
+<li>Fit a spherical model with <code>vgm("Sph")</code>, write down the nugget, sill and range, and plot the fit. <em>(Step 2)</em></li>
+<li>Krige and map the prediction and the variance. <em>(Step 3)</em></li>
+<li>Find the leave-one-out RMSE. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-exponential-model">
+<h3 class="anchored" data-anchor-id="partner-b-exponential-model">Partner B: Exponential Model</h3>
+<ol type="1">
+<li>Plot the experimental variogram. <em>(Step 1)</em></li>
+<li>Fit an exponential model with <code>vgm("Exp")</code>, write down the nugget, sill and range, and plot the fit. <em>(Step 2)</em></li>
+<li>Krige and map the prediction and the variance. <em>(Step 3)</em></li>
+<li>Find the leave-one-out RMSE. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together-2">
+<h2 class="anchored" data-anchor-id="together-2">Day 2 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table, and add your best IDW RMSE from Day 1.</li>
+<li>Which variogram model predicts better? Which would <code>fit.variogram()</code> have chosen if you gave it both?</li>
+<li>Compare your variance maps with the station map. Where is each prediction least certain?</li>
+</ol>
+<div aria-label="Table 2" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Nugget</th>
+<th>Sill</th>
+<th>Range (feet)</th>
+<th>RMSE (°F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kriging, spherical (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Kriging, exponential (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Best IDW from Day 1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "fd/16wJdTR9reTEhxzGeEw==", "iv": "Zib5ZnSjKdhKz4Ep", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 13, 2026 at 8:04 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Regression and Spatial Regression – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-7e3dfb3eeae79a170f167bd9ac2a6a73.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Day 1 Walkthrough: OLS and Residual Moran’s I</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Day 1 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Day 1 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#walkthrough-2" href="#walkthrough-2" id="toc-walkthrough-2">Day 2 Walkthrough: Spatial Lag and Spatial Error Models</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice-2" href="#partner-practice-2" id="toc-partner-practice-2">Day 2 Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together-2" href="#together-2" id="toc-together-2">Day 2 Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Regression and Spatial Regression</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #2A1C28;
+  --t-title: #93398E;
+  --t-rule: #DCABD6;
+  --t-link: #873482;
+  --t-plan-bg: #FFEDFC;
+  --t-plan-edge: #A3489D;
+  --t-why-bg: #DAFDEF;
+  --t-why-edge: #109D7B;
+  --t-read-bg: #FDF3FC;
+  --t-read-edge: #C590C0;
+  --t-a-bg: #FEE6FB;
+  --t-b-bg: #CEFAE9;
+  --t-deliver-bg: #C1F6E2;
+  --t-deliver-edge: #0B6E56;
+  --t-code-bg: #FBF4FA;
+  --t-code-edge: #AE6AA8;
+  --t-key-edge: #048568;
+  --t-button: #83297E;
+}
+</style>
+<p>This tutorial runs over two class days. Day 1 covers ordinary least squares (OLS) regression and checking its residuals for spatial autocorrelation, and Day 2 covers spatial lag and spatial error models. Each day has its own walkthrough, partner practice and exit ticket.</p>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Day 1 Walkthrough: OLS and Residual Moran’s I</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in the Day 1 partner practice.</p>
+<section class="level3" id="step-1-load-the-data-and-plot-the-relationship">
+<h3 class="anchored" data-anchor-id="step-1-load-the-data-and-plot-the-relationship">Step 1: Load the Data and Plot the Relationship</h3>
+<div class="why">
+<p>We’ll use 98 North Carolina counties. <code>pct_bachelors</code> is the percent of adults with a bachelor’s degree, from the <a href="https://www.census.gov/programs-surveys/acs.html">American Community Survey</a>, and <code>workplace_change</code> is the percent change in visits to workplaces from March to May 2020, from the <a href="https://www.google.com/covid19/mobility/">Google COVID-19 Community Mobility Reports</a>. We flip the sign into <code>workplace_drop</code>, so a bigger number means a bigger drop in workplace visits. Our question is whether counties with more college graduates cut back more on going to work in person.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(spdep)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(spatialreg)</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="co">#county education and mobility, projected to NC State Plane (feet)</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>county_covid <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=15njmLhQMvg4KNpFthR0XyS1LD3reotus"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">workplace_drop =</span> <span class="sc">-</span>workplace_change)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">ggplot</span>(county_covid, <span class="fu">aes</span>(<span class="at">x =</span> pct_bachelors, <span class="at">y =</span> workplace_drop)) <span class="sc">+</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Adults with a bachelor's degree (%)"</span>, <span class="at">y =</span> <span class="st">"Drop in workplace visits (%)"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Scatterplot of the drop in workplace visits against the percent of adults with a bachelor's degree for North Carolina counties, with a fitted line. The points rise from lower left to upper right: counties with more college graduates had larger drops." class="img-fluid figure-img" src="regression_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-fit-the-ols-model">
+<h3 class="anchored" data-anchor-id="step-2-fit-the-ols-model">Step 2: Fit the OLS Model</h3>
+<div class="why">
+<p><code>lm(y ~ x)</code> fits the line. The slope says how much y changes for a one-unit change in x, and R-squared is the share of the variation in y that the model explains.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a>ols_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid)</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">summary</span>(ols_model)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = workplace_drop ~ pct_bachelors, data = county_covid)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.2312  -2.7965  -0.1164   2.1867  18.2634 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    17.7051     1.1202   15.80   &lt;2e-16 ***
+pct_bachelors   0.5452     0.0420   12.98   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.254 on 96 degrees of freedom
+Multiple R-squared:  0.637, Adjusted R-squared:  0.6332 
+F-statistic: 168.5 on 1 and 96 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Each additional percentage point of college graduates goes with a 0.55 point larger drop in workplace visits, and R-squared is 0.64.</p>
+</section>
+<section class="level3" id="step-3-map-the-residuals">
+<h3 class="anchored" data-anchor-id="step-3-map-the-residuals">Step 3: Map the Residuals</h3>
+<div class="why">
+<p>A residual is the observed value minus the model’s prediction. If the residuals form patches on the map, the model is missing something spatial and OLS’s independence assumption is broken. A diverging palette centered on 0 separates counties the model underpredicts (positive) from counties it overpredicts (negative).</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a>county_covid <span class="ot">&lt;-</span> county_covid <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">ols_resid =</span> <span class="fu">resid</span>(ols_model))</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="fu">tm_shape</span>(county_covid) <span class="sc">+</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"ols_resid"</span>,</span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"pretty"</span>, <span class="at">values =</span> <span class="st">"brewer.rd_bu"</span>, <span class="at">midpoint =</span> <span class="dv">0</span>),</span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"OLS residual"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of OLS residuals by North Carolina county on a diverging scale centered on zero, with a legend. Positive and negative residuals form patches of neighboring counties rather than a random mix." class="img-fluid figure-img" src="regression_files/figure-html/unnamed-chunk-4-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-test-the-residuals-with-morans-i">
+<h3 class="anchored" data-anchor-id="step-4-test-the-residuals-with-morans-i">Step 4: Test the Residuals with Moran’s I</h3>
+<div class="why">
+<p><code>lm.morantest()</code> runs Moran’s I on a model’s residuals. Use the same neighbors and weights as in the Spatial Autocorrelation tutorial.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a>county_nb <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(county_covid, <span class="at">queen =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a>county_w <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(county_nb, <span class="at">style =</span> <span class="st">"W"</span>, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="fu">lm.morantest</span>(ols_model, county_w, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Global Moran I for regression residuals
+
+data:  
+model: lm(formula = workplace_drop ~ pct_bachelors, data =
+county_covid)
+weights: county_w
+
+Moran I statistic standard deviate = 5.2595, p-value = 7.221e-08
+alternative hypothesis: greater
+sample estimates:
+Observed Moran I      Expectation         Variance 
+     0.330622034     -0.012893760      0.004265776 </code></pre>
+</div>
+</div>
+<p>The residuals’ Moran’s I is 0.33 (p &lt; 0.001), so the OLS residuals are spatially autocorrelated.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Day 1 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners model <code>pct_no_health_insur</code>, the percent of people without health insurance, for North Carolina’s 100 counties from the 2019 to 2023 <a href="https://www.census.gov/programs-surveys/acs.html">American Community Survey</a>. Partner A uses <code>pct_pov</code> (percent in poverty) as the predictor, and Partner B uses <code>pct_hisp</code> (percent Hispanic or Latino). Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co">#NC counties, projected to NC State Plane (feet) (both partners)</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a>nc_counties <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-poverty">
+<h3 class="anchored" data-anchor-id="partner-a-poverty">Partner A: Poverty</h3>
+<ol type="1">
+<li>Make a scatterplot of <code>pct_no_health_insur</code> against <code>pct_pov</code>. <em>(Step 1)</em></li>
+<li>Fit the OLS model and write down the slope, its p-value and R-squared. <em>(Step 2)</em></li>
+<li>Map the residuals. <em>(Step 3)</em></li>
+<li>Test the residuals with Moran’s I, using queen contiguity. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your slope, p-value, R-squared, residual Moran’s I and residual map to Day 1 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-hispanic-or-latino-population">
+<h3 class="anchored" data-anchor-id="partner-b-hispanic-or-latino-population">Partner B: Hispanic or Latino Population</h3>
+<ol type="1">
+<li>Make a scatterplot of <code>pct_no_health_insur</code> against <code>pct_hisp</code>. <em>(Step 1)</em></li>
+<li>Fit the OLS model and write down the slope, its p-value and R-squared. <em>(Step 2)</em></li>
+<li>Map the residuals. <em>(Step 3)</em></li>
+<li>Test the residuals with Moran’s I, using queen contiguity. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your slope, p-value, R-squared, residual Moran’s I and residual map to Day 1 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Day 1 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Write each slope as a plain sentence, for example “each additional point of poverty goes with ___ more points uninsured.”</li>
+<li>Both models leave spatially autocorrelated residuals. Put your residual maps side by side. Where does each model underpredict uninsurance?</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>Slope</th>
+<th>p-value</th>
+<th>R-squared</th>
+<th>Residual Moran’s I</th>
+<th>Moran’s p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Poverty (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Hispanic or Latino (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences saying which predictor explains more and why the residual Moran’s I means OLS is not enough.</p>
+</div>
+</section>
+<section class="level2" id="walkthrough-2">
+<h2 class="anchored" data-anchor-id="walkthrough-2">Day 2 Walkthrough: Spatial Lag and Spatial Error Models</h2>
+<p>Use the model, neighbors and weights from Day 1.</p>
+<section class="level3" id="step-1-choose-a-model-with-the-lagrange-multiplier-tests">
+<h3 class="anchored" data-anchor-id="step-1-choose-a-model-with-the-lagrange-multiplier-tests">Step 1: Choose a Model with the Lagrange Multiplier Tests</h3>
+<div class="why">
+<p>A spatial lag model assumes a county’s outcome depends on its neighbors’ outcomes. A spatial error model assumes the model’s errors are shared with neighbors because of something left out. The Lagrange multiplier tests check for each. If only one of <code>RSerr</code> and <code>RSlag</code> is significant, use that model. If both are, compare the robust versions, <code>adjRSerr</code> and <code>adjRSlag</code>, and use the one that is significant or has the smaller p-value.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="fu">lm.RStests</span>(ols_model, county_w, <span class="at">test =</span> <span class="fu">c</span>(<span class="st">"RSerr"</span>, <span class="st">"RSlag"</span>, <span class="st">"adjRSerr"</span>, <span class="st">"adjRSlag"</span>),</span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a>           <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial
+    dependence
+
+data:  
+model: lm(formula = workplace_drop ~ pct_bachelors, data =
+county_covid)
+test weights: county_w
+
+RSerr = 24.311, df = 1, p-value = 8.199e-07
+
+
+    Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial
+    dependence
+
+data:  
+model: lm(formula = workplace_drop ~ pct_bachelors, data =
+county_covid)
+test weights: county_w
+
+RSlag = 27.816, df = 1, p-value = 1.334e-07
+
+
+    Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial
+    dependence
+
+data:  
+model: lm(formula = workplace_drop ~ pct_bachelors, data =
+county_covid)
+test weights: county_w
+
+adjRSerr = 2.3524, df = 1, p-value = 0.1251
+
+
+    Rao's score (a.k.a Lagrange multiplier) diagnostics for spatial
+    dependence
+
+data:  
+model: lm(formula = workplace_drop ~ pct_bachelors, data =
+county_covid)
+test weights: county_w
+
+adjRSlag = 5.8582, df = 1, p-value = 0.01551</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-spatial-lag-model">
+<h3 class="anchored" data-anchor-id="step-2-spatial-lag-model">Step 2: Spatial Lag Model</h3>
+<div class="why">
+<p><code>rho</code> measures how strongly each county’s value depends on its neighbors’ values.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a>lag_model <span class="ot">&lt;-</span> <span class="fu">lagsarlm</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid,</span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a>                      <span class="at">listw =</span> county_w, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a><span class="fu">summary</span>(lag_model)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:lagsarlm(formula = workplace_drop ~ pct_bachelors, data = county_covid, 
+    listw = county_w, zero.policy = TRUE)
+
+Residuals:
+        Min          1Q      Median          3Q         Max 
+-10.0665446  -2.0402522  -0.0087854   1.4828038  16.3029135 
+
+Type: lag 
+Coefficients: (asymptotic standard errors) 
+              Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)    5.65338    2.40201  2.3536  0.01859
+pct_bachelors  0.47263    0.03912 12.0814  &lt; 2e-16
+
+Rho: 0.44395, LR test value: 23.78, p-value: 1.0797e-06
+Asymptotic standard error: 0.082584
+    z-value: 5.3757, p-value: 7.6272e-08
+Wald statistic: 28.898, p-value: 7.6272e-08
+
+Log likelihood: -268.0403 for lag model
+ML residual variance (sigma squared): 13.256, (sigma: 3.6409)
+Number of observations: 98 
+Number of parameters estimated: 4 
+AIC: 544.08, (AIC for lm: 565.86)
+LM test for residual autocorrelation
+test value: 0.8593, p-value: 0.35393</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-3-spatial-error-model">
+<h3 class="anchored" data-anchor-id="step-3-spatial-error-model">Step 3: Spatial Error Model</h3>
+<div class="why">
+<p><code>lambda</code> measures how strongly the errors are shared between neighbors.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a>error_model <span class="ot">&lt;-</span> <span class="fu">errorsarlm</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid,</span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a>                          <span class="at">listw =</span> county_w, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a><span class="fu">summary</span>(error_model)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:errorsarlm(formula = workplace_drop ~ pct_bachelors, data = county_covid, 
+    listw = county_w, zero.policy = TRUE)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-8.82518 -2.08173 -0.37913  1.55315 15.64620 
+
+Type: error 
+Coefficients: (asymptotic standard errors) 
+               Estimate Std. Error z value  Pr(&gt;|z|)
+(Intercept)   18.897359   1.298656  14.552 &lt; 2.2e-16
+pct_bachelors  0.501675   0.039237  12.786 &lt; 2.2e-16
+
+Lambda: 0.59034, LR test value: 22.774, p-value: 1.8218e-06
+Asymptotic standard error: 0.096719
+    z-value: 6.1037, p-value: 1.0366e-09
+Wald statistic: 37.255, p-value: 1.0366e-09
+
+Log likelihood: -268.5434 for error model
+ML residual variance (sigma squared): 12.816, (sigma: 3.5799)
+Number of observations: 98 
+Number of parameters estimated: 4 
+AIC: 545.09, (AIC for lm: 565.86)</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-compare-the-models">
+<h3 class="anchored" data-anchor-id="step-4-compare-the-models">Step 4: Compare the Models</h3>
+<div class="why">
+<p>AIC rewards fit and penalizes complexity. A lower AIC is better. Check that the chosen model’s residuals are no longer autocorrelated.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" href="#cb15-1" tabindex="-1"></a><span class="fu">AIC</span>(ols_model, lag_model, error_model)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            df      AIC
+ols_model    3 565.8612
+lag_model    4 544.0807
+error_model  4 545.0869</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="co">#Moran's I on the spatial model's residuals</span></span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="fu">moran.test</span>(<span class="fu">residuals</span>(lag_model), county_w, <span class="at">zero.policy =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Moran I test under randomisation
+
+data:  residuals(lag_model)  
+weights: county_w    
+
+Moran I statistic standard deviate = 0.8631, p-value = 0.194
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+      0.044687648      -0.010309278       0.004060242 </code></pre>
+</div>
+</div>
+<p>Both simple tests are significant, and only the robust lag test is, so the tests point to a lag model. The lag model also has the lowest AIC (544.1, compared with 545.1 for the error model and 565.9 for OLS). Rho is 0.44, so a county’s drop in workplace visits moves with its neighbors’ drops. In a lag model the <code>pct_bachelors</code> coefficient (0.47) is not directly comparable with the OLS slope (0.55), because a change in one county also spills over to its neighbors. <code>impacts(lag_model, listw = county_w)</code> adds those spillovers and gives a total effect of 0.85.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice-2">
+<h2 class="anchored" data-anchor-id="partner-practice-2">Day 2 Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Each partner keeps the same model, neighbors and weights from Day 1. Each task tells you in parentheses which Day 2 step to reuse.</p>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-poverty-1">
+<h3 class="anchored" data-anchor-id="partner-a-poverty-1">Partner A: Poverty</h3>
+<ol type="1">
+<li>Run the Lagrange multiplier tests and decide between a lag and an error model. <em>(Step 1)</em></li>
+<li>Fit both models and write down rho, lambda and the <code>pct_pov</code> coefficient in each. <em>(Steps 2 and 3)</em></li>
+<li>Compare the AIC of OLS, lag and error. <em>(Step 4)</em></li>
+<li>Test the residuals of the model you chose with Moran’s I. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your LM test choice, coefficients, AICs and residual Moran’s I to Day 2 Together.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-hispanic-or-latino-population-1">
+<h3 class="anchored" data-anchor-id="partner-b-hispanic-or-latino-population-1">Partner B: Hispanic or Latino Population</h3>
+<ol type="1">
+<li>Run the Lagrange multiplier tests and decide between a lag and an error model. <em>(Step 1)</em></li>
+<li>Fit both models and write down rho, lambda and the <code>pct_hisp</code> coefficient in each. <em>(Steps 2 and 3)</em></li>
+<li>Compare the AIC of OLS, lag and error. <em>(Step 4)</em></li>
+<li>Test the residuals of the model you chose with Moran’s I. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your LM test choice, coefficients, AICs and residual Moran’s I to Day 2 Together.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together-2">
+<h2 class="anchored" data-anchor-id="together-2">Day 2 Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Did the Lagrange multiplier tests and AIC point to the same model?</li>
+<li>How did the predictor’s coefficient change from OLS to your chosen model?</li>
+</ol>
+<div aria-label="Table 2" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>LM tests choose</th>
+<th>OLS coefficient</th>
+<th>Chosen model coefficient</th>
+<th>AIC (OLS, lag, error)</th>
+<th>Residual Moran’s I after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Poverty (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Hispanic or Latino (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "IKuOmD6voY3KL+jC3oaY6A==", "iv": "41ekUKZVt77KHy8b", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 13, 2026 at 8:04 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

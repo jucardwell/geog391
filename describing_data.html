@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Describing Data – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-7e3dfb3eeae79a170f167bd9ac2a6a73.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Describing Data</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #2F1C19;
+  --t-title: #AC3225;
+  --t-rule: #EDAB9F;
+  --t-link: #9E2E21;
+  --t-plan-bg: #FDF0EE;
+  --t-plan-edge: #BD4334;
+  --t-why-bg: #D6FDFC;
+  --t-why-edge: #0C9999;
+  --t-read-bg: #FEF4F2;
+  --t-read-edge: #D78F83;
+  --t-a-bg: #FFE9E5;
+  --t-b-bg: #C9FAF9;
+  --t-deliver-bg: #B9F5F4;
+  --t-deliver-edge: #086B6C;
+  --t-code-bg: #FDF4F3;
+  --t-code-edge: #C4685A;
+  --t-key-edge: #0A8282;
+  --t-button: #9B2014;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in Part 2.</p>
+<section class="level3" id="step-1-load-the-data">
+<h3 class="anchored" data-anchor-id="step-1-load-the-data">Step 1: Load the Data</h3>
+<div class="why">
+<p>We’ll use rurality codes (RUCA) for 2,672 North Carolina census tracts from the <a href="https://www.ers.usda.gov/data-products/rural-urban-commuting-area-codes">USDA Economic Research Service</a>, and 1991 to 2020 summer temperature normals at 469,758 grid points, about 7 km apart, across the contiguous U.S. from <a href="https://www.ncei.noaa.gov/cdo-web/">NOAA</a>. Both are already summaries: the normals are 30-year averages, so anything we calculate from them describes data that has already been averaged once.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(e1071)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="co">#rurality (RUCA codes) for NC census tracts</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>rurality <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson"</span>)</span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a><span class="co">#summer temperature normals, 1991-2020</span></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a>climate_normals <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/climate_normals.geojson"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="step-2-describe-a-categorical-variable">
+<h3 class="anchored" data-anchor-id="step-2-describe-a-categorical-variable">Step 2: Describe a Categorical Variable</h3>
+<div class="why">
+<p><code>ruca_code</code> is nominal, so the only descriptive statistics that make sense are counts and the mode. A bar chart shows the counts.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">#count tracts in each RUCA category</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>ruca_counts <span class="ot">&lt;-</span> rurality <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>  <span class="fu">group_by</span>(ruca_code) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>())</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>ruca_counts <span class="sc">|&gt;</span> <span class="fu">gt</span>()</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="wkiohgldkn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wkiohgldkn table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#wkiohgldkn thead, #wkiohgldkn tbody, #wkiohgldkn tfoot, #wkiohgldkn tr, #wkiohgldkn td, #wkiohgldkn th {
+  border-style: none;
+}
+
+#wkiohgldkn p {
+  margin: 0;
+  padding: 0;
+}
+
+#wkiohgldkn .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#wkiohgldkn .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#wkiohgldkn .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#wkiohgldkn .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#wkiohgldkn .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#wkiohgldkn .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#wkiohgldkn .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#wkiohgldkn .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#wkiohgldkn .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#wkiohgldkn .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#wkiohgldkn .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#wkiohgldkn .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#wkiohgldkn .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#wkiohgldkn .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#wkiohgldkn .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wkiohgldkn .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#wkiohgldkn .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#wkiohgldkn .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#wkiohgldkn .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wkiohgldkn .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#wkiohgldkn .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wkiohgldkn .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#wkiohgldkn .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wkiohgldkn .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#wkiohgldkn .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#wkiohgldkn .gt_left {
+  text-align: left;
+}
+
+#wkiohgldkn .gt_center {
+  text-align: center;
+}
+
+#wkiohgldkn .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#wkiohgldkn .gt_font_normal {
+  font-weight: normal;
+}
+
+#wkiohgldkn .gt_font_bold {
+  font-weight: bold;
+}
+
+#wkiohgldkn .gt_font_italic {
+  font-style: italic;
+}
+
+#wkiohgldkn .gt_super {
+  font-size: 65%;
+}
+
+#wkiohgldkn .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#wkiohgldkn .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#wkiohgldkn .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#wkiohgldkn .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#wkiohgldkn .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#wkiohgldkn .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#wkiohgldkn .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#wkiohgldkn .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#wkiohgldkn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" id="ruca_code" scope="col">ruca_code</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" id="n" scope="col">n</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Metropolitan core</td>
+<td class="gt_row gt_right" headers="n">1436</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="ruca_code">Metropolitan high commuting</td>
+<td class="gt_row gt_right" headers="n">406</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Metropolitan low commuting</td>
+<td class="gt_row gt_right" headers="n">87</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="ruca_code">Micropolitan core</td>
+<td class="gt_row gt_right" headers="n">218</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Micropolitan high commuting</td>
+<td class="gt_row gt_right" headers="n">134</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="ruca_code">Micropolitan low commuting</td>
+<td class="gt_row gt_right" headers="n">79</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Not coded</td>
+<td class="gt_row gt_right" headers="n">12</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="ruca_code">Rural area</td>
+<td class="gt_row gt_right" headers="n">225</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Small town core</td>
+<td class="gt_row gt_right" headers="n">39</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="ruca_code">Small town high commuting</td>
+<td class="gt_row gt_right" headers="n">20</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="ruca_code">Small town low commuting</td>
+<td class="gt_row gt_right" headers="n">16</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">#bar chart (coord_flip puts the long labels on the side)</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">ggplot</span>(ruca_counts, <span class="fu">aes</span>(<span class="at">x =</span> ruca_code, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"RUCA code"</span>, <span class="at">y =</span> <span class="st">"Number of census tracts"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Bar chart of the number of North Carolina census tracts in each RUCA category. Metropolitan core is by far the largest category, with about 1,450 tracts, followed by metropolitan high commuting at about 400. Every small town category has only a handful of tracts." class="img-fluid figure-img" src="describing_data_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The mode is <strong>Metropolitan core</strong>, with 1,436 tracts.</p>
+</section>
+<section class="level3" id="step-3-map-it">
+<h3 class="anchored" data-anchor-id="step-3-map-it">Step 3: Map It</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co">#map the raw tract data, not the counts</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="fu">tm_shape</span>(rurality) <span class="sc">+</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"ruca_code"</span>, <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> <span class="st">"paired"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of North Carolina census tracts colored by RUCA category, with a legend. Metropolitan tracts cluster around Charlotte, the Triangle and the Triad, while rural and small town tracts cover most of the east and the mountains." class="img-fluid figure-img" src="describing_data_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-describe-a-numeric-variable">
+<h3 class="anchored" data-anchor-id="step-4-describe-a-numeric-variable">Step 4: Describe a Numeric Variable</h3>
+<div class="why">
+<p>For an interval or ratio variable, describe the center (mean, median), the spread (standard deviation, range) and the shape (skewness). Always count the missing values first.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">#descriptive statistics for summer temperature</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a>climate_normals <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a>    <span class="at">num_na =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(summer_temp)),</span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-8"><a aria-hidden="true" href="#cb5-8" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-9"><a aria-hidden="true" href="#cb5-9" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-10"><a aria-hidden="true" href="#cb5-10" tabindex="-1"></a>    <span class="at">min =</span> <span class="fu">min</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-11"><a aria-hidden="true" href="#cb5-11" tabindex="-1"></a>    <span class="at">max =</span> <span class="fu">max</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-12"><a aria-hidden="true" href="#cb5-12" tabindex="-1"></a>    <span class="at">skewness =</span> <span class="fu">skewness</span>(summer_temp, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-13"><a aria-hidden="true" href="#cb5-13" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-14"><a aria-hidden="true" href="#cb5-14" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Statistic"</span>, <span class="at">values_to =</span> <span class="st">"Value"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a aria-hidden="true" href="#cb5-15" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-16"><a aria-hidden="true" href="#cb5-16" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> Value, <span class="at">decimals =</span> <span class="dv">2</span>, <span class="at">drop_trailing_zeros =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="kyhdxvlele" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kyhdxvlele table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#kyhdxvlele thead, #kyhdxvlele tbody, #kyhdxvlele tfoot, #kyhdxvlele tr, #kyhdxvlele td, #kyhdxvlele th {
+  border-style: none;
+}
+
+#kyhdxvlele p {
+  margin: 0;
+  padding: 0;
+}
+
+#kyhdxvlele .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#kyhdxvlele .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#kyhdxvlele .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#kyhdxvlele .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#kyhdxvlele .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#kyhdxvlele .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#kyhdxvlele .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#kyhdxvlele .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#kyhdxvlele .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#kyhdxvlele .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#kyhdxvlele .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#kyhdxvlele .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#kyhdxvlele .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#kyhdxvlele .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#kyhdxvlele .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kyhdxvlele .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#kyhdxvlele .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#kyhdxvlele .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#kyhdxvlele .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kyhdxvlele .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#kyhdxvlele .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kyhdxvlele .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#kyhdxvlele .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kyhdxvlele .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#kyhdxvlele .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kyhdxvlele .gt_left {
+  text-align: left;
+}
+
+#kyhdxvlele .gt_center {
+  text-align: center;
+}
+
+#kyhdxvlele .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#kyhdxvlele .gt_font_normal {
+  font-weight: normal;
+}
+
+#kyhdxvlele .gt_font_bold {
+  font-weight: bold;
+}
+
+#kyhdxvlele .gt_font_italic {
+  font-style: italic;
+}
+
+#kyhdxvlele .gt_super {
+  font-size: 65%;
+}
+
+#kyhdxvlele .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#kyhdxvlele .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#kyhdxvlele .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#kyhdxvlele .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#kyhdxvlele .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#kyhdxvlele .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#kyhdxvlele .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#kyhdxvlele .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#kyhdxvlele div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<div aria-label="Table 2" class="table-scroll" role="region" tabindex="0"><table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" id="Statistic" scope="col">Statistic</th>
+<th class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" id="Value" scope="col">Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Statistic">n</td>
+<td class="gt_row gt_right" headers="Value">469,758</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Statistic">num_na</td>
+<td class="gt_row gt_right" headers="Value">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Statistic">mean</td>
+<td class="gt_row gt_right" headers="Value">71.86</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Statistic">median</td>
+<td class="gt_row gt_right" headers="Value">71.55</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Statistic">sd</td>
+<td class="gt_row gt_right" headers="Value">7.64</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Statistic">min</td>
+<td class="gt_row gt_right" headers="Value">29.91</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Statistic">max</td>
+<td class="gt_row gt_right" headers="Value">98.04</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Statistic">skewness</td>
+<td class="gt_row gt_right" headers="Value">−0.09</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-5-plot-the-distribution">
+<h3 class="anchored" data-anchor-id="step-5-plot-the-distribution">Step 5: Plot the Distribution</h3>
+<div class="why">
+<p>A histogram shows the shape of the distribution. A boxplot shows the median, the quartiles and any outliers.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">#histogram</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="fu">ggplot</span>(climate_normals, <span class="fu">aes</span>(<span class="at">x =</span> summer_temp)) <span class="sc">+</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">1</span>, <span class="at">fill =</span> <span class="st">"lightgrey"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Summer temperature (°F)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Histogram of 1991 to 2020 summer temperature normals at locations across the U.S. Most values fall between 60 and 85 degrees F, with two peaks near 68 and 80 degrees, a long tail of cool values down to about 30 degrees and a small bump of hot values in the 90s." class="img-fluid figure-img" src="describing_data_files/figure-html/unnamed-chunk-5-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">#boxplot</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="fu">ggplot</span>(climate_normals, <span class="fu">aes</span>(<span class="at">y =</span> summer_temp)) <span class="sc">+</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"lightgrey"</span>) <span class="sc">+</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Summer temperature (°F)"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Boxplot of summer temperature normals. The median is about 71 degrees F and the middle half of the values runs from about 66 to 78 degrees, with outliers below about 50 degrees and above about 95 degrees." class="img-fluid figure-img" src="describing_data_files/figure-html/unnamed-chunk-5-2.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners describe <code>pct_no_veh</code>, the percent of households without a vehicle, from the 2019 to 2023 <a href="https://data.census.gov/">American Community Survey</a>. Partner A uses North Carolina’s 100 counties and Partner B uses its census tracts. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co">#Partner A: NC counties</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a>county_acs <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX"</span>)</span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="co">#Partner B: NC census tracts</span></span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a>tract_acs <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-counties">
+<h3 class="anchored" data-anchor-id="partner-a-counties">Partner A: Counties</h3>
+<ol type="1">
+<li>Make a descriptive statistics table for <code>pct_no_veh</code>. <em>(Step 4)</em></li>
+<li>Plot a histogram and a boxplot. <em>(Step 5)</em></li>
+<li>Map <code>pct_no_veh</code> by county. <em>(Step 3)</em></li>
+<li>Find the county with the highest value. Use <code>slice_max()</code>, and keep <code>county_name</code>.</li>
+</ol>
+<p>When you finish, bring the mean, median, standard deviation and maximum to Part 3, along with the county that has the maximum.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-census-tracts">
+<h3 class="anchored" data-anchor-id="partner-b-census-tracts">Partner B: Census Tracts</h3>
+<ol type="1">
+<li>Make a descriptive statistics table for <code>pct_no_veh</code>. Count the missing values. <em>(Step 4)</em></li>
+<li>Plot a histogram and a boxplot. <em>(Step 5)</em></li>
+<li>Map <code>pct_no_veh</code> by tract. <em>(Step 3)</em></li>
+<li>Find the tract or tracts with the highest value. A <code>GEOID</code> starts with the state and county codes, so you can tell which county it is in.</li>
+</ol>
+<p>When you finish, bring the mean, median, standard deviation and maximum to Part 3, along with the tract or tracts that have the maximum.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table with both sets of numbers.</li>
+<li>Explain to each other why the tract numbers are so much more spread out than the county numbers.</li>
+<li>A regional transit agency wants to know where households without cars are concentrated so it can plan a new bus route. Decide together which scale it should use, and why.</li>
+</ol>
+<div aria-label="Table 3" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Scale</th>
+<th>Mean</th>
+<th>Median</th>
+<th>Standard deviation</th>
+<th>Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Counties (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Census tracts (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the eight numbers from the table, and add two or three sentences saying which scale the transit agency should use and why.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "2TsBhRj5qOU2GyNB8wyUZQ==", "iv": "dmx99z4C1n9DlLdF", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 13, 2026 at 8:04 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

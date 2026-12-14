@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Geographically Weighted Regression – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-7e3dfb3eeae79a170f167bd9ac2a6a73.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Geographically Weighted Regression</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<div class="ai-tag">
+<p><a class="ai-badge" href="course_information.html#ai-disclaimer"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<style>
+:root {
+  --t-ink: #242211;
+  --t-title: #6C6606;
+  --t-rule: #C5C184;
+  --t-link: #635D04;
+  --t-plan-bg: #F6F5DB;
+  --t-plan-edge: #7C7402;
+  --t-why-bg: #F5F1FD;
+  --t-why-edge: #966CD7;
+  --t-read-bg: #F8F8EC;
+  --t-read-edge: #ADA864;
+  --t-a-bg: #F2F1CE;
+  --t-b-bg: #F1EBFE;
+  --t-deliver-bg: #EBE3FD;
+  --t-deliver-edge: #6B46A0;
+  --t-code-bg: #F8F7F0;
+  --t-code-edge: #918A21;
+  --t-key-edge: #8156C0;
+  --t-button: #5D5808;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in Part 2.</p>
+<section class="level3" id="step-1-load-the-data-and-fit-the-global-model">
+<h3 class="anchored" data-anchor-id="step-1-load-the-data-and-fit-the-global-model">Step 1: Load the Data and Fit the Global Model</h3>
+<div class="why">
+<p>We’ll return to the 98 North Carolina counties from the Regression tutorial. <code>pct_bachelors</code> is the percent of adults with a bachelor’s degree, from the <a href="https://www.census.gov/programs-surveys/acs.html">American Community Survey</a>, and <code>workplace_drop</code> is the drop in visits to workplaces from March to May 2020, from the <a href="https://www.google.com/covid19/mobility/">Google COVID-19 Community Mobility Reports</a>. OLS is a <strong>global</strong> model: it fits one slope for the whole state. In the Regression tutorial its residuals were spatially autocorrelated, which is one sign the relationship may not be the same everywhere.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(GWmodel)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="co">#county education and mobility, projected to NC State Plane (feet)</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>county_covid <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=15njmLhQMvg4KNpFthR0XyS1LD3reotus"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">workplace_drop =</span> <span class="sc">-</span>workplace_change)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a>ols_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid)</span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">summary</span>(ols_model)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = workplace_drop ~ pct_bachelors, data = county_covid)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.2312  -2.7965  -0.1164   2.1867  18.2634 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    17.7051     1.1202   15.80   &lt;2e-16 ***
+pct_bachelors   0.5452     0.0420   12.98   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 4.254 on 96 degrees of freedom
+Multiple R-squared:  0.637, Adjusted R-squared:  0.6332 
+F-statistic: 168.5 on 1 and 96 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>The global slope is 0.55: each additional percentage point of college graduates goes with a 0.55 point larger drop in workplace visits, everywhere in the state.</p>
+</section>
+<section class="level3" id="step-2-choose-the-bandwidth">
+<h3 class="anchored" data-anchor-id="step-2-choose-the-bandwidth">Step 2: Choose the Bandwidth</h3>
+<div class="why">
+<p>GWR fits a separate regression at every county, using nearby counties weighted by distance. The <strong>bisquare kernel</strong> gives the closest counties the most weight and counties beyond the bandwidth no weight. With <code>adaptive = TRUE</code>, the bandwidth is a number of nearest counties rather than a distance. <code>bw.gwr()</code> tries many bandwidths and keeps the one with the lowest AICc.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a>gwr_bw <span class="ot">&lt;-</span> <span class="fu">bw.gwr</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid,</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a>                 <span class="at">approach =</span> <span class="st">"AICc"</span>, <span class="at">kernel =</span> <span class="st">"bisquare"</span>, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Adaptive bandwidth (number of nearest neighbours): 68 AICc value: 552.8206 
+Adaptive bandwidth (number of nearest neighbours): 50 AICc value: 549.585 
+Adaptive bandwidth (number of nearest neighbours): 38 AICc value: 545.765 
+Adaptive bandwidth (number of nearest neighbours): 31 AICc value: 542.9617 
+Adaptive bandwidth (number of nearest neighbours): 26 AICc value: 539.8859 
+Adaptive bandwidth (number of nearest neighbours): 23 AICc value: 539.9744 
+Adaptive bandwidth (number of nearest neighbours): 27 AICc value: 540.4139 
+Adaptive bandwidth (number of nearest neighbours): 24 AICc value: 539.5577 
+Adaptive bandwidth (number of nearest neighbours): 24 AICc value: 539.5577 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a>gwr_bw</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 24</code></pre>
+</div>
+</div>
+<p>Each local regression uses the 24 nearest counties.</p>
+</section>
+<section class="level3" id="step-3-fit-the-gwr">
+<h3 class="anchored" data-anchor-id="step-3-fit-the-gwr">Step 3: Fit the GWR</h3>
+<div class="why">
+<p><code>gwr.basic()</code> fits the local regressions. In the printed output, the <strong>Summary of GWR coefficient estimates</strong> gives the minimum, quartiles and maximum of the local slopes, and the <strong>Diagnostic information</strong> gives the GWR’s AICc and R-squared. Compare those with the single OLS slope, and with the OLS AICc printed under <strong>Extra Diagnostic information</strong> in the global regression part of the output. A GWR AICc lower than the OLS AICc by more than about 3 means letting the slope vary improves the model. R-squared almost always rises in a GWR, so use AICc to compare.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a>gwr_model <span class="ot">&lt;-</span> <span class="fu">gwr.basic</span>(workplace_drop <span class="sc">~</span> pct_bachelors, <span class="at">data =</span> county_covid,</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a>                       <span class="at">bw =</span> gwr_bw, <span class="at">kernel =</span> <span class="st">"bisquare"</span>, <span class="at">adaptive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a>gwr_model</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   ***********************************************************************
+   *                       Package   GWmodel                             *
+   ***********************************************************************
+   Program starts at: 2026-12-14 01:00:36.503892 
+   Call:
+   gwr.basic(formula = workplace_drop ~ pct_bachelors, data = county_covid, 
+    bw = gwr_bw, kernel = "bisquare", adaptive = TRUE)
+
+   Dependent (y) variable:  workplace_drop
+   Independent variables:  pct_bachelors
+   Number of data points: 98
+   ***********************************************************************
+   *                    Results of Global Regression                     *
+   ***********************************************************************
+
+   Call:
+    lm(formula = formula, data = data)
+
+   Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.2312  -2.7965  -0.1164   2.1867  18.2634 
+
+   Coefficients:
+                 Estimate Std. Error t value Pr(&gt;|t|)    
+   (Intercept)    17.7051     1.1202   15.80   &lt;2e-16 ***
+   pct_bachelors   0.5452     0.0420   12.98   &lt;2e-16 ***
+
+   ---Significance stars
+   Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+   Residual standard error: 4.254 on 96 degrees of freedom
+   Multiple R-squared: 0.637
+   Adjusted R-squared: 0.6332 
+   F-statistic: 168.5 on 1 and 96 DF,  p-value: &lt; 2.2e-16 
+   ***Extra Diagnostic information
+   Residual sum of squares: 1737.078
+   Sigma(hat): 4.25377
+   AIC:  565.8612
+   AICc:  566.1165
+   BIC:  489.371
+   ***********************************************************************
+   *          Results of Geographically Weighted Regression              *
+   ***********************************************************************
+
+   *********************Model calibration information*********************
+   Kernel function: bisquare 
+   Adaptive bandwidth: 24 (number of nearest neighbours)
+   Regression points: the same locations as observations are used.
+   Distance metric: Euclidean distance metric is used.
+
+   ****************Summary of GWR coefficient estimates:******************
+                     Min.  1st Qu.   Median  3rd Qu.    Max.
+   Intercept     11.97762 16.44566 17.86719 20.21351 30.9819
+   pct_bachelors  0.13907  0.45840  0.51899  0.62455  0.8085
+   ************************Diagnostic information*************************
+   Number of data points: 98 
+   Effective number of parameters (2trace(S) - trace(S'S)): 25.32036 
+   Effective degrees of freedom (n-2trace(S) + trace(S'S)): 72.67964 
+   AICc (GWR book, Fotheringham, et al. 2002, p. 61, eq 2.33): 539.5577 
+   AIC (GWR book, Fotheringham, et al. 2002,GWR p. 96, eq. 4.22): 506.1607 
+   BIC (GWR book, Fotheringham, et al. 2002,GWR p. 61, eq. 2.34): 478.6621 
+   Residual sum of squares: 821.6577 
+   R-square value:  0.828306 
+   Adjusted R-square value:  0.7676562 
+
+   ***********************************************************************
+   Program stops at: 2026-12-14 01:00:36.590601 </code></pre>
+</div>
+</div>
+<p>The local slopes run from 0.14 to 0.81, with a median of 0.52, around the single OLS slope of 0.55. The AICc falls from 566.1 for OLS to 539.6 for GWR, so letting the slope vary improves the model.</p>
+</section>
+<section class="level3" id="step-4-map-the-local-coefficients">
+<h3 class="anchored" data-anchor-id="step-4-map-the-local-coefficients">Step 4: Map the Local Coefficients</h3>
+<div class="why">
+<p><code>gwr_model$SDF</code> holds one row per county with its local coefficient (<code>pct_bachelors</code>), its t-value (<code>pct_bachelors_TV</code>) and its local R-squared (<code>Local_R2</code>). A t-value beyond ±1.96 marks a local slope that is significant at about the 0.05 level. A test is run at every county, so a few counties will pass by chance. Setting the slopes that are not significant to <code>NA</code> shows those counties in gray, with their own legend entry.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a>gwr_results <span class="ot">&lt;-</span> gwr_model<span class="sc">$</span>SDF <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">slope_if_sig =</span> <span class="fu">ifelse</span>(<span class="fu">abs</span>(pct_bachelors_TV) <span class="sc">&gt;</span> <span class="fl">1.96</span>, pct_bachelors, <span class="cn">NA</span>))</span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a><span class="fu">tm_shape</span>(gwr_results) <span class="sc">+</span></span>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"slope_if_sig"</span>,</span>
+<span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"pretty"</span>, <span class="at">values =</span> <span class="st">"brewer.purples"</span>,</span>
+<span id="cb10-7"><a aria-hidden="true" href="#cb10-7" tabindex="-1"></a>                                              <span class="at">value.na =</span> <span class="st">"grey85"</span>, <span class="at">label.na =</span> <span class="st">"Not significant"</span>),</span>
+<span id="cb10-8"><a aria-hidden="true" href="#cb10-8" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Local slope for</span><span class="sc">\n</span><span class="st">pct_bachelors"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of the local GWR slope for percent with a bachelor's degree by North Carolina county, in purple classes with a legend. The slope is strongest in the northern mountains, such as Watauga, Caldwell, Ashe and Avery, and across the southern Piedmont and Sandhills, and weakest along the northeast coast. Six far western counties, Cherokee, Clay, Macon, Graham, Swain and Jackson, are gray because their slopes are not significant." class="img-fluid figure-img" src="gwr_files/figure-html/unnamed-chunk-5-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>92 of the 98 local slopes are significant. Every local slope is positive, so more college graduates go with a bigger drop in workplace visits everywhere, but the size of that drop per percentage point is about 6 times larger in the strongest county than in the weakest.</p>
+</section>
+<section class="level3" id="step-5-map-the-local-r-squared">
+<h3 class="anchored" data-anchor-id="step-5-map-the-local-r-squared">Step 5: Map the Local R-Squared</h3>
+<div class="why">
+<p>Local R-squared shows how well the model fits around each county. Low values mark places where <code>pct_bachelors</code> explains little and something else drives the drop in workplace visits.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a><span class="fu">tm_shape</span>(gwr_results) <span class="sc">+</span></span>
+<span id="cb11-2"><a aria-hidden="true" href="#cb11-2" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"Local_R2"</span>,</span>
+<span id="cb11-3"><a aria-hidden="true" href="#cb11-3" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"pretty"</span>, <span class="at">values =</span> <span class="st">"brewer.greens"</span>),</span>
+<span id="cb11-4"><a aria-hidden="true" href="#cb11-4" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Local R-squared"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of local R-squared from the GWR by North Carolina county, in green classes with a legend. Local R-squared is above 0.8 across most of the Piedmont and Coastal Plain, including Mecklenburg, Guilford and the Triangle. It is lowest in the far western mountains around Cherokee, Clay, Buncombe and Henderson, where it falls below 0.5, and it is also lower along the northeast coast, including Dare and Currituck." class="img-fluid figure-img" src="gwr_files/figure-html/unnamed-chunk-6-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Local R-squared runs from 0.26 to 0.98. The model fits best in the Piedmont and worst in the far western mountains, the same place where the slopes are not significant, so education explains little of the change in workplace visits there. Fit is also weaker along the northeast coast.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<p>Both partners model median home value in North Carolina census tracts from the 2019 to 2023 <a href="https://www.census.gov/programs-surveys/acs.html">American Community Survey</a>. <code>home_value</code> is the median home value in thousands of dollars, and <code>pc_bach</code> is the percent of adults with a bachelor’s degree. Tracts are split with the <a href="https://www.ncruralcenter.org/">NC Rural Center</a> definition in <code>nc_rural_center</code>: Partner A uses the 1745 tracts that are not rural, and Partner B uses the 850 rural tracts. The data are projected to NC State Plane in meters. Each task tells you in parentheses which walkthrough step to reuse. <code>bw.gwr()</code> takes a minute or two on this many tracts.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="co">#NC tracts with rurality, projected to NC State Plane (meters) (both partners)</span></span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a>rurality <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tracts_rurality.geojson"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a aria-hidden="true" href="#cb12-3" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>()</span>
+<span id="cb12-4"><a aria-hidden="true" href="#cb12-4" tabindex="-1"></a>nc_tracts <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a aria-hidden="true" href="#cb12-5" tabindex="-1"></a>  <span class="fu">left_join</span>(rurality, <span class="at">by =</span> <span class="st">"GEOID"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a aria-hidden="true" href="#cb12-6" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32119</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a aria-hidden="true" href="#cb12-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">home_value =</span> med_house_val <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a aria-hidden="true" href="#cb12-8" tabindex="-1"></a>  <span class="fu">drop_na</span>(home_value, pc_bach)</span>
+<span id="cb12-9"><a aria-hidden="true" href="#cb12-9" tabindex="-1"></a></span>
+<span id="cb12-10"><a aria-hidden="true" href="#cb12-10" tabindex="-1"></a><span class="co">#Partner A</span></span>
+<span id="cb12-11"><a aria-hidden="true" href="#cb12-11" tabindex="-1"></a>urban_tracts <span class="ot">&lt;-</span> nc_tracts <span class="sc">|&gt;</span> <span class="fu">filter</span>(nc_rural_center <span class="sc">==</span> <span class="st">"Not Rural"</span>)</span>
+<span id="cb12-12"><a aria-hidden="true" href="#cb12-12" tabindex="-1"></a></span>
+<span id="cb12-13"><a aria-hidden="true" href="#cb12-13" tabindex="-1"></a><span class="co">#Partner B</span></span>
+<span id="cb12-14"><a aria-hidden="true" href="#cb12-14" tabindex="-1"></a>rural_tracts <span class="ot">&lt;-</span> nc_tracts <span class="sc">|&gt;</span> <span class="fu">filter</span>(nc_rural_center <span class="sc">==</span> <span class="st">"Rural"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-urban-tracts">
+<h3 class="anchored" data-anchor-id="partner-a-urban-tracts">Partner A: Urban Tracts</h3>
+<ol type="1">
+<li>Fit the OLS model <code>home_value ~ pc_bach</code> and write down the slope and R-squared. <em>(Step 1)</em></li>
+<li>Choose the bandwidth with <code>bw.gwr()</code>. <em>(Step 2)</em></li>
+<li>Fit the GWR and write down the minimum, median and maximum local slope, the GWR AICc and the OLS AICc. <em>(Step 3)</em></li>
+<li>Map the local slopes with the tracts that are not significant in gray, and count the tracts with a significant slope. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your numbers and your map to Part 3.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-rural-tracts">
+<h3 class="anchored" data-anchor-id="partner-b-rural-tracts">Partner B: Rural Tracts</h3>
+<ol type="1">
+<li>Fit the OLS model <code>home_value ~ pc_bach</code> and write down the slope and R-squared. <em>(Step 1)</em></li>
+<li>Choose the bandwidth with <code>bw.gwr()</code>. <em>(Step 2)</em></li>
+<li>Fit the GWR and write down the minimum, median and maximum local slope, the GWR AICc and the OLS AICc. <em>(Step 3)</em></li>
+<li>Map the local slopes with the tracts that are not significant in gray, and count the tracts with a significant slope. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your numbers and your map to Part 3.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Compare the two OLS slopes. Would one statewide OLS model describe urban and rural tracts equally well?</li>
+<li>Compare the range of local slopes within each group. Is one regression enough for all of North Carolina?</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tracts</th>
+<th>OLS slope</th>
+<th>OLS R-squared</th>
+<th>Bandwidth (tracts)</th>
+<th>Local slope (min, median, max)</th>
+<th>AICc (OLS, GWR)</th>
+<th>Tracts with a significant slope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Urban (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Rural (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences answering item 3, naming one place where the local slope is much higher or lower than the OLS slope.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "fICsHjawruJ5Zs/v1qNnng==", "iv": "dB2rxBH5QVdo+9vq", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 13, 2026 at 8:04 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>
