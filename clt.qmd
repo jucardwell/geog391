@@ -1,7 +1,6 @@
 ---
 title: "Central Limit Theorem"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

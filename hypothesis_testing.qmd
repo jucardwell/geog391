@@ -1,7 +1,6 @@
 ---
 title: "Hypothesis Testing"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

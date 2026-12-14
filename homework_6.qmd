@@ -1,6 +1,5 @@
 ---
 title: "Homework 6: Wind Turbine Siting in Iowa"
-ai: edited
 ---
 
 ## Overview

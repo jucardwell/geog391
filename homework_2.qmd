@@ -1,6 +1,5 @@
 ---
 title: "Homework 2: Predicting a Spatial Pattern"
-ai: edited
 ---
 
 ## Overview

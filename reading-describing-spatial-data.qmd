@@ -2,7 +2,7 @@
 title: "Describing Spatial Data"
 reading: describing-spatial-data
 ai: generated
-ai-source: "Based on my Spring 2026 lecture slides."
+ai-source: "Drafted using my Spring 2026 lecture slides."
 ---
 
 ## Overview

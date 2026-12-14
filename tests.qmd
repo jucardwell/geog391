@@ -4,8 +4,6 @@ aliases:
   - case_studies.html
 toc: false
 page-layout: full
-ai: generated
-ai-source: "Modeled on my Spring 2026 case studies and study guide."
 ---
 
 ::: {.panel-tabset .case-tabs}

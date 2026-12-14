@@ -1,6 +1,5 @@
 ---
 title: "Geographer's First Stochastic Process"
-ai: edited
 ---
 
 A stochastic process has both structure and randomness. Even when we know some of what drives a pattern, many interacting factors, unmeasured influences and chance events make individual outcomes unpredictable. With a partner, answer these two questions for each map below.

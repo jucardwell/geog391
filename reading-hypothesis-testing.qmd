@@ -2,7 +2,7 @@
 title: "Hypothesis Testing"
 reading: hypothesis-testing
 ai: generated
-ai-source: "Based on my Spring 2026 lecture slides."
+ai-source: "Drafted using my Spring 2026 lecture slides."
 ---
 
 ## Overview
