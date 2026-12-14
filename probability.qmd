@@ -203,7 +203,7 @@ When you finish, bring the normal-model probability to Part 3, along with a sent
 Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the four numbers from the table, and add two or three sentences saying which estimate the health department should use and why.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 #Partner A

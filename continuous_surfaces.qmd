@@ -294,7 +294,7 @@ When you finish, bring your nugget, sill, range, RMSE and both maps to Day 2 Tog
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences recommending one surface for January temperature and naming the part of the state where it is least certain.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 jan_df <- data.frame(x = st_coordinates(jan_temp)[, 1], y = st_coordinates(jan_temp)[, 2], value = jan_temp$value)

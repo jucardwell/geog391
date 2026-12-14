@@ -338,7 +338,7 @@ When you finish, bring your counts and your two maps to Day 2 Together.
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy both tables, add two or three sentences naming where each variable's High-High and Low-Low clusters are, and add one sentence on how the Gi\* hot and cold spots differ from the LISA clusters.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 pm_w <- nb2listw(poly2nb(pm, queen = TRUE), style = "W", zero.policy = TRUE)

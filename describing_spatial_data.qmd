@@ -162,7 +162,7 @@ When you finish, bring the count from item 1 and the distance between your two c
 Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the table, and add the distance between the two weighted centers. Then write two or three sentences saying where the new psychiatric unit should go and why.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 c_all <- center_mean(nc_hosp)

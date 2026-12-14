@@ -273,7 +273,7 @@ When you finish, bring your LM test choice, coefficients, AICs and residual Mora
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining which spatial model fits uninsurance better and what that suggests about why uninsurance clusters.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 w_key <- nb2listw(poly2nb(nc_counties, queen = TRUE), style = "W")
