@@ -69,8 +69,21 @@ summary:focus-visible, [tabindex]:focus-visible, .nav-link:focus-visible {
   a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 }
 
-// AI disclosure tags (filters/ai-tag.lua)
-.ai-tag p { font-size: 0.95rem; color: $muted; margin: 0 0 1rem; }
+// AI disclosure badges (filters/ai-tag.lua) and the disclaimer box
+.ai-tag p { margin: 0 0 1.25rem; }
+.ai-badge {
+  display: inline-flex; align-items: stretch; border: 1px solid $ink;
+  color: $ink; text-decoration: none; font-size: 0.95rem; line-height: 1.3; max-width: 100%;
+  .ai-num { background: $ink; color: #FFFFFF; font-weight: 700; padding: 3px 10px; white-space: nowrap; display: flex; align-items: center; }
+  .ai-text { padding: 3px 10px; }
+}
+a.ai-badge:hover .ai-text, a.ai-badge:focus .ai-text { text-decoration: underline; }
+.ai-badge.ai-zero { border-style: dashed; .ai-num { background: #FFFFFF; color: $ink; border-right: 1px dashed $ink; } }
+.ai-disclaimer {
+  border: 2px solid $ink; border-left: 8px solid $brown; padding: 4px 24px 18px; margin: 0 0 28px;
+  h2 { margin-top: 1rem; }
+  .ai-levels p { margin: 0 0 10px; }
+}
 
 .course-foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;

@@ -2,7 +2,6 @@
 title: "The Quantitative Revolution"
 reading: quantitative-revolution
 ai: revised
-ai-source: "Drafted using my Spring 2026 lecture slides."
 ---
 
 ## Overview

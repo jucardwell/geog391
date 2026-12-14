@@ -1,7 +1,6 @@
 ---
 title: "Point Pattern Analysis"
 reading: point-pattern-analysis
-ai: edited
 ---
 
 ## Overview
