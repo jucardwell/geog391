@@ -279,7 +279,7 @@ When you finish, bring your table, the percentage of each group with a high comm
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining each result in plain language, using the percentages.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 a_test <- t.test(workplace_change ~ rural, data = mobility, var.equal = TRUE)

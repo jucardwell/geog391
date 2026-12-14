@@ -160,7 +160,7 @@ When you finish, bring your sample size, both estimates and both intervals to Pa
 Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences explaining why the North Carolina intervals are so much wider.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 nc_brfss <- brfss |> filter(x.state == 37)

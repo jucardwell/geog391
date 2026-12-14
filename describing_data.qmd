@@ -199,7 +199,7 @@ When you finish, bring the mean, median, standard deviation and maximum to Part 
 Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the eight numbers from the table, and add two or three sentences saying which scale the transit agency should use and why.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 describe <- function(d) {

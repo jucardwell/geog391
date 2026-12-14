@@ -150,7 +150,7 @@ When you finish, bring your knitted .html and the names of the parks with trails
 Each pair turns in one exit ticket before leaving. Write both of your names on it, the number of parks with playground equipment and the number with trails, and the names of the parks that have both.
 :::
 
-## Answer Key {#answer-key .answer-key ai="generated"}
+## Answer Key {#answer-key .answer-key}
 
 ```{r key-values, include = FALSE}
 n_play <- sum(parks$Playground_Equipment == "Yes")
