@@ -1,7 +1,6 @@
 ---
 title: "Continuous Surfaces"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

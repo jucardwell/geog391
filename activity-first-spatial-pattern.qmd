@@ -1,6 +1,5 @@
 ---
 title: "Geographer's First Spatial Pattern"
-ai: edited
 ---
 
 With a partner, answer these questions for each of the three maps below.

@@ -1,7 +1,6 @@
 ---
 title: "Estimation in Sampling"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

@@ -1,7 +1,6 @@
 ---
 title: "Mapping with tmap"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

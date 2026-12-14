@@ -1,7 +1,6 @@
 ---
 title: "Working in R and RStudio"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

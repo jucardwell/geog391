@@ -1,9 +1,8 @@
 ---
 title: "Command Compendium"
-ai: edited
 ---
 
-## How to Use the Command Compendium {ai="generated"}
+## How to Use the Command Compendium
 
 The Command Compendium collects the R commands used in the tutorials and homework. Each command is written as a general template.
 

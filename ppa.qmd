@@ -1,7 +1,6 @@
 ---
 title: "Point Pattern Analysis"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

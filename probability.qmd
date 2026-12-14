@@ -1,7 +1,6 @@
 ---
 title: "Probability"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

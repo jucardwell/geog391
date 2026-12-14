@@ -1,7 +1,6 @@
 ---
 title: "Describing Spatial Data"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

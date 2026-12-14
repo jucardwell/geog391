@@ -1,6 +1,5 @@
 ---
 title: "Homework 7: Spatial Inequality in Household Income"
-ai: edited
 ---
 
 ## Overview

@@ -1,7 +1,6 @@
 ---
 title: "Spatial Autocorrelation"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}

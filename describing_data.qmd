@@ -1,7 +1,6 @@
 ---
 title: "Describing Data"
 css: styles/tutorial.css
-ai: edited
 ---
 
 ```{=html}
