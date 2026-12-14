@@ -1,7 +1,7 @@
 ---
 title: "The Quantitative Revolution"
 reading: quantitative-revolution
-ai: revised
+ai: based
 ---
 
 ## Overview

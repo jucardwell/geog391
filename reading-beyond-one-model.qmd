@@ -1,7 +1,7 @@
 ---
 title: "Beyond One Model: GWR, Clustering and PCA"
 reading: beyond-one-model
-ai: generated
+ai: revised
 ---
 
 ## Overview
