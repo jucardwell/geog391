@@ -79,11 +79,7 @@ summary:focus-visible, [tabindex]:focus-visible, .nav-link:focus-visible {
 }
 a.ai-badge:hover .ai-text, a.ai-badge:focus .ai-text { text-decoration: underline; }
 .ai-badge.ai-zero { border-style: dashed; .ai-num { background: #FFFFFF; color: $ink; border-right: 1px dashed $ink; } }
-.ai-disclaimer {
-  border: 2px solid $ink; border-left: 8px solid $brown; padding: 4px 24px 18px; margin: 0 0 28px;
-  h2 { margin-top: 1rem; }
-  .ai-levels p { margin: 0 0 10px; }
-}
+.ai-levels p { margin: 0 0 10px; }
 
 .course-foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
