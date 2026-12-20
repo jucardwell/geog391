@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Point Pattern Analysis – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-43b18b08b312e1864fe673855fc0e4f0.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="ai_disclaimer.html">AI Disclaimer</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Point Pattern Analysis</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #1D2415;
+  --t-title: #4E7006;
+  --t-rule: #AFC891;
+  --t-link: #466702;
+  --t-plan-bg: #EDF8E0;
+  --t-plan-edge: #59800B;
+  --t-why-bg: #FEF0ED;
+  --t-why-edge: #D5584D;
+  --t-read-bg: #F4F9EE;
+  --t-read-edge: #94B072;
+  --t-a-bg: #E6F5D5;
+  --t-b-bg: #FDE9E6;
+  --t-deliver-bg: #FDE0DC;
+  --t-deliver-edge: #9D352D;
+  --t-code-bg: #F5F8F1;
+  --t-code-edge: #71943F;
+  --t-key-edge: #BD4238;
+  --t-button: #426003;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in Part 2.</p>
+<section class="level3" id="step-1-load-the-data-and-make-a-point-pattern">
+<h3 class="anchored" data-anchor-id="step-1-load-the-data-and-make-a-point-pattern">Step 1: Load the Data and Make a Point Pattern</h3>
+<div class="why">
+<p>We’ll use fire station locations in Forsyth, Guilford and Alamance counties (Winston-Salem, Greensboro and Burlington). <code>spatstat</code> needs a point pattern (<code>ppp</code>): the points plus a window, which is the area where points could have been. Here the window is the three counties. The data are in NC State Plane (feet), so <code>rescale.ppp()</code> turns the units into miles.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(spatstat)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a><span class="co">#NC counties, projected to NC State Plane (feet)</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a>nc_counties <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>)</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="co">#fire stations (already in NC State Plane)</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a>stations <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1bjAeEaoVZUjf9VLJTKl_anABwznioAoa"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">#the three counties are the window</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>triad <span class="ot">&lt;-</span> nc_counties <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="fu">filter</span>(county_name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Forsyth County, North Carolina"</span>,</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>                            <span class="st">"Guilford County, North Carolina"</span>,</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>                            <span class="st">"Alamance County, North Carolina"</span>))</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a><span class="co">#keep the stations inside the window</span></span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>stations <span class="ot">&lt;-</span> <span class="fu">st_filter</span>(stations, triad)</span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a></span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a><span class="co">#make the point pattern, convert feet to miles, and drop exact duplicates</span></span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a>station_pp <span class="ot">&lt;-</span> <span class="fu">as.ppp</span>(<span class="fu">st_geometry</span>(stations), <span class="at">W =</span> <span class="fu">as.owin</span>(<span class="fu">st_union</span>(triad)))</span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a>station_pp <span class="ot">&lt;-</span> <span class="fu">rescale.ppp</span>(station_pp, <span class="dv">5280</span>, <span class="st">"mile"</span>)</span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a>station_pp <span class="ot">&lt;-</span> <span class="fu">unique</span>(station_pp)</span>
+<span id="cb2-14"><a aria-hidden="true" href="#cb2-14" tabindex="-1"></a>station_pp</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Planar point pattern: 108 points
+window: polygonal boundary
+enclosing rectangle: [293.9112, 365.5084] x [144.36382, 173.71809] mile</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-look-at-intensity-first-order">
+<h3 class="anchored" data-anchor-id="step-2-look-at-intensity-first-order">Step 2: Look at Intensity (First Order)</h3>
+<div class="why">
+<p>First-order structure is about how the intensity, the number of points per square mile, changes across the window. A kernel density map shows it.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">density</span>(station_pp), <span class="at">main =</span> <span class="st">"Fire stations per square mile"</span>)</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="fu">plot</span>(station_pp, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.5</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Kernel density map of fire stations in Forsyth, Guilford and Alamance counties, with the stations drawn as points. Density is highest in central Greensboro and central Winston-Salem and lowest in the rural edges of the counties." class="img-fluid figure-img" src="ppa_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-3-quadrat-test">
+<h3 class="anchored" data-anchor-id="step-3-quadrat-test">Step 3: Quadrat Test</h3>
+<div class="why">
+<p>Split the window into quadrats and count the points in each. Under complete spatial randomness (CSR), each quadrat expects a count in proportion to its area, and for equal-sized quadrats the variance-to-mean ratio (VMR) is about 1. A VMR well above 1 means uneven intensity. The Monte Carlo test compares the counts with 999 random patterns.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>station_q <span class="ot">&lt;-</span> <span class="fu">quadratcount</span>(station_pp, <span class="at">nx =</span> <span class="dv">3</span>, <span class="at">ny =</span> <span class="dv">2</span>)</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a><span class="fu">plot</span>(station_pp, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">main =</span> <span class="st">"Fire stations per quadrat"</span>)</span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a><span class="fu">plot</span>(station_q, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"black"</span>, <span class="at">cex =</span> <span class="fl">1.4</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="The three-county window split into six quadrats, with the number of fire stations printed in each. The counts range widely, with the most stations in the quadrats that hold Greensboro and Winston-Salem." class="img-fluid figure-img" src="ppa_files/figure-html/unnamed-chunk-4-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">#variance-to-mean ratio</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="fu">var</span>(<span class="fu">as.vector</span>(station_q)) <span class="sc">/</span> <span class="fu">mean</span>(<span class="fu">as.vector</span>(station_q))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7.288889</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="fu">quadrat.test</span>(station_pp, <span class="at">nx =</span> <span class="dv">3</span>, <span class="at">ny =</span> <span class="dv">2</span>, <span class="at">method =</span> <span class="st">"MonteCarlo"</span>, <span class="at">nsim =</span> <span class="dv">999</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Conditional Monte Carlo test of CSR using quadrat counts
+    Test statistic: Pearson X2 statistic
+
+data:  station_pp
+X2 = 22.466, p-value = 0.002
+alternative hypothesis: two.sided
+
+Quadrats: 6 tiles (irregular windows)</code></pre>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-average-nearest-neighbor-second-order">
+<h3 class="anchored" data-anchor-id="step-4-average-nearest-neighbor-second-order">Step 4: Average Nearest Neighbor (Second Order)</h3>
+<div class="why">
+<p>Second-order structure is about how points relate to each other. The average nearest neighbor (ANN) ratio divides the observed mean distance to the nearest point by the distance expected under CSR. A ratio below 1 means clustered, about 1 means random and above 1 means dispersed. <code>clarkevans.test()</code> gives the same ratio (R) and a p-value from 999 random patterns in the same window.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb10-2"><a aria-hidden="true" href="#cb10-2" tabindex="-1"></a></span>
+<span id="cb10-3"><a aria-hidden="true" href="#cb10-3" tabindex="-1"></a><span class="co">#observed and expected mean nearest-neighbor distance (miles)</span></span>
+<span id="cb10-4"><a aria-hidden="true" href="#cb10-4" tabindex="-1"></a>ann_obs <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">nndist</span>(station_pp))</span>
+<span id="cb10-5"><a aria-hidden="true" href="#cb10-5" tabindex="-1"></a>ann_exp <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">npoints</span>(station_pp) <span class="sc">/</span> <span class="fu">area.owin</span>(<span class="fu">Window</span>(station_pp)))</span>
+<span id="cb10-6"><a aria-hidden="true" href="#cb10-6" tabindex="-1"></a>ann_obs <span class="sc">/</span> ann_exp</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.119729</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" href="#cb12-1" tabindex="-1"></a><span class="fu">clarkevans.test</span>(station_pp, <span class="at">correction =</span> <span class="st">"none"</span>, <span class="at">alternative =</span> <span class="st">"two.sided"</span>,</span>
+<span id="cb12-2"><a aria-hidden="true" href="#cb12-2" tabindex="-1"></a>                <span class="at">method =</span> <span class="st">"MonteCarlo"</span>, <span class="at">nsim =</span> <span class="dv">999</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Clark-Evans test
+    No edge correction
+    Monte Carlo test based on 999 simulations of CSR with fixed n
+
+data:  station_pp
+R = 1.1197, p-value = 0.25
+alternative hypothesis: two-sided</code></pre>
+</div>
+</div>
+<p>The two tests answer different questions. The VMR is 7.3 (p = 0.002), so stations are not spread evenly across the three counties. The ANN ratio is 1.12 (p = 0.25), so the distance from each station to its nearest neighbor is about what CSR would give, or a little larger.</p>
+</section>
+<section class="level3" id="step-5-l-function-second-order-across-distances">
+<h3 class="anchored" data-anchor-id="step-5-l-function-second-order-across-distances">Step 5: L-Function (Second Order Across Distances)</h3>
+<div class="why">
+<p>ANN only looks at the single nearest neighbor. The L-function counts all of the neighbors within distance r, for many values of r, so it can show clustering at one distance and dispersion at another. We plot it as L(r) − r, which makes the expected line flat at 0. The gray envelope is the range of L(r) − r in 99 simulated patterns. A line above the envelope means more neighbors within r than the null model gives (clustered at that distance), below means fewer (dispersed), and inside means consistent with the null model.</p>
+<p>Because the stations have uneven intensity (Steps 2 and 3), we run it twice. Against CSR, the uneven intensity alone makes the pattern look clustered. Against an inhomogeneous Poisson process simulated from the kernel density, we ask whether stations are clustered or dispersed beyond what the uneven intensity explains.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb14-2"><a aria-hidden="true" href="#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a aria-hidden="true" href="#cb14-3" tabindex="-1"></a><span class="co">#compare against CSR, plotted as L(r) - r so the expected line is flat at 0</span></span>
+<span id="cb14-4"><a aria-hidden="true" href="#cb14-4" tabindex="-1"></a>station_l_csr <span class="ot">&lt;-</span> <span class="fu">envelope</span>(station_pp, <span class="at">fun =</span> Lest, <span class="at">nsim =</span> <span class="dv">99</span>,</span>
+<span id="cb14-5"><a aria-hidden="true" href="#cb14-5" tabindex="-1"></a>                          <span class="at">correction =</span> <span class="st">"border"</span>,</span>
+<span id="cb14-6"><a aria-hidden="true" href="#cb14-6" tabindex="-1"></a>                          <span class="at">transform =</span> <span class="fu">expression</span>(. <span class="sc">-</span> r))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Generating 99 simulated realisations of CSR  ...
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 
+99.
+
+Done.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="fu">plot</span>(station_l_csr, <span class="at">legend =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Fire stations: L-function against CSR"</span>,</span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Distance r (miles)"</span>, <span class="at">ylab =</span> <span class="st">"L(r) - r (miles)"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="L-function of the fire stations plotted as L(r) minus r against distance in miles, compared with complete spatial randomness. The dashed expected line is flat at zero inside a gray simulation envelope, and the observed line is drawn in black." class="img-fluid figure-img" src="ppa_files/figure-html/unnamed-chunk-7-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a><span class="co">#compare against an inhomogeneous Poisson process from the kernel density</span></span>
+<span id="cb17-2"><a aria-hidden="true" href="#cb17-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb17-3"><a aria-hidden="true" href="#cb17-3" tabindex="-1"></a>station_kde <span class="ot">&lt;-</span> <span class="fu">density</span>(station_pp)</span>
+<span id="cb17-4"><a aria-hidden="true" href="#cb17-4" tabindex="-1"></a>station_l_inhom <span class="ot">&lt;-</span> <span class="fu">envelope</span>(station_pp, <span class="at">fun =</span> Linhom, <span class="at">nsim =</span> <span class="dv">99</span>,</span>
+<span id="cb17-5"><a aria-hidden="true" href="#cb17-5" tabindex="-1"></a>                            <span class="at">simulate =</span> <span class="fu">expression</span>(<span class="fu">rpoispp</span>(station_kde)),</span>
+<span id="cb17-6"><a aria-hidden="true" href="#cb17-6" tabindex="-1"></a>                            <span class="at">funargs =</span> <span class="fu">list</span>(<span class="at">lambda =</span> station_kde, <span class="at">correction =</span> <span class="st">"border"</span>),</span>
+<span id="cb17-7"><a aria-hidden="true" href="#cb17-7" tabindex="-1"></a>                            <span class="at">transform =</span> <span class="fu">expression</span>(. <span class="sc">-</span> r))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Generating 99 simulations by evaluating expression  ...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>4, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>5, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>6, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>7, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>8, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>9, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>10, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>11, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>12, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>13, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>14, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>15, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>16, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>17, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>18, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>19, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>20,</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>21, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>22, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>23, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>24, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>25, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>26, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>27, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>28, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>29, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>30, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>31, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>32, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>33, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>34, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>35, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>36, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>37, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>38, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>39, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>40,</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>41, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>42, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>43, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>44, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>45, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>46, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>47, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>48, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>49, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>50, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>51, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>52, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>53, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>54, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>55, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>56, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>57, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>58, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>59, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>60,</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>61, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>62, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>63, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>64, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>65, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>66, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>67, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>68, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>69, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>70, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>71, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>72, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>73, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>74, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>75, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>76, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>77, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>78, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>79, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>80,</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>81, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>82, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>83, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>84, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>85, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>86, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>87, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>88, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>89, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>90, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>91, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>92, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>93, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>94, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>95, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>96, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>97, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>98, </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+99.
+
+Done.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a aria-hidden="true" href="#cb118-1" tabindex="-1"></a><span class="fu">plot</span>(station_l_inhom, <span class="at">legend =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb118-2"><a aria-hidden="true" href="#cb118-2" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Fire stations: L-function against the inhomogeneous model"</span>,</span>
+<span id="cb118-3"><a aria-hidden="true" href="#cb118-3" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Distance r (miles)"</span>, <span class="at">ylab =</span> <span class="st">"L(r) - r (miles)"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="L-function of the fire stations plotted as L(r) minus r against distance in miles, compared with an inhomogeneous Poisson process from the kernel density. The dashed expected line is flat at zero inside a gray simulation envelope, and the observed line is drawn in black." class="img-fluid figure-img" src="ppa_files/figure-html/unnamed-chunk-7-2.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In both plots the black line is the observed L(r) − r, the dashed red line is the expected value (0) and the gray band is the envelope. Against CSR, the stations are clustered (above the envelope) at 2.6 to 7.3 miles, dispersed (below the envelope) at 0.8 to 1.7 miles, and inside the envelope at the other distances. Against the inhomogeneous model, they are clustered (above the envelope) at 4.8 to 5.0 miles and 5.3 to 7.3 miles, dispersed (below the envelope) at 0.5 to 1.2 miles, and inside the envelope at the other distances.</p>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners use all of North Carolina as the window. Partner A analyzes the 163 licensed hospitals from <a href="https://www.nconemap.gov/datasets/hospitals">NC OneMap</a>, and Partner B analyzes the 513 public high schools that reported an average SAT score. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a aria-hidden="true" href="#cb119-1" tabindex="-1"></a><span class="co">#the North Carolina window (both partners)</span></span>
+<span id="cb119-2"><a aria-hidden="true" href="#cb119-2" tabindex="-1"></a>nc_outline <span class="ot">&lt;-</span> <span class="fu">st_union</span>(nc_counties)</span>
+<span id="cb119-3"><a aria-hidden="true" href="#cb119-3" tabindex="-1"></a></span>
+<span id="cb119-4"><a aria-hidden="true" href="#cb119-4" tabindex="-1"></a><span class="co">#Partner A: hospitals, projected to NC State Plane (feet)</span></span>
+<span id="cb119-5"><a aria-hidden="true" href="#cb119-5" tabindex="-1"></a>nc_hosp <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1K7lH1U6oQQ6sWXIqxOeFUYbWjdnxqx5a"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb119-6"><a aria-hidden="true" href="#cb119-6" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">2264</span>)</span>
+<span id="cb119-7"><a aria-hidden="true" href="#cb119-7" tabindex="-1"></a></span>
+<span id="cb119-8"><a aria-hidden="true" href="#cb119-8" tabindex="-1"></a><span class="co">#Partner B: public high schools (already in NC State Plane)</span></span>
+<span id="cb119-9"><a aria-hidden="true" href="#cb119-9" tabindex="-1"></a>schools <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1i-C2PF3ajbpHTlavh3m1QbWNObpobprZ"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-hospitals">
+<h3 class="anchored" data-anchor-id="partner-a-hospitals">Partner A: Hospitals</h3>
+<ol type="1">
+<li>Make a point pattern of the hospitals in the North Carolina window, in miles, with duplicates dropped. <em>(Step 1)</em></li>
+<li>Map the kernel density with the points on top. <em>(Step 2)</em></li>
+<li>Run <code>set.seed(391)</code>, then a quadrat test with <code>nx = 6, ny = 2</code>, and find the VMR. <em>(Step 3)</em></li>
+<li>Run <code>set.seed(391)</code>, then find the ANN ratio and its p-value. <em>(Step 4)</em></li>
+<li>Run <code>set.seed(391)</code>, then the L-function against an inhomogeneous Poisson process from your kernel density, plotted as L(r) − r. Write down the distances where the line is above or below the envelope. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, ANN p-value and L-function result to Part 3.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-high-schools">
+<h3 class="anchored" data-anchor-id="partner-b-high-schools">Partner B: High Schools</h3>
+<ol type="1">
+<li>Make a point pattern of the schools in the North Carolina window, in miles, with duplicates dropped. <em>(Step 1)</em></li>
+<li>Map the kernel density with the points on top. <em>(Step 2)</em></li>
+<li>Run <code>set.seed(391)</code>, then a quadrat test with <code>nx = 6, ny = 2</code>, and find the VMR. <em>(Step 3)</em></li>
+<li>Run <code>set.seed(391)</code>, then find the ANN ratio and its p-value. <em>(Step 4)</em></li>
+<li>Run <code>set.seed(391)</code>, then the L-function against an inhomogeneous Poisson process from your kernel density, plotted as L(r) − r. Write down the distances where the line is above or below the envelope. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your number of points, VMR, quadrat p-value, ANN ratio, ANN p-value and L-function result to Part 3.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Compare your density maps. Where is each pattern most intense?</li>
+<li>Compare your L-function plots. Once the uneven intensity is accounted for, at what distances is each pattern clustered or dispersed?</li>
+<li>Write one hypothesis for each pattern about the process that places hospitals or schools where they are.</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Points</th>
+<th>VMR</th>
+<th>Quadrat p-value</th>
+<th>ANN ratio</th>
+<th>ANN p-value</th>
+<th>L-function (inhomogeneous)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hospitals (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>High schools (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the table, and add two or three sentences describing the first-order and second-order structure of each pattern, with one process hypothesis for each.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "eT2oi6qgOopG637yCa/j0A==", "iv": "+p336ZMhKdtKYveF", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 19, 2026 at 8:34 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

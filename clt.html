@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Central Limit Theorem – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-43b18b08b312e1864fe673855fc0e4f0.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="ai_disclaimer.html">AI Disclaimer</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Central Limit Theorem</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #261E2C;
+  --t-title: #7F42A6;
+  --t-rule: #CEB0E5;
+  --t-link: #743C98;
+  --t-plan-bg: #F7F0FD;
+  --t-plan-edge: #8E51B6;
+  --t-why-bg: #F2F7D9;
+  --t-why-edge: #848F02;
+  --t-read-bg: #FAF4FF;
+  --t-read-edge: #B695CF;
+  --t-a-bg: #F4EAFE;
+  --t-b-bg: #EDF3CD;
+  --t-deliver-bg: #E6EDC0;
+  --t-deliver-edge: #5C6402;
+  --t-code-bg: #F9F5FC;
+  --t-code-edge: #9C70BC;
+  --t-key-edge: #707902;
+  --t-button: #703396;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in Part 2.</p>
+<section class="level3" id="step-1-load-and-map-the-population">
+<h3 class="anchored" data-anchor-id="step-1-load-and-map-the-population">Step 1: Load and Map the Population</h3>
+<div class="why">
+<p>The raster is the percent of tree canopy in each 30-meter pixel around Chapel Hill, from the <a href="https://www.mrlc.gov/data/type/nlcd-tree-canopy-cover">2023 National Land Cover Database</a>. Because we have every pixel, we know the true population mean and standard deviation.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="co">#tree canopy raster</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>canopy_raster <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1qxedXO256Xf-dP-rSeE0icQ-Hi-a3ioC"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">tm_shape</span>(canopy_raster) <span class="sc">+</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>  <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">values =</span> <span class="st">"carto.sunset_dark"</span>, <span class="at">n =</span> <span class="dv">5</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of percent tree canopy around Chapel Hill. Most of the area is heavily forested, with low canopy along major roads and in the town centers." class="img-fluid figure-img" src="clt_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-2-describe-the-population">
+<h3 class="anchored" data-anchor-id="step-2-describe-the-population">Step 2: Describe the Population</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">#one row per pixel</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>canopy_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(canopy_raster)</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="fu">names</span>(canopy_df) <span class="ot">&lt;-</span> <span class="st">"canopy"</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a>pop_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(canopy_df<span class="sc">$</span>canopy)</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a>pop_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(canopy_df<span class="sc">$</span>canopy)</span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a></span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a><span class="fu">ggplot</span>(canopy_df, <span class="fu">aes</span>(<span class="at">x =</span> canopy)) <span class="sc">+</span></span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">3</span>, <span class="at">fill =</span> <span class="st">"lightgrey"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Tree canopy (%)"</span>, <span class="at">y =</span> <span class="st">"Number of pixels"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Histogram of percent tree canopy for every pixel. The distribution is far from normal, with large spikes near 0 and near 90 percent." class="img-fluid figure-img" src="clt_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The population mean is 65.54% and the standard deviation is 31.49%.</p>
+</section>
+<section class="level3" id="step-3-build-a-sampling-distribution">
+<h3 class="anchored" data-anchor-id="step-3-build-a-sampling-distribution">Step 3: Build a Sampling Distribution</h3>
+<div class="why">
+<p>Take many random samples of the same size, and keep the mean of each one. <code>set.seed()</code> makes the random draws repeatable, so your numbers match your partner’s when you use the same seed.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">391</span>)</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="co">#300 samples of 75 pixels each, keeping each sample's mean</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">300</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(canopy_df<span class="sc">$</span>canopy, <span class="at">size =</span> <span class="dv">75</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>means_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">sample_mean =</span> sample_means)</span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="fu">ggplot</span>(means_df, <span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">1</span>, <span class="at">fill =</span> <span class="st">"lightgrey"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sample mean of tree canopy (%)"</span>, <span class="at">y =</span> <span class="st">"Number of samples"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Histogram of 300 sample means with n = 75. The means form a single symmetric, bell-shaped hump centered near the population mean." class="img-fluid figure-img" src="clt_files/figure-html/unnamed-chunk-4-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-compare-the-sampling-distribution-with-the-population">
+<h3 class="anchored" data-anchor-id="step-4-compare-the-sampling-distribution-with-the-population">Step 4: Compare the Sampling Distribution with the Population</h3>
+<div class="why">
+<p>The CLT says the mean of the sample means is close to the population mean, and their standard deviation (the standard error) is close to the population standard deviation divided by the square root of n.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">#center: mean of the sample means vs. the population mean</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">mean</span>(sample_means)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 65.66489</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a>pop_mean</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 65.53539</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" href="#cb9-1" tabindex="-1"></a><span class="co">#spread: standard error from the samples vs. from the formula</span></span>
+<span id="cb9-2"><a aria-hidden="true" href="#cb9-2" tabindex="-1"></a><span class="fu">sd</span>(sample_means)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.543734</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a>pop_sd <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">75</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.636647</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners treat the path lengths of all 35,193 U.S. tornadoes from 1954 to 2022 as the population. The <code>len</code> column is the path length in miles. Partner A takes small samples of 5 tornadoes, and Partner B takes larger samples of 50. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="co">#tornado touchdown points, 1954-2022 (both partners)</span></span>
+<span id="cb13-2"><a aria-hidden="true" href="#cb13-2" tabindex="-1"></a>torn <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://drive.google.com/uc?export=download&amp;id=1K5yFnDthJGKnWPragZPmQyCDpf8seSEI"</span>)</span>
+<span id="cb13-3"><a aria-hidden="true" href="#cb13-3" tabindex="-1"></a>torn_len <span class="ot">&lt;-</span> torn<span class="sc">$</span>len</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-samples-of-5">
+<h3 class="anchored" data-anchor-id="partner-a-samples-of-5">Partner A: Samples of 5</h3>
+<ol type="1">
+<li>Find the population mean and standard deviation of <code>torn_len</code>, and plot its histogram. <em>(Step 2)</em></li>
+<li>Run <code>set.seed(391)</code>, then take 500 samples of 5 tornadoes and keep each sample’s mean. <em>(Step 3)</em></li>
+<li>Plot a histogram of your 500 sample means. <em>(Step 3)</em></li>
+<li>Find the mean and standard deviation of your sample means, and the standard error from the formula. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your mean of the sample means, both standard errors and your histogram to Part 3.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-samples-of-50">
+<h3 class="anchored" data-anchor-id="partner-b-samples-of-50">Partner B: Samples of 50</h3>
+<ol type="1">
+<li>Find the population mean and standard deviation of <code>torn_len</code>, and plot its histogram. <em>(Step 2)</em></li>
+<li>Run <code>set.seed(391)</code>, then take 500 samples of 50 tornadoes and keep each sample’s mean. <em>(Step 3)</em></li>
+<li>Plot a histogram of your 500 sample means. <em>(Step 3)</em></li>
+<li>Find the mean and standard deviation of your sample means, and the standard error from the formula. <em>(Step 4)</em></li>
+</ol>
+<p>When you finish, bring your mean of the sample means, both standard errors and your histogram to Part 3.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Fill in the table.</li>
+<li>Put your two histograms side by side. Which one looks normal, and why doesn’t the other one?</li>
+<li>Partner B’s samples are 10 times larger than Partner A’s. Work out how many times smaller Partner B’s standard error is, and check it against the formula.</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sample size</th>
+<th>Mean of the sample means</th>
+<th>Standard error from the samples</th>
+<th>Standard error from the formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>n = 5 (Partner A)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>n = 50 (Partner B)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, fill in the six numbers from the table, and add two or three sentences explaining why the n = 50 histogram looks normal when the tornado lengths themselves are not.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "Mq2EZDE1kwaKsxbERGtSCQ==", "iv": "OrDaX3EygwKXEaYR", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 19, 2026 at 8:34 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>

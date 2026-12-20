@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="quarto-1.11.9" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Mapping with tmap – GEOG 391: Quantitative Methods in Geography</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet"/>
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-a4c6e6cbe8ac7b7ae9063cf8eaeac966.css" id="quarto-text-highlighting-styles" rel="stylesheet"/>
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/>
+<link append-hash="true" data-mode="light" href="site_libs/bootstrap/bootstrap-43b18b08b312e1864fe673855fc0e4f0.min.css" id="quarto-bootstrap" rel="stylesheet"/>
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="styles/tutorial.css" rel="stylesheet"/>
+</head>
+<body class="floating quarto-light"><a class="visually-hidden-focusable" href="#quarto-document-content" id="quarto-skip-link">Skip to main content</a>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div class="quarto-container page-columns page-rows-contents page-layout-article" id="quarto-content">
+<!-- sidebar -->
+<nav aria-label="Site" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" id="quarto-sidebar">
+<nav aria-labelledby="toc-title" class="toc-active" id="TOC" role="doc-toc">
+<h2 id="toc-title">On this page</h2>
+<ul class="collapse">
+<li><a class="nav-link active" data-scroll-target="#walkthrough" href="#walkthrough" id="toc-walkthrough">Part 1: Walkthrough</a></li>
+<li><a class="nav-link" data-scroll-target="#partner-practice" href="#partner-practice" id="toc-partner-practice">Part 2: Partner Practice</a></li>
+<li><a class="nav-link" data-scroll-target="#together" href="#together" id="toc-together">Part 3: Together</a></li>
+<li><a class="nav-link" data-scroll-target="#answer-key" href="#answer-key" id="toc-answer-key">Answer Key</a></li>
+</ul>
+</nav>
+</nav>
+<div class="quarto-sidebar-collapse-item" data-bs-target=".quarto-sidebar-collapse-item" data-bs-toggle="collapse" id="quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+<div class="sidebar margin-sidebar zindex-bottom" id="quarto-margin-sidebar">
+</div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<nav aria-label="Course" class="course-nav">
+<a href="index.html">Schedule</a>
+<a href="course_information.html">Course Information</a>
+<a href="ai_disclaimer.html">AI Disclaimer</a>
+<a href="activities.html">In-Class Activities</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="readings.html">Readings</a>
+<a href="homework.html">Homework</a>
+<a href="tests.html">Tests</a>
+<a href="command.html">Command Compendium</a>
+</nav>
+<script>(function(s){var n=s.previousElementSibling;document.body.insertBefore(n,document.body.firstChild);
+var k=document.createElement('a');k.className='skip-link';k.href='#quarto-document-content';k.textContent='Skip to main content';document.body.insertBefore(k,n);
+var here=location.pathname.split('/').pop()||'index.html';n.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});})(document.currentScript);</script>
+<header class="quarto-title-block default" id="title-block-header">
+<div class="quarto-title">
+<h1 class="title">Mapping with tmap</h1>
+</div>
+<div class="quarto-title-meta">
+</div>
+</header>
+<style>
+:root {
+  --t-ink: #1E2414;
+  --t-title: #536F04;
+  --t-rule: #B2C78F;
+  --t-link: #4C6500;
+  --t-plan-bg: #EEF8DF;
+  --t-plan-edge: #607E06;
+  --t-why-bg: #EFF3FF;
+  --t-why-edge: #667CE5;
+  --t-read-bg: #F4F9EE;
+  --t-read-edge: #98AF70;
+  --t-a-bg: #E7F4D4;
+  --t-b-bg: #E9EEFE;
+  --t-deliver-bg: #E0E7FE;
+  --t-deliver-edge: #4354AB;
+  --t-code-bg: #F5F8F1;
+  --t-code-edge: #76923B;
+  --t-key-edge: #5366CE;
+  --t-button: #475F02;
+}
+</style>
+<section class="level2" id="walkthrough">
+<h2 class="anchored" data-anchor-id="walkthrough">Part 1: Walkthrough</h2>
+<p>Run each chunk in your own .Rmd. You will reuse this code in Part 2.</p>
+<section class="level3" id="step-1-load-the-data">
+<h3 class="anchored" data-anchor-id="step-1-load-the-data">Step 1: Load the Data</h3>
+<div class="why">
+<p>We’ll use 2019 to 2023 American Community Survey estimates for the 340 census tracts in Orange, Durham and Wake counties. <a href="https://docs.google.com/spreadsheets/d/1aI2YqE_Tc69ekA48e5jmbyVMXv5uszl-/edit?usp=sharing&amp;ouid=101338019870957132383&amp;rtpof=true&amp;sd=true">This file</a> explains each variable name.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">#load libraries</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a><span class="fu">library</span>(maptiles)</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a><span class="co">#ACS census tracts for NC</span></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>acs_tract_nc <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson"</span>)</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a></span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a><span class="co">#keep Orange (135), Durham (063) and Wake (183) counties</span></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a>triangle <span class="ot">&lt;-</span> acs_tract_nc <span class="sc">|&gt;</span> <span class="fu">filter</span>(COUNTYFP <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"135"</span>, <span class="st">"183"</span>, <span class="st">"063"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+</section>
+<section class="level3" id="step-2-color-and-size">
+<h3 class="anchored" data-anchor-id="step-2-color-and-size">Step 2: Color and Size</h3>
+<div class="why">
+<p>Color (<code>fill</code>) works for rates and averages. Size works for counts, like the number of people in a tract.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">#color</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="fu">tm_shape</span>(triangle) <span class="sc">+</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"median_age"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of median age for census tracts in Orange, Durham and Wake counties, shaded from dark to light blue with a legend. Tracts near the universities and downtown Raleigh and Durham are the youngest, and rural tracts at the edges are older." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-2-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co">#size</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">tm_shape</span>(triangle) <span class="sc">+</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>  <span class="fu">tm_polygons</span>() <span class="sc">+</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>  <span class="fu">tm_symbols</span>(<span class="at">size =</span> <span class="st">"total_pop"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of the same census tracts with a circle in each tract sized by total population, with a size legend. Larger circles mark the most populous tracts, most of them in Wake County." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-2-2.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-3-look-at-the-distribution-before-you-classify">
+<h3 class="anchored" data-anchor-id="step-3-look-at-the-distribution-before-you-classify">Step 3: Look at the Distribution Before You Classify</h3>
+<div class="why">
+<p>Every choropleth map sorts its values into classes. The right classification depends on the shape of the distribution, so plot a histogram first.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="fu">ggplot</span>(triangle, <span class="fu">aes</span>(<span class="at">x =</span> median_age)) <span class="sc">+</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">2</span>, <span class="at">fill =</span> <span class="st">"lightgrey"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Median age"</span>, <span class="at">y =</span> <span class="st">"Number of tracts"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Histogram of median age across the Triangle census tracts. Most tracts have a median age between 30 and 45 years, with a peak near 36, a few very young tracts near 20 and a short tail of older tracts up to about 62." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-3-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="level3" id="step-4-choose-a-classification-and-a-palette">
+<h3 class="anchored" data-anchor-id="step-4-choose-a-classification-and-a-palette">Step 4: Choose a Classification and a Palette</h3>
+<div class="why">
+<p><code>style = "equal"</code> splits the range into classes of the same width, while <code>style = "quantile"</code> puts the same number of tracts in each class. Run <code>cols4all::c4a_gui()</code> to browse palettes.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co">#equal interval</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="fu">tm_shape</span>(triangle) <span class="sc">+</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"median_age"</span>,</span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"equal"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"bu_pu"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of median age by census tract in five equal interval classes from light to dark purple, with a legend. Most tracts fall in the two middle classes and only a few rural tracts reach the top class." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-4-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">#quantile</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="fu">tm_shape</span>(triangle) <span class="sc">+</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"median_age"</span>,</span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"bu_pu"</span>))</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Map of median age by census tract in five quantile classes, with a legend. Each class holds about the same number of tracts, so the young tracts near the universities and the older tracts at the edges both stand out." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-4-2.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Other useful styles are <code>"pretty"</code> and <code>"fisher"</code> (natural breaks).</p>
+</section>
+<section class="level3" id="step-5-finish-the-map">
+<h3 class="anchored" data-anchor-id="step-5-finish-the-map">Step 5: Finish the Map</h3>
+<div class="why">
+<p><code>tmap_mode("view")</code> makes any map interactive, and <code>tmap_mode("plot")</code> switches back. A title, some transparency and a basemap make a static map readable on its own. Static basemaps need the <code>maptiles</code> package.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="fu">tm_shape</span>(triangle) <span class="sc">+</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">"median_age"</span>, <span class="at">fill_alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_intervals</span>(<span class="at">style =</span> <span class="st">"quantile"</span>, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">values =</span> <span class="st">"bu_pu"</span>),</span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Median age"</span>)) <span class="sc">+</span></span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">"Median age by census tract"</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a>  <span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldGrayCanvas"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Finished map titled Median age by census tract, using five quantile classes with semi-transparent purple fill over a grey basemap and a legend titled Median age. The youngest tracts are near the universities and downtowns, and the oldest are in the rural edges of the three counties." class="img-fluid figure-img" src="tmap_files/figure-html/unnamed-chunk-5-1.png" width="672"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="level2" id="partner-practice">
+<h2 class="anchored" data-anchor-id="partner-practice">Part 2: Partner Practice</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<p>Both partners map <code>med_house_val</code>, the median value of owner-occupied homes, for the 305 census tracts in Mecklenburg County (Charlotte). Partner A uses equal interval classes and Partner B uses quantile classes. Each task tells you in parentheses which walkthrough step to reuse.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="co">#Mecklenburg County tracts (both partners)</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a>meck <span class="ot">&lt;-</span> acs_tract_nc <span class="sc">|&gt;</span> <span class="fu">filter</span>(COUNTYFP <span class="sc">==</span> <span class="st">"119"</span>)</span></code></pre></div><button class="code-copy-button" title="Copy to Clipboard"><i class="bi"></i></button></div>
+</div>
+<div class="partners">
+<section class="level3 partner partner-a" id="partner-a-equal-interval">
+<h3 class="anchored" data-anchor-id="partner-a-equal-interval">Partner A: Equal Interval</h3>
+<ol type="1">
+<li>Plot a histogram of <code>med_house_val</code>. <em>(Step 3)</em></li>
+<li>Map it with 5 equal interval classes and a palette you choose. <em>(Step 4)</em></li>
+<li>Write down the class breaks from the legend. Then count the tracts in each class by using those breaks in <code>cut()</code> and <code>table()</code>.</li>
+<li>Add a title, transparency and a basemap. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your class breaks and the number of tracts in each class to Part 3.</p>
+</section>
+<section class="level3 partner partner-b" id="partner-b-quantile">
+<h3 class="anchored" data-anchor-id="partner-b-quantile">Partner B: Quantile</h3>
+<ol type="1">
+<li>Plot a histogram of <code>med_house_val</code>. <em>(Step 3)</em></li>
+<li>Map it with 5 quantile classes and a palette you choose. <em>(Step 4)</em></li>
+<li>Write down the class breaks from the legend. Then count the tracts in each class by using those breaks in <code>cut()</code> and <code>table()</code>.</li>
+<li>Add a title, transparency and a basemap. <em>(Step 5)</em></li>
+</ol>
+<p>When you finish, bring your class breaks and the number of tracts in each class to Part 3.</p>
+</section>
+</div>
+</section>
+<section class="level2" id="together">
+<h2 class="anchored" data-anchor-id="together">Part 3: Together</h2>
+<div class="ai-tag">
+<p><a class="ai-badge" href="ai_disclaimer.html"><span class="ai-num">AI 4</span> <span class="ai-text">Generated by Claude, reviewed or tested with minor revisions by Julia Cardwell</span></a></p>
+</div>
+<ol type="1">
+<li>Put your two maps side by side and fill in the table.</li>
+<li>Find a tract that is in the top class on one map but not on the other, and explain why.</li>
+<li>A housing nonprofit wants a map that shows where homes are least affordable. Decide together which classification it should use, and why.</li>
+</ol>
+<div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Classification</th>
+<th>Class breaks</th>
+<th>Tracts in each class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equal interval (Partner A)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Quantile (Partner B)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="deliver">
+<p>Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the class breaks and counts from the table, and add two or three sentences saying which map the nonprofit should use and why.</p>
+</div>
+</section>
+<section class="level2 answer-key" id="answer-key"><h2 class="answer-key anchored" data-anchor-id="answer-key">Answer Key</h2>
+<p>Enter the codeword to open the key.</p>
+<form class="key-unlock">
+<label>Codeword <input autocomplete="off" spellcheck="false" type="password"/></label>
+<button type="submit">Open key</button>
+<span class="key-msg" role="status"></span>
+</form>
+<div class="key-body" hidden=""></div>
+<script class="key-data" type="application/json">{"salt": "9Kq4NGjpfJbglxjw2m73oA==", "iv": "krsmUAvrmlczblcu", "iter": 250000, "ct": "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"}</script><script>
+(function () {
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  document.querySelectorAll('form.key-unlock').forEach(function (form) {
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var box = form.parentElement;
+      var data = JSON.parse(box.querySelector('script.key-data').textContent);
+      var msg = form.querySelector('.key-msg');
+      msg.textContent = '';
+      var word = form.querySelector('input').value.trim().toLowerCase();
+      try {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
+        var body = box.querySelector('.key-body');
+        body.innerHTML = new TextDecoder().decode(plain);
+        body.hidden = false;
+        form.hidden = true;
+        body.setAttribute('tabindex', '-1');
+        body.focus();
+        if (form.previousElementSibling && form.previousElementSibling.tagName === 'P') form.previousElementSibling.hidden = true;
+      } catch (e) {
+        msg.textContent = "That codeword didn't work.";
+      }
+    });
+  });
+})();
+</script></section>
+</main> <!-- /main -->
+<footer class="course-foot">
+<span>Shared under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span>
+<span>Formatting of this website was assisted by Claude. All text is my own unless otherwise stated.</span>
+</footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('.course-foot');if(f)document.body.appendChild(f);});</script>
+<script src="assets/course.js"></script>
+<script src="assets/site.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jucardwell\.github\.io\/geog391\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<div style="height:40px" aria-hidden="true"></div><div role="note" aria-label="Draft preview notice" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#7a2e0e;color:#ffffff;font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px;padding:6px 12px;text-align:center;">Draft preview, built Dec 19, 2026 at 8:34 PM Eastern. Students do not see this version. <a href="https://jucardwell.github.io/geog391/" style="color:#ffffff;text-decoration:underline;">Open the live site</a></div></body></html>
