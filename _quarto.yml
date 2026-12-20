@@ -53,6 +53,7 @@ format:
     include-after-body: assets/footer.html
 
 execute:
+  freeze: auto
   warning: false
   message: false
 

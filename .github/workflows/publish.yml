@@ -1,7 +1,8 @@
 name: Publish course site
 
 # Builds the LIVE site from main only. Draft work is previewed in a private
-# Claude artifact instead (see draft-changed.yml and CONTRIBUTING.md).
+# Claude artifact instead (see CONTRIBUTING.md). The live build re-runs
+# every page's R code rather than reusing _freeze/.
 
 on:
   push:
@@ -80,7 +81,9 @@ jobs:
       - name: Render site
         env:
           GEOG391_KEY_CODEWORDS: ${{ secrets.GEOG391_KEY_CODEWORDS }}
-        run: quarto render
+        run: |
+          rm -rf _freeze
+          quarto render
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,105 @@
+name: Refresh frozen results
+
+# The site uses Quarto's `freeze: auto`: a page's R results are stored in
+# _freeze/ and reused until the page's .qmd changes. Claude threads render
+# the draft preview in their own workspace (scripts/preview_build.sh), but
+# the tutorials' R code needs CRAN packages and Google Drive data that the
+# workspace cannot reach. When a push changes a page with R code, this
+# workflow re-runs just those pages and commits the new _freeze/ files back
+# to the same branch. Pushes that change no R pages finish in seconds.
+# The live site is still built only from main (publish.yml).
+on:
+  push:
+    branches: [draft, "claude/**"]
+  workflow_dispatch:
+    inputs:
+      refresh_all:
+        description: "Re-run every page with R code (e.g. after a Drive dataset changed)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freeze-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find pages whose R results are out of date
+        id: stale
+        run: |
+          if [ "${{ inputs.refresh_all }}" = "true" ]; then rm -rf _freeze; fi
+          if python3 scripts/stale_freeze.py; then
+            echo "Nothing to re-run."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.stale.outputs.run == 'true'
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - if: steps.stale.outputs.run == 'true'
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - if: steps.stale.outputs.run == 'true'
+        name: Install system libraries for spatial R packages
+        run: sudo apt-get update && sudo apt-get install -y libudunits2-dev libgdal-dev libgeos-dev libproj-dev libglpk-dev
+
+      - if: steps.stale.outputs.run == 'true'
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::sf
+            any::tmap
+            any::spdep
+            any::spatialreg
+            any::GWmodel
+            any::sfdep
+            any::terra
+            any::stars
+            any::sp
+            any::gstat
+            any::tigris
+            any::spatstat
+            any::gt
+            any::e1071
+            any::maptiles
+            any::car
+            any::knitr
+            any::rmarkdown
+
+      - if: steps.stale.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - if: steps.stale.outputs.run == 'true'
+        name: Render (re-runs only the out-of-date pages)
+        run: |
+          pip install cryptography beautifulsoup4
+          python scripts/build_course.py
+          quarto render
+
+      - if: steps.stale.outputs.run == 'true'
+        name: Commit the new _freeze files to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898388+github-actions[bot]@users.noreply.github.com"
+          git add -A _freeze
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -q -m "Refresh frozen R results"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
