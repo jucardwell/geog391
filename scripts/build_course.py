@@ -309,7 +309,6 @@ def main():
     # ---- This week section shell (filled in by site.js) -------------------
     svg = (ROOT / "assets" / "contours.svg").read_text(encoding="utf-8")
     week = (f'<section id="this-week" class="this-week">{svg}'
-            '<div class="semester-trail" id="semester-trail"></div>'
             '<div class="week-head"><h1 class="home-title">Schedule</h1><h2>This Week</h2><span class="week-label"></span>'
             '</div><div class="week-days">'
             '</div></section>')
