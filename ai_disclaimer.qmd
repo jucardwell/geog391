@@ -2,7 +2,7 @@
 title: "AI Disclaimer"
 ---
 
-AI-generated content is now prolific in our day-to-day lives. AI assistance (primarily Claude (Anthropic)) was a helpful component of developing this course. I am not against AI-generated or AI-assisted material, but I do lament the lack of authenticity and transparency that has come along with the ease of generating AI content. My ethos around AI is full transparency. Any AI-generated or AI-assisted material on this site will be clearly tagged with the level of AI support. All other work can be assumed to be originally my own. I take full responsibility for all content on this site.
+AI-generated content is now prolific in our day-to-day lives. I developed this course in Fall 2025 without AI assistance, and most of its material comes from that original version. AI assistance (primarily Claude (Anthropic)) was a helpful tool as I updated it. I am not against AI-generated or AI-assisted material, but I do lament the lack of authenticity and transparency that has come along with the ease of generating AI content. My ethos around AI is full transparency. Any AI-generated or AI-assisted material on this site will be clearly tagged with the level of AI support. All other work can be assumed to be originally my own. I take full responsibility for all content on this site.
 
 ::: {.ai-levels}
 [[AI 0]{.ai-num} [Written by me]{.ai-text}]{.ai-badge .ai-zero}
