@@ -99,7 +99,7 @@ jobs:
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "Refresh frozen R results"
           for i in 1 2 3 4; do
-            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 10))
           done
           exit 1
