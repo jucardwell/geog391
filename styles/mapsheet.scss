@@ -27,6 +27,15 @@ $muted: #555049;
 $rule: #D9D6CF;
 $tint: #F4EFE6;
 $hatch: repeating-linear-gradient(135deg, #FFFFFF 0 7px, #F1EEE8 7px 8px);
+// Trail and unit colors. Each unit has its own color (and a light tint for backgrounds);
+// the slide themes for each unit should use the same colors.
+$trail: #C8352B;
+$units: (1: #2B6CB0, 2: #7A4E9C, 3: #A85A15, 4: #A3336B);
+$tints: (1: #E4EDF7, 2: #EEE7F4, 3: #F6EADC, 4: #F5E3EB);
+@mixin stop($bg: $trail, $size: 13px) {
+  content: ""; position: absolute; width: $size; height: $size; border-radius: 50%;
+  background: $bg; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px $bg;
+}
 
 html { background: #FFFFFF; }
 
@@ -66,7 +75,10 @@ summary:focus-visible, [tabindex]:focus-visible, .nav-link:focus-visible {
   padding: 4px 32px; border-bottom: 1px solid $ink;
   a { font-weight: 700; font-size: 15px; color: $ink; text-decoration: none; padding: 10px 0; }
   a:hover { color: $brown; }
+  a { position: relative; }
   a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  a[aria-current="page"]::after { @include stop($trail, 14px); left: 50%; bottom: -12px; margin-left: -7px; z-index: 2; }
+  @media (max-width: 700px) { a[aria-current="page"]::after { display: none; } }
 }
 
 // AI disclosure badges (filters/ai-tag.lua) and the disclaimer box
@@ -93,7 +105,9 @@ a.ai-badge:hover .ai-text, a.ai-badge:focus .ai-text { text-decoration: underlin
   .contours { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.75; }
   .quarto-title, h1.title { position: relative; }
   h1.title { display: inline-block; background: #FFFFFF; padding: 4px 14px; margin: 0; border: 1px solid $ink; }
+  .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 }
+.home #title-block-header { display: none; }
 h1.title { font-size: 2.6rem; line-height: 1.05; max-width: 100%; overflow-wrap: break-word; }
 @media (max-width: 480px) { h1.title { font-size: 1.9rem; } }
 .table-scroll { max-width: 100%; overflow-x: auto; margin-bottom: 1rem; }
@@ -121,6 +135,9 @@ h3, h2.h3 { font-size: 1.3rem; }
 #quarto-sidebar.sidebar { top: 16px !important; height: auto !important; max-height: calc(100vh - 32px) !important; align-self: start; }
 .side-block { font-size: 15px; line-height: 1.45; margin-bottom: 22px; display: flex; flex-direction: column; gap: 4px; }
 .side-block .side-title { font-weight: 700; }
+#quarto-sidebar .side-block { position: relative; padding-left: 22px; }
+#quarto-sidebar .side-block::before { content: ""; position: absolute; left: 6px; top: 4px; bottom: -22px; border-left: 3px dashed $trail; }
+#quarto-sidebar .side-block::after { @include stop; left: 1px; top: 4px; }
 
 .adjoining {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1px 0 0 1px; margin-top: 4px;
@@ -160,14 +177,25 @@ code { font-family: $font-family-monospace; }
   .week-head { position: relative; flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 8px; }
   .week-head { align-items: flex-start; }
   .week-head h1, .week-head h2 { font-size: 2rem; margin: 0; background: #FFFFFF; border: 1px solid $ink; padding: 4px 14px; }
+  .week-head h1.home-title { font-size: 2.8rem; line-height: 1.1; }
+  .week-head h2 { font-size: 1.5rem; }
   .week-label { background: #FFFFFF; border: 1px solid $ink; padding: 3px 12px; font-weight: 700; }
   .week-days {
-    position: relative; flex: 999 1 540px; min-width: 0; background: #FFFFFF;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid $ink;
+    position: relative; flex: 999 1 540px; min-width: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; padding-top: 22px;
   }
-  .day { padding: 16px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
-  .day + .day { border-left: 1px solid $ink; }
+  // The dashed trail joining the three class days.
+  .week-days::before { content: ""; position: absolute; left: 8%; right: 8%; top: 22px; border-top: 3px dashed $trail; }
+  .day { position: relative; background: #FFFFFF; border: 1px solid $ink; padding: 30px 16px 16px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
   .day.off { background: $hatch; }
+  .stop {
+    position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 50%;
+    background: $trail; color: #FFFFFF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;
+    border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px $ink;
+  }
+  @each $n, $c in $units { .day.u#{$n} .stop { background: $c; } .week-days.u#{$n}::before { border-color: $c; } }
+  .day.off .stop { background: #FFFFFF; color: $muted; border: 2px dashed $muted; box-shadow: none; }
+  .day.case .stop { background: $ink; border-radius: 0; box-shadow: none; border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
   .day-date { font-weight: 700; font-size: 15px; }
   .day.case .day-date { color: $red; }
   .day-topic { font-weight: 700; }
@@ -177,7 +205,7 @@ code { font-family: $font-family-monospace; }
   .week-list {
     position: relative; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;
   }
-  .wl-group { flex: 1 1 300px; padding: 16px 18px; background: #FFFFFF; border: 1px solid $ink; }
+  .wl-group { flex: 1 1 300px; padding: 16px 18px; background: #FFFFFF; border: 1px solid $ink; border-top-width: 3px; }
   .wl-group h2, .wl-group h3 { font-size: 1.1rem; margin: 0 0 10px; }
   .wl-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .wl-group li { display: grid; grid-template-columns: 140px 1fr; gap: 10px; margin: 0; font-size: 15px; line-height: 1.4; }
@@ -185,9 +213,20 @@ code { font-family: $font-family-monospace; }
   .wl-what { display: flex; flex-direction: column; gap: 2px; }
 }
 @media (max-width: 760px) {
-  .this-week .week-days { grid-template-columns: 1fr; }
-  .this-week .day + .day { border-left: 0; border-top: 1px solid $ink; }
+  .this-week .week-days { grid-template-columns: 1fr; gap: 30px; }
+  .this-week .week-days::before { left: 50%; right: auto; top: 22px; bottom: 0; border-top: 0; border-left: 3px dashed $trail; }
 }
+
+// The semester trail across the top of the Schedule page, with a marker that walks to today.
+.semester-trail { position: relative; flex: 1 1 100%; min-height: 150px; }
+.semester-trail svg { display: block; width: 100%; height: 150px; overflow: visible; }
+.semester-trail .seg { fill: none; stroke-width: 4; stroke-dasharray: 10 7; stroke-linecap: round; }
+@each $n, $c in $units { .semester-trail .seg.u#{$n} { stroke: $c; } .semester-trail .ulabel.u#{$n} { fill: $c; } }
+.semester-trail text { font-family: $font-family-sans-serif; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+.semester-trail .lbl { font-size: 13px; font-weight: 700; fill: $ink; }
+.semester-trail .ulabel { font-size: 14px; font-weight: 700; }
+.semester-trail .small { font-size: 12px; font-weight: 400; fill: $muted; }
+.semester-trail .here-label { font-size: 14px; font-weight: 700; fill: $trail; }
 
 .legend-row, .legend-row p { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; margin-bottom: 14px; }
 
@@ -209,19 +248,67 @@ table.schedule {
   tr.k-prep .sym, tr.k-case .sym { color: $red; }
   tr.k-new .sym { color: $green; }
   tr.today td { box-shadow: inset 0 -2px 0 $brown; }
+  // The trail down the left edge: a stop for each class, a summit for each test, an open circle for days off.
+  td:first-child { position: relative; padding-left: 34px; }
+  tbody tr td:first-child::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; border-left: 3px dashed $trail; }
+  tbody tr:not(.unit) td:first-child::after { @include stop; left: 7px; top: 12px; }
+  @each $n, $c in $units {
+    tbody tr.u#{$n} td:first-child::before { border-left-color: $c; }
+    tbody tr.u#{$n}:not(.unit) td:first-child::after { background: $c; box-shadow: 0 0 0 1px $c; }
+    tr.unit.u#{$n} td { background: map-get($tints, $n); }
+    tr.unit.u#{$n} .unit-no { background: $c; }
+  }
+  tbody tr.k-off td:first-child::after { background: #FFFFFF !important; box-shadow: 0 0 0 1px $muted !important; }
+  tbody tr.k-case td:first-child::after, tbody tr.k-final td:first-child::after {
+    width: 17px; height: 15px; left: 5px; border-radius: 0; background: $ink !important; border: 0; box-shadow: none !important;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  tr.unit td { padding-top: 16px; padding-bottom: 10px; }
+  tr.unit .unit-no {
+    display: inline-block; color: #FFFFFF; font-weight: 700; font-size: 13px; margin-right: 10px;
+    padding: 2px 16px 2px 10px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
+  }
+  tr.next td { background: #FFF4F2; }
+  .here { display: block; color: $trail; font-weight: 700; font-size: 13px; }
 }
+.schedule-scroll { position: relative; }
+// The marker that walks down the trail to the next class.
+.trail-pin {
+  position: absolute; left: 3px; top: 0; width: 21px; height: 21px; border-radius: 50%; background: $trail;
+  border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px $ink; z-index: 3; pointer-events: none;
+  transition: top 1.6s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) { .trail-pin { transition: none; } }
+.trail-key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; margin: -4px 0 14px; align-items: center; }
+.trail-key span { display: inline-flex; align-items: center; gap: 6px; }
+.trail-key i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: $trail; }
+.trail-key i.off { background: #FFFFFF; border: 1px solid $muted; }
+.trail-key i.test { border-radius: 0; background: $ink; width: 15px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .s-ws { color: $water; } .s-prep, .s-cs { color: $red; } .s-new { color: $green; }
 
 .sheet-index {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  border-top: 1px solid $ink; border-left: 1px solid $ink;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px 18px; padding-top: 16px;
 }
 .sheet {
-  border-right: 1px solid $ink; border-bottom: 1px solid $ink; padding: 14px 16px; min-height: 88px;
+  position: relative; border: 1px solid $ink; background: #FFFFFF; padding: 24px 16px 14px; min-height: 88px;
   display: flex; flex-direction: column; gap: 6px; color: $ink; text-decoration: none;
-  &:hover { background: $tint; }
-  &.soon { background: #EEF4E8; }
+  &:hover { background: #FFF4F2; }
+  &.soon { background: $hatch; }
+  // Numbered trail stop on each card, joined to the next card by a dashed line.
+  &::before {
+    content: attr(data-stop); position: absolute; top: -15px; left: 14px; width: 30px; height: 30px; border-radius: 50%;
+    background: $trail; color: #FFFFFF; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center;
+    border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px $ink;
+  }
+  &::after { content: ""; position: absolute; top: 0; left: 100%; width: 18px; border-top: 3px dashed $trail; }
+  &.row-end::after { display: none; }
 }
+@each $n, $c in $units {
+  .sheet.u#{$n}::before { background: $c; }
+  .sheet.u#{$n}::after { border-top-color: $c; }
+  .u#{$n} .unit-tag { background: $c; }
+}
+.unit-tag { display: inline-block; color: #FFFFFF; font-weight: 700; padding: 0 7px; margin-right: 8px; font-size: 12px; }
 .sheet-code { color: $brown; font-size: 13px; }
 .sheet-title { font-weight: 700; line-height: 1.25; }
 
