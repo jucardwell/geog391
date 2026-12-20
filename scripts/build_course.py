@@ -204,10 +204,10 @@ def main():
     for r in rows:
         if r["unit"] and r["unit"] != cur_unit and r["kind"] != "final":
             cur_unit = r["unit"]
-            out.append(f'<tr class="unit"><td colspan="6"><span class="unit-no">Unit {esc(cur_unit)}</span> '
+            out.append(f'<tr class="unit u{esc(cur_unit)}"><td colspan="6"><span class="unit-no">Unit {esc(cur_unit)}</span> '
                        f'{esc(units[cur_unit]["name"])}</td></tr>')
         k = r["kind"]
-        cls = f"k-{k}"
+        cls = f"k-{k} u{cur_unit}" if cur_unit else f"k-{k}"
         if k == "off":
             out.append(f'<tr class="{cls}"><td>{esc(r["label"])}</td><td></td>'
                        f'<td colspan="3"><em>{esc(r["topic"])}</em></td><td>{due_html(r["due"])}</td></tr>')
@@ -237,24 +237,37 @@ def main():
     (GEN / "schedule.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- Tutorials index --------------------------------------------------
+    # Unit of each tutorial and activity = unit of the first class day that uses it.
+    unit_of = {}
+    for r in rows:
+        for key in ("tutorial", "activity"):
+            if r[key] and r["unit"]:
+                unit_of.setdefault(r[key]["file"], r["unit"])
+
+    def unit_tag(file):
+        u = unit_of.get(file)
+        return (f' u{u}', f'<span class="unit-tag">Unit {esc(u)}</span>') if u else ("", "")
+
     out = ['<div class="sheet-index">']
-    for t in tutorials:
+    for stop, t in enumerate(tutorials, 1):
         code = re.sub(r"Concept (\d+)", lambda m: m.group(1).zfill(2), t["concept"])
         code = {"R toolkit": "R", "New": "New"}.get(code, code)
-        body = (f'<span class="sheet-code">{esc(code)}</span>'
+        ucls, utag = unit_tag(t["file"])
+        body = (f'<span class="sheet-code">{utag}{esc(code)}</span>'
                 f'<span class="sheet-title">{esc(t["title"])}</span>')
         if t["ready"]:
-            out.append(f'<a class="sheet" href="{t["file"]}.html">{body}</a>')
+            out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{t["file"]}.html">{body}</a>')
         else:
-            out.append(f'<div class="sheet soon">{body}<span class="muted">Coming soon</span></div>')
+            out.append(f'<div class="sheet soon{ucls}" data-stop="{stop}">{body}<span class="muted">Coming soon</span></div>')
     out.append("</div>")
     (GEN / "tutorials.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- In-class activities index -----------------------------------------
     out = ['<div class="sheet-index">']
-    for a in activities:
+    for stop, a in enumerate([a for a in activities if a["ready"]], 1):
         if a["ready"]:
-            out.append(f'<a class="sheet" href="{a["file"]}.html"><span class="sheet-code">{esc(a["label"])}</span>'
+            ucls, utag = unit_tag(a["file"])
+            out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{a["file"]}.html"><span class="sheet-code">{utag}{esc(a["label"])}</span>'
                        f'<span class="sheet-title">{esc(a["title"])}</span></a>')
     out.append("</div>")
     (GEN / "activities.md").write_text(raw("\n".join(out)), encoding="utf-8")
@@ -296,7 +309,8 @@ def main():
     # ---- This week section shell (filled in by site.js) -------------------
     svg = (ROOT / "assets" / "contours.svg").read_text(encoding="utf-8")
     week = (f'<section id="this-week" class="this-week">{svg}'
-            '<div class="week-head"><h2>This Week</h2><span class="week-label"></span>'
+            '<div class="semester-trail" id="semester-trail"></div>'
+            '<div class="week-head"><h1 class="home-title">Schedule</h1><h2>This Week</h2><span class="week-label"></span>'
             '</div><div class="week-days">'
             '</div></section>')
     (GEN / "week.md").write_text(raw(week), encoding="utf-8")
