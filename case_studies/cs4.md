@@ -13,10 +13,11 @@
 2. Interpret a GWR bandwidth, a summary of local coefficients, a local coefficient map with significance, and an AICc and R-squared comparison with OLS.
 3. Explain why variables are standardized before k-means clustering, and choose k from an elbow plot ([Beyond One Model](reading-beyond-one-model.qmd)).
 4. Name clusters from a profile table and a map, and explain the cautions of geodemographic labels.
-5. Explain why spatial dependence makes interpolation possible, and explain how the power changes an IDW surface ([Continuous Surfaces reading](reading-continuous-surfaces.qmd), [Continuous Surfaces tutorial](continuous_surfaces.qmd)).
-6. Interpret an empirical semivariogram and a fitted model: nugget, partial sill, sill and range.
-7. Interpret a kriging prediction map and a kriging variance map, and explain what kriging gives that IDW cannot.
-8. Explain leave-one-out cross-validation, use RMSE to compare surfaces, and explain how covariates can improve a surface.
+5. Explain what principal component analysis (PCA) does with overlapping variables, read a scree plot, use loadings to name a component, and interpret a map of PC1 scores as an index ([Beyond One Model](reading-beyond-one-model.qmd), [Geodemographic Clustering tutorial](clustering.qmd)).
+6. Explain why spatial dependence makes interpolation possible, and explain how the power changes an IDW surface ([Continuous Surfaces reading](reading-continuous-surfaces.qmd), [Continuous Surfaces tutorial](continuous_surfaces.qmd)).
+7. Interpret an empirical semivariogram and a fitted model: nugget, partial sill, sill and range.
+8. Interpret a kriging prediction map and a kriging variance map, and explain what kriging gives that IDW cannot.
+9. Explain leave-one-out cross-validation, use RMSE to compare surfaces, and explain how covariates can improve a surface.
 
 ### How to Read the Output
 
@@ -36,6 +37,15 @@
 - Elbow plot: total within-cluster sum of squares for each k. Choose k where adding clusters stops reducing it by much. The elbow is often not sharp, so whether the clusters make sense matters too.
 - Name clusters from their average profiles compared with the overall average, then map them.
 - Results depend on the variables, k and the units (MAUP). Remember the ecological fallacy, and that labels are the analyst's choice and can stereotype places.
+
+**Principal component analysis**
+
+- PCA turns a set of standardized variables into new variables (principal components) that are weighted combinations of the originals. PC1 captures the most variation, and PC2 captures the most of what is left and is uncorrelated with PC1.
+- Proportion of variance (`summary()` of a `prcomp()` result): the share of the total variation each component captures. A scree plot shows it for every component; look for where it flattens, as with an elbow plot.
+- Loadings (`$rotation`): the weight of each variable in a component. Variables with large loadings, positive or negative, are what the component describes, so use them to name it. Loadings near 0 barely matter.
+- Scores (`$x`): each place's value on a component. A map of PC1 scores is an index built from all of the variables at once.
+- The sign of a component is arbitrary. Check the loadings before deciding what a high score means.
+- Standardize first (`scale. = TRUE`) so a variable measured in dollars does not outweigh one measured in percents. As with clusters, the index depends on which variables go in and on the units (MAUP).
 
 **IDW**
 
@@ -70,7 +80,8 @@
 2. A local coefficient map shows a strong positive coefficient around the Triangle and Charlotte and a coefficient that is not significant in the northeast. Suggest one reason for the difference, and one caution in reading the map.
 3. A k-means analysis uses median household income (in dollars) and percent renters without standardizing. Explain what goes wrong. Then explain how you would choose k from an elbow plot.
 4. A cluster has the highest median income, the lowest percent renters and the longest commutes. Give it a name, and explain one risk of using that name in a public report.
-5. You have nitrate concentrations from 40 monitoring wells in a rural agricultural region. Explain why Tobler's First Law makes it possible to estimate nitrate between the wells. Then compare an IDW surface with a power of 1 and one with a power of 4, and explain why they differ.
-6. Suppose a fitted semivariogram for the nitrate data has a nugget of 0.8, a partial sill of 2.4 and a range of 6,000 metres. Interpret each value.
-7. Explain why the kriging variance is highest at the edges of the region and lowest at the wells, and how a planner could use this map to add new wells.
-8. Suppose leave-one-out cross-validation gives an RMSE of 1.9 mg/L for IDW (power 2) and 1.4 mg/L for ordinary kriging, and the safety limit is 10 mg/L. Explain what these numbers mean, which surface you would choose, and how fertilizer use near each location could improve the predictions.
+5. Suppose a PCA of five standardized tract variables gives PC1 34% of the variance and PC2 22%. On PC1, percent renters (0.58), percent without a vehicle (0.52) and percent with a bachelor's degree (0.41) load strongly, and average household size loads -0.45. Name PC1, explain what a tract with a high PC1 score is like, and explain why you would check the loadings before reading a PC1 map.
+6. You have nitrate concentrations from 40 monitoring wells in a rural agricultural region. Explain why Tobler's First Law makes it possible to estimate nitrate between the wells. Then compare an IDW surface with a power of 1 and one with a power of 4, and explain why they differ.
+7. Suppose a fitted semivariogram for the nitrate data has a nugget of 0.8, a partial sill of 2.4 and a range of 6,000 metres. Interpret each value.
+8. Explain why the kriging variance is highest at the edges of the region and lowest at the wells, and how a planner could use this map to add new wells.
+9. Suppose leave-one-out cross-validation gives an RMSE of 1.9 mg/L for IDW (power 2) and 1.4 mg/L for ordinary kriging, and the safety limit is 10 mg/L. Explain what these numbers mean, which surface you would choose, and how fertilizer use near each location could improve the predictions.

@@ -76,3 +76,4 @@
 6. Describe a process for which a spatial lag model makes more sense than a spatial error model, and one for which the error model makes more sense.
 7. Suppose a spatial error model of obesity has lambda = 0.52 (p < 0.001), an AIC of 540 compared with 571 for OLS, and a bachelor's degree coefficient of -0.21. Interpret these results.
 8. A reporter writes, "People with college degrees are less likely to be obese," based on the county model. Explain the ecological fallacy here, and how the result might change with census tracts.
+9. Suppose a Gi\* map of county median rent shows a hot spot covering Wake, Durham and Orange counties and a cold spot across several northeastern counties, while the LISA map shows Chatham County as Low-High. Explain why Chatham can fall inside the hot spot on the Gi\* map, and say what each map is better for.
