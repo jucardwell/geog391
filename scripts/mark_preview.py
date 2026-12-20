@@ -56,7 +56,9 @@ for page in root.rglob("*.html"):
         html = re.sub(r"<head(\s[^>]*)?>", lambda m: m.group(0) + META, html, count=1)
     if page == root / "index.html" and "claude:search" not in html:
         html = html.replace("</title>", "</title>" + SEARCH, 1)
+    # Padding on body (not a spacer div) keeps the page footer, which site.js
+    # moves to the end of body, clear of the bar.
     # The bar goes last in the page so skip links and headings stay first in
     # reading order; it is pinned to the bottom of the window by CSS.
-    html = html.replace("</body>", '<div style="height:40px" aria-hidden="true"></div>' + BAR + "</body>", 1)
+    html = html.replace("</body>", '<style>body{padding-bottom:48px}</style>' + BAR + "</body>", 1)
     page.write_text(html, encoding="utf-8")
