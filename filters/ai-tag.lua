@@ -1,4 +1,4 @@
--- AI disclosure badges. See ai_disclaimer.qmd.
+-- AI disclosure badges. See ai_in_this_course.qmd.
 -- Page level: `ai: edited | revised | based | generated` in the front matter
 -- puts a badge under the page title.
 -- Section level: a heading with the attribute ai="..." gets the badge right
@@ -18,7 +18,7 @@ local function tag(level)
     pandoc.Span(l[1], pandoc.Attr("", { "ai-num" })),
     pandoc.Space(),
     pandoc.Span(l[2], pandoc.Attr("", { "ai-text" })),
-  }, "ai_disclaimer.html", "", pandoc.Attr("", { "ai-badge" }))
+  }, "ai_in_this_course.html", "", pandoc.Attr("", { "ai-badge" }))
   return pandoc.Div({ pandoc.Para({ link }) }, pandoc.Attr("", { "ai-tag" }))
 end
 
