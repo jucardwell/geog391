@@ -74,7 +74,7 @@ Run each chunk in your own .Rmd. You will reuse this code in Part 2.
 ### Step 1: Load the Data and Make a Point Pattern
 
 ::: {.why}
-We'll use fire station locations in Forsyth, Guilford and Alamance counties (Winston-Salem, Greensboro and Burlington). `spatstat` needs a point pattern (`ppp`): the points plus a window, which is the area where points could have been. Here the window is the three counties. The data are in NC State Plane (feet), so `rescale.ppp()` turns the units into miles.
+We'll use fire station locations in Forsyth, Guilford and Alamance counties (Winston-Salem, Greensboro and Burlington). `spatstat` needs a point pattern (`ppp`): the points plus a window, which is the area where points could have been. Here the window is the three counties. The data are in NC State Plane (feet), so `rescale()` turns the units into miles.
 :::
 
 ```{r, eval = FALSE}
@@ -103,7 +103,7 @@ stations <- st_filter(stations, triad)
 
 #make the point pattern, convert feet to miles, and drop exact duplicates
 station_pp <- as.ppp(st_geometry(stations), W = as.owin(st_union(triad)))
-station_pp <- rescale.ppp(station_pp, 5280, "mile")
+station_pp <- rescale(station_pp, 5280, "mile")
 station_pp <- unique(station_pp)
 station_pp
 ```
@@ -298,7 +298,7 @@ nc_hosp <- st_read("https://drive.google.com/uc?export=download&id=1K7lH1U6oQQ6s
   st_transform(2264)
 
 hosp_pp <- as.ppp(st_geometry(nc_hosp), W = as.owin(nc_outline))
-hosp_pp <- rescale.ppp(hosp_pp, 5280, "mile")
+hosp_pp <- rescale(hosp_pp, 5280, "mile")
 hosp_pp <- unique(hosp_pp)
 
 plot(density(hosp_pp), main = "Hospitals per square mile")
@@ -328,7 +328,7 @@ plot(hosp_l, legend = FALSE,
 schools <- st_read("https://drive.google.com/uc?export=download&id=1i-C2PF3ajbpHTlavh3m1QbWNObpobprZ")
 
 school_pp <- as.ppp(st_geometry(schools), W = as.owin(nc_outline))
-school_pp <- rescale.ppp(school_pp, 5280, "mile")
+school_pp <- rescale(school_pp, 5280, "mile")
 school_pp <- unique(school_pp)
 
 plot(density(school_pp), main = "High schools per square mile")
