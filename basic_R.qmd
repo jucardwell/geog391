@@ -189,8 +189,8 @@ tm_shape(parks) + tm_dots("Trails", size = 0.8)
 trails <- parks |> filter(Trails == "Yes")
 
 #### Together ####
-#parks with both
-parks |> filter(Playground_Equipment == "Yes", Trails == "Yes") |> pull(Park_Name)
+#keep only the parks with both, then open both_parks as a table to read the names
+both_parks <- parks |> filter(Playground_Equipment == "Yes" & Trails == "Yes")
 ```
 
 A map chunk with its code hidden starts with `{r, echo = FALSE}` instead of `{r}`.
