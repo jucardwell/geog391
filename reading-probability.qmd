@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Probability in Geography"
 reading: probability
 ai: edited

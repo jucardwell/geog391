@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Spatial Interaction"
 reading: spatial-interaction
 ai: generated

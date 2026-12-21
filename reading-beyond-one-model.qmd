@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Beyond One Model: GWR, Clustering and PCA"
 reading: beyond-one-model
 ai: revised

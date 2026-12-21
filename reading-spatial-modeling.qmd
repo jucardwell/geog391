@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Spatial Modeling"
 reading: spatial-modeling
 ai: edited

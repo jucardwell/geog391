@@ -66,13 +66,12 @@ Packages add tools to R. Install them once, by pasting these lines into the **Co
 install.packages("tidyverse")  #data analysis and ggplot2 graphics
 install.packages("sf")         #spatial data
 install.packages("tmap")       #maps
+install.packages("classInt")   #class breaks for maps
 install.packages("maptiles")   #basemaps
 install.packages("gt")         #tables
 install.packages("e1071")      #skewness and other statistics
 install.packages("car")        #statistical tests such as Levene's test
 install.packages("terra")      #rasters
-install.packages("stars")      #rasters and other gridded data
-install.packages("sp")         #older spatial data tools
 install.packages("sfdep")      #centrography and spdep tools for sf data
 install.packages("spdep")      #neighbors and spatial autocorrelation
 install.packages("spatialreg") #spatial regression
