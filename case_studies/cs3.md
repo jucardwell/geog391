@@ -77,3 +77,22 @@
 7. Suppose a spatial error model of obesity has lambda = 0.52 (p < 0.001), an AIC of 540 compared with 571 for OLS, and a bachelor's degree coefficient of -0.21. Interpret these results.
 8. A reporter writes, "People with college degrees are less likely to be obese," based on the county model. Explain the ecological fallacy here, and how the result might change with census tracts.
 9. Suppose a Gi\* map of county median rent shows a hot spot covering Wake, Durham and Orange counties and a cold spot across several northeastern counties, while the LISA map shows Chatham County as Low-High. Explain why Chatham can fall inside the hot spot on the Gi\* map, and say what each map is better for.
+
+### Answer Key {ai="generated"}
+
+Try the practice questions first, then check your answers.
+
+<details class="answer-key">
+<summary>Show the answers</summary>
+
+1. Queen contiguity only counts counties that share a border or corner. Dare County is mostly surrounded by water and sounds, so it touches very few counties. K-nearest neighbors or a distance band would give it neighbors across the water.
+2. Moran's I of 0.41 with p < 0.001 means counties with similar rents are near each other more than expected by chance. The High-High cluster is a group of high-rent counties around the Triangle. The Low-High county is a lower-rent county next to them, an outlier. A process is job growth and demand for housing in the Triangle, with a nearby county that is more rural or less connected.
+3. Most counties have values similar to their neighbors (positive autocorrelation). Mecklenburg has a very high value but its neighbors are near average, so it is a High-Low outlier: one high county surrounded by ordinary ones.
+4. Each additional percentage point of adults with a bachelor's degree is associated with an obesity rate about 0.35 points lower, and p = 0.003 says this is statistically significant. The R-squared of 0.42 means the model explains about 42% of the variation in obesity rates between counties.
+5. The residuals are spatially autocorrelated: the model over- or under-predicts in clusters, so it is missing something spatial, and the standard errors are probably too small. Next I would use the Lagrange multiplier tests to choose between a spatial lag and a spatial error model.
+6. A spatial lag model fits when the outcome in one place directly affects nearby places, such as house prices, where a neighbor's sale price affects yours. A spatial error model fits when a missing variable is clustered in space, such as soil or climate affecting crop yields, so the errors are related but the outcomes do not influence each other.
+7. Lambda of 0.52 (p < 0.001) means there is strong spatial autocorrelation in the errors, from something clustered that the model does not include. The AIC dropped from 571 to 540, so the error model fits better. The bachelor's coefficient got smaller (-0.21 instead of -0.35), so OLS overstated the effect of education.
+8. The model is about counties, not people. It shows counties with more graduates have lower obesity rates, but that does not mean the graduates themselves are less obese. With census tracts the relationship could be stronger, weaker or even different, because of the MAUP.
+9. Gi* adds up the values in a county's neighborhood, including the county itself. Chatham is lower than its neighbors but is surrounded by high-rent counties, so its neighborhood total is high and it falls inside the hot spot. Gi* is better for finding regions of high or low values, and LISA is better for finding outliers like Chatham that differ from their neighbors.
+
+</details>

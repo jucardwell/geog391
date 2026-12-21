@@ -90,3 +90,21 @@
     ```
 
 8. Suppose a sample of 25 census tracts gives a 95% confidence interval of 25.4% to 37.0% for the mean percent of households that rent. Interpret the interval, explain what would happen to it with a sample of 100 tracts, and explain when a stratified sample would be better than a simple random sample.
+
+### Answer Key {ai="generated"}
+
+Try the practice questions first, then check your answers.
+
+<details class="answer-key">
+<summary>Show the answers</summary>
+
+1. The gravity model reflects the Quantitative Revolution's goal of finding general, law-like patterns that can be measured and predicted: interaction grows with size and falls with distance, everywhere. A feminist or humanist critique is that it treats people as interchangeable masses and ignores who is moving and why, such as caregiving trips, safety or the meaning of a place.
+2. County name is nominal, rurality class is ordinal, July temperature in °F is interval (0°F is not a true zero), and percent of residents over 65 is ratio.
+3. The center is about 43 years (median 42.6, mean 43.2). The middle half of counties falls between 39.8 and 47.1 (IQR 7.3 years), and the standard deviation is 5.4 years, so a typical county is within about 5 years of the mean. The mean is slightly above the median, so the distribution is close to symmetric with a slight right skew from a few very old counties (up to 56.1).
+4. Quantile classes put the same number of counties in each class, so the top two classes always hold 40% of counties whether or not their ages are very different. If the values are bunched together, the darkest classes can start at an age that is only a few years above the middle, so the map makes ordinary counties look very old. The legend breaks show how small the differences are.
+5. The population's balance point moved east, the population became more concentrated around that center, and the spread is directional along a southwest to northeast axis. One process is growth concentrated along the I-85 and I-40 corridor through Charlotte, the Triad and the Triangle, while rural western and eastern counties grew slowly or lost people.
+6. The MAUP says results depend on the scale and zoning of the units. Counties average over very different neighborhoods, which can make the relationship look stronger, while tracts keep more local variation and noise. The relationship at one scale does not have to hold at another.
+7. About 4.8% of July days are expected to be above 95°F if highs are normal with a mean of 90 and a standard deviation of 3. A normal model fits ordinary days well, but heat waves can make the upper tail heavier than a normal curve, so it may underestimate how often the hottest days happen. Comparing it with the share of days that actually hit 95 would check this.
+8. We are 95% confident that the mean percent of renting households across all tracts is between 25.4% and 37.0%. The 95% describes the method: about 95% of intervals built this way contain the true mean. With 100 tracts the standard error halves, so the interval would be about half as wide (about 6 points instead of 11.6). A stratified sample would be better when renting differs a lot between groups, such as urban and rural tracts, because it guarantees each group is represented.
+
+</details>

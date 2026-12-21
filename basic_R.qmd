@@ -121,7 +121,13 @@ Both partners work in their own copy of the template. Partner A maps which parks
 
 1. Run the template's data chunk, and open `parks` as a table. *(Step 4)*
 2. In a new chunk with a comment, map the parks colored by `Playground_Equipment`. *(Step 5)*
-3. In another chunk, count the parks with and without playground equipment with `table(parks$Playground_Equipment)`.
+3. In another chunk with a comment, use `filter()` to keep only the parks with playground equipment, and save them as `playgrounds`. Open `playgrounds` as a table to see how many there are and their names.
+
+    ```r
+    #keep only the parks with playground equipment
+    playgrounds <- parks |> filter(Playground_Equipment == "Yes")
+    ```
+
 4. Add a second-level heading and one sentence about your map, hide the code of your map chunk with `echo = FALSE`, and knit. *(Step 5)*
 
 When you finish, bring your knitted .html and the names of the parks with playground equipment to Part 3.
@@ -132,7 +138,13 @@ When you finish, bring your knitted .html and the names of the parks with playgr
 
 1. Run the template's data chunk, and open `parks` as a table. *(Step 4)*
 2. In a new chunk with a comment, map the parks colored by `Trails`. *(Step 5)*
-3. In another chunk, count the parks with and without trails with `table(parks$Trails)`.
+3. In another chunk with a comment, use `filter()` to keep only the parks with trails, and save them as `trails`. Open `trails` as a table to see how many there are and their names.
+
+    ```r
+    #keep only the parks with trails
+    trails <- parks |> filter(Trails == "Yes")
+    ```
+
 4. Add a second-level heading and one sentence about your map, hide the code of your map chunk with `echo = FALSE`, and knit. *(Step 5)*
 
 When you finish, bring your knitted .html and the names of the parks with trails to Part 3.
@@ -166,15 +178,15 @@ A good knitted file has the map but not the map code, a second-level heading abo
 #map the parks, colored by whether they have playground equipment
 tm_shape(parks) + tm_dots("Playground_Equipment", size = 0.8)
 
-#count the parks with and without playground equipment
-table(parks$Playground_Equipment)
+#keep only the parks with playground equipment
+playgrounds <- parks |> filter(Playground_Equipment == "Yes")
 
 #### Partner B ####
 #map the parks, colored by whether they have trails
 tm_shape(parks) + tm_dots("Trails", size = 0.8)
 
-#count the parks with and without trails
-table(parks$Trails)
+#keep only the parks with trails
+trails <- parks |> filter(Trails == "Yes")
 
 #### Together ####
 #parks with both

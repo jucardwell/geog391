@@ -85,3 +85,22 @@
 7. Suppose a fitted semivariogram for the nitrate data has a nugget of 0.8, a partial sill of 2.4 and a range of 6,000 metres. Interpret each value.
 8. Explain why the kriging variance is highest at the edges of the region and lowest at the wells, and how a planner could use this map to add new wells.
 9. Suppose leave-one-out cross-validation gives an RMSE of 1.9 mg/L for IDW (power 2) and 1.4 mg/L for ordinary kriging, and the safety limit is 10 mg/L. Explain what these numbers mean, which surface you would choose, and how fertilizer use near each location could improve the predictions.
+
+### Answer Key {ai="generated"}
+
+Try the practice questions first, then check your answers.
+
+<details class="answer-key">
+<summary>Show the answers</summary>
+
+1. The GWR fits better than OLS because its AICc is 28 lower. Each local model uses the 15 nearest counties. The relationship between education and rent changes across the state: in some places more graduates go with much higher rent (up to 6.1), and in others the relationship is weak or slightly negative (-0.9). The OLS coefficient of 3.2 is an average that hides this variation.
+2. In the metro areas, degrees may lead to high-paying jobs and housing demand that push rents up, while in the northeast there are fewer of those jobs and rents vary for other reasons. One caution is that the local coefficients are estimated with overlapping neighbors and many tests, so some significant or not significant areas can be due to chance, and nearby coefficients are not independent.
+3. K-means uses distance, and income is in tens of thousands of dollars while percent renters runs from 0 to 100, so income would decide the clusters almost on its own. Standardize first (z-scores). In an elbow plot, choose the k where adding another cluster stops lowering the within-cluster sum of squares by much, the bend in the curve.
+4. A name such as "Commuter Suburbs" fits. One risk is that a name can stereotype a place and the people in it and hide the tracts that do not fit, and it may be used to make decisions about places that do not match the label.
+5. PC1 could be called "Urban Renters": it is high where many people rent, many households have no vehicle, many adults have degrees and households are small. A tract with a high PC1 score is likely a dense area near a university or downtown. The loadings tell you what a high score means, and the sign of a component is arbitrary, so without them a dark area on the map could mean the opposite of what you assume.
+6. Tobler's First Law says near things are more related than distant things, so wells close to a location tell us about its nitrate. With power 1, distant wells still have a lot of weight, so the surface is smooth and close to the average. With power 4, the nearest well dominates, so the surface has sharp spots around each well.
+7. The nugget of 0.8 is the variance between wells at almost the same location, from measurement error or very small-scale variation. The partial sill of 2.4 is the extra variance from spatial structure, so the total sill is 3.2, the variance between wells that are far apart. The range of 6,000 m means wells more than about 6 km apart are not related.
+8. Kriging variance depends on distance to the data. At a well the value is known, so the uncertainty is lowest, and at the edges there are few wells nearby, so it is highest. A planner could add new wells where the variance is highest to reduce uncertainty the most.
+9. RMSE is the typical prediction error when each well is left out and predicted from the others: about 1.9 mg/L for IDW and 1.4 mg/L for kriging. I would choose kriging because its errors are smaller, which matters for deciding which places are near the 10 mg/L limit. Adding fertilizer use as a covariate (universal or regression kriging) could improve the predictions because nitrate depends on it.
+
+</details>
