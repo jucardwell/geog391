@@ -111,7 +111,7 @@ tm_shape(parks) + tm_dots("Park_Hours", size = 0.8)
 
 The bottom of the template shows how to make headings, **bold** and *italic* text, and the chunk options that hide code (`echo = FALSE`) or hide everything (`include = FALSE`).
 
-## Part 2: Partner Practice {#partner-practice ai="generated"}
+## Part 2: Partner Practice {#partner-practice ai="revised"}
 
 Both partners work in their own copy of the template. Partner A maps which parks have playground equipment (`Playground_Equipment`), and Partner B maps which parks have trails (`Trails`). Each task tells you in parentheses which walkthrough step to reuse.
 
