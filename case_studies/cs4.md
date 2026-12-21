@@ -86,11 +86,11 @@
 8. Explain why the kriging variance is highest at the edges of the region and lowest at the wells, and how a planner could use this map to add new wells.
 9. Suppose leave-one-out cross-validation gives an RMSE of 1.9 mg/L for IDW (power 2) and 1.4 mg/L for ordinary kriging, and the safety limit is 10 mg/L. Explain what these numbers mean, which surface you would choose, and how fertilizer use near each location could improve the predictions.
 
-### Answer Key {ai="generated"}
+### Answer Key {#practice-answers-4 ai="generated"}
 
 Try the practice questions first, then check your answers.
 
-<details class="answer-key">
+<details class="practice-key">
 <summary>Show the answers</summary>
 
 1. The GWR fits better than OLS because its AICc is 28 lower. Each local model uses the 15 nearest counties. The relationship between education and rent changes across the state: in some places more graduates go with much higher rent (up to 6.1), and in others the relationship is weak or slightly negative (-0.9). The OLS coefficient of 3.2 is an average that hides this variation.

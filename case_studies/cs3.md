@@ -78,11 +78,11 @@
 8. A reporter writes, "People with college degrees are less likely to be obese," based on the county model. Explain the ecological fallacy here, and how the result might change with census tracts.
 9. Suppose a Gi\* map of county median rent shows a hot spot covering Wake, Durham and Orange counties and a cold spot across several northeastern counties, while the LISA map shows Chatham County as Low-High. Explain why Chatham can fall inside the hot spot on the Gi\* map, and say what each map is better for.
 
-### Answer Key {ai="generated"}
+### Answer Key {#practice-answers-3 ai="generated"}
 
 Try the practice questions first, then check your answers.
 
-<details class="answer-key">
+<details class="practice-key">
 <summary>Show the answers</summary>
 
 1. Queen contiguity only counts counties that share a border or corner. Dare County is mostly surrounded by water and sounds, so it touches very few counties. K-nearest neighbors or a distance band would give it neighbors across the water.

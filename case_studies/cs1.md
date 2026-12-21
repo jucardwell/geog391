@@ -91,11 +91,11 @@
 
 8. Suppose a sample of 25 census tracts gives a 95% confidence interval of 25.4% to 37.0% for the mean percent of households that rent. Interpret the interval, explain what would happen to it with a sample of 100 tracts, and explain when a stratified sample would be better than a simple random sample.
 
-### Answer Key {ai="generated"}
+### Answer Key {#practice-answers-1 ai="generated"}
 
 Try the practice questions first, then check your answers.
 
-<details class="answer-key">
+<details class="practice-key">
 <summary>Show the answers</summary>
 
 1. The gravity model reflects the Quantitative Revolution's goal of finding general, law-like patterns that can be measured and predicted: interaction grows with size and falls with distance, everywhere. A feminist or humanist critique is that it treats people as interchangeable masses and ignores who is moving and why, such as caregiving trips, safety or the meaning of a place.

@@ -373,6 +373,8 @@ table.plain-list {
 .partner-a { background: #FFFFFF; }
 .partner-b { background: #F7F6F2; }
 .answer-key { border: 1px solid $ink; padding: 14px 18px; margin-top: 2rem; }
+.practice-key { border: 1px solid $ink; padding: 10px 16px; margin: 0.5rem 0 1rem; }
+.practice-key summary { cursor: pointer; font-weight: 700; }
 form.key-unlock { display: flex; gap: 8px; flex-wrap: wrap; }
 form.key-unlock input { border: 1px solid $ink; padding: 4px 8px; font: inherit; }
 form.key-unlock button { border: 1px solid $ink; background: $ink; color: #FFFFFF; padding: 4px 14px; font: inherit; }

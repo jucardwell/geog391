@@ -97,11 +97,11 @@
 8. An L-function compared against CSR is above the envelope from 0 to 10 km. Compared against an inhomogeneous Poisson process from a kernel density surface, it is inside the envelope everywhere. Explain what the two results together tell you about first-order and second-order structure.
 9. A gravity model of migration into Wake County gives a coefficient of −0.9 on log(dist_km). Interpret β, say what doubling the distance does to the number of migrants, and explain why β for migration is usually smaller than β for commuting.
 
-### Answer Key {ai="generated"}
+### Answer Key {#practice-answers-2 ai="generated"}
 
 Try the practice questions first, then check your answers.
 
-<details class="answer-key">
+<details class="practice-key">
 <summary>Show the answers</summary>
 
 1. H0: the mean percent decrease is the same in rural and urban counties. HA: rural counties have a smaller mean decrease than urban counties. A two-sample t-test (Welch) fits. One assumption to check is that each group is roughly normal or large enough, and that the counties are independent.
