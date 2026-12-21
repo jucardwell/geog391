@@ -121,13 +121,7 @@ Both partners work in their own copy of the template. Partner A maps which parks
 
 1. Run the template's data chunk, and open `parks` as a table. *(Step 4)*
 2. In a new chunk with a comment, map the parks colored by `Playground_Equipment`. *(Step 5)*
-3. In another chunk with a comment, use `filter()` to keep only the parks with playground equipment, and save them as `playgrounds`. Open `playgrounds` as a table to see how many there are and their names.
-
-    ```r
-    #keep only the parks with playground equipment
-    playgrounds <- parks |> filter(Playground_Equipment == "Yes")
-    ```
-
+3. In another chunk with a comment, keep only the parks with playground equipment and save them as `playgrounds`. Find the command you need in the Basic Data Manipulation section of the [Command Compendium](command.qmd). Open `playgrounds` as a table to see how many there are and their names.
 4. Add a second-level heading and one sentence about your map, hide the code of your map chunk with `echo = FALSE`, and knit. *(Step 5)*
 
 When you finish, bring your knitted .html and the names of the parks with playground equipment to Part 3.
@@ -138,13 +132,7 @@ When you finish, bring your knitted .html and the names of the parks with playgr
 
 1. Run the template's data chunk, and open `parks` as a table. *(Step 4)*
 2. In a new chunk with a comment, map the parks colored by `Trails`. *(Step 5)*
-3. In another chunk with a comment, use `filter()` to keep only the parks with trails, and save them as `trails`. Open `trails` as a table to see how many there are and their names.
-
-    ```r
-    #keep only the parks with trails
-    trails <- parks |> filter(Trails == "Yes")
-    ```
-
+3. In another chunk with a comment, keep only the parks with trails and save them as `trails`. Find the command you need in the Basic Data Manipulation section of the [Command Compendium](command.qmd). Open `trails` as a table to see how many there are and their names.
 4. Add a second-level heading and one sentence about your map, hide the code of your map chunk with `echo = FALSE`, and knit. *(Step 5)*
 
 When you finish, bring your knitted .html and the names of the parks with trails to Part 3.

@@ -124,12 +124,20 @@ Leave-one-out cross-validation leaves out each station in turn, predicts it from
 :::
 
 ```{r}
-#leave-one-out cross-validation for three powers
-for (p in c(1, 2, 3)) {
-  cv <- krige.cv(value ~ 1, locations = ~x + y, data = heat_df,
-                 set = list(idp = p), verbose = FALSE)
-  print(paste("idp", p, "RMSE", round(sqrt(mean(cv$residual^2)), 2)))
-}
+#leave-one-out cross-validation with power 1, then the RMSE
+cv1 <- krige.cv(value ~ 1, locations = ~x + y, data = heat_df,
+                set = list(idp = 1), verbose = FALSE)
+sqrt(mean(cv1$residual^2))
+
+#power 2
+cv2 <- krige.cv(value ~ 1, locations = ~x + y, data = heat_df,
+                set = list(idp = 2), verbose = FALSE)
+sqrt(mean(cv2$residual^2))
+
+#power 3
+cv3 <- krige.cv(value ~ 1, locations = ~x + y, data = heat_df,
+                set = list(idp = 3), verbose = FALSE)
+sqrt(mean(cv3$residual^2))
 ```
 
 ```{r, include = FALSE}

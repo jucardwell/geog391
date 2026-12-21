@@ -80,12 +80,10 @@ nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_3
 ```
 
 ```{r}
-county_vars <- c("med_hh_inc", "pct_bach", "median_age", "pct_renter")
-
 #keep only the clustering variables, without the geometry
 county_data <- nc_counties |>
   st_drop_geometry() |>
-  select(all_of(county_vars))
+  select(med_hh_inc, pct_bach, median_age, pct_renter)
 
 summary(county_data)
 ```
@@ -99,9 +97,8 @@ K-means measures distance in attribute space. Income is in tens of thousands of 
 ```{r}
 county_z <- scale(county_data)
 
-#each column now has a mean of 0 and a standard deviation of 1
-round(colMeans(county_z), 2)
-round(apply(county_z, 2, sd), 2)
+#each column now has a mean of 0
+summary(county_z)
 ```
 
 ### Step 3: Choose k with an Elbow Plot
@@ -112,7 +109,7 @@ round(apply(county_z, 2, sd), 2)
 
 ```{r, fig.alt = "Elbow plot of total within-cluster sum of squares against the number of clusters from 1 to 8 for North Carolina counties. The line drops steeply from k = 1 to k = 3 and flattens after about k = 4."}
 set.seed(391)
-county_wss <- map_dbl(1:8, function(k) kmeans(county_z, centers = k, nstart = 25)$tot.withinss)
+county_wss <- sapply(1:8, function(k) kmeans(county_z, centers = k, nstart = 25)$tot.withinss)
 
 elbow <- tibble(k = 1:8, wss = county_wss)
 
@@ -135,12 +132,14 @@ The total within-cluster sum of squares falls from `r fmt(wss_key[1])` with one 
 set.seed(391)
 county_km <- kmeans(county_z, centers = 4, nstart = 25)
 
-nc_counties <- nc_counties |> mutate(cluster = factor(county_km$cluster))
+#add the cluster to the data (as a category, so it maps with categorical colors)
+nc_counties <- nc_counties |> mutate(cluster = as.character(county_km$cluster))
 
+#average of each variable in each cluster
 nc_counties |>
   st_drop_geometry() |>
   group_by(cluster) |>
-  summarize(counties = n(), across(all_of(county_vars), mean))
+  summarize(across(c(med_hh_inc, pct_bach, median_age, pct_renter), mean), counties = n())
 ```
 
 ```{r, include = FALSE}
@@ -162,13 +161,15 @@ Add the names as a new column and give each one a fixed color, with a legend so 
 :::
 
 ```{r, fig.alt = "Map of North Carolina counties in four named k-means clusters, with a legend. Metro and College Counties are Wake, Durham, Orange, Mecklenburg, Guilford, Forsyth, Buncombe, Watauga, Pitt and New Hanover. Suburban and Resort Counties ring Charlotte and Raleigh and include the coast at Dare, Carteret, Pender and Brunswick. Older Rural Counties cover most of the mountains and the northeast. Younger Working Counties run through the eastern and southern Coastal Plain and the Piedmont, including Cumberland, Onslow and Robeson."}
-cluster_names <- c("1" = "Younger Working Counties", "2" = "Metro and College Counties",
-                   "3" = "Older Rural Counties", "4" = "Suburban and Resort Counties")
-
 cluster_colors <- c("Younger Working Counties" = "#E69F00", "Metro and College Counties" = "#56B4E9",
                     "Older Rural Counties" = "#009E73", "Suburban and Resort Counties" = "#CC79A7")
 
-nc_counties <- nc_counties |> mutate(cluster_name = cluster_names[as.character(cluster)])
+#name each cluster
+nc_counties <- nc_counties |>
+  mutate(cluster_name = case_when(cluster == "1" ~ "Younger Working Counties",
+                                  cluster == "2" ~ "Metro and College Counties",
+                                  cluster == "3" ~ "Older Rural Counties",
+                                  cluster == "4" ~ "Suburban and Resort Counties"))
 
 tm_shape(nc_counties) +
   tm_polygons(fill = "cluster_name",
@@ -183,11 +184,9 @@ K-means sorts places into types. Sometimes we want one score instead, such as a 
 :::
 
 ```{r}
-pca_vars <- c("pct_pov", "pct_less_hs", "pct_no_health_insur", "pct_no_veh", "pct_unemp", "median_age")
-
 county_pca <- nc_counties |>
   st_drop_geometry() |>
-  select(all_of(pca_vars)) |>
+  select(pct_pov, pct_less_hs, pct_no_health_insur, pct_no_veh, pct_unemp, median_age) |>
   prcomp(scale. = TRUE)
 
 #proportion of variance for each component
@@ -207,12 +206,11 @@ ggplot(scree, aes(x = component, y = pct_var)) +
   labs(x = "Principal component", y = "Percent of variance")
 ```
 
-PC1 captures `r fmt(pve_key[1])`% of the variation in the six variables and PC2 captures `r fmt(pve_key[2])`%. Poverty, no vehicle, no diploma, unemployment and no health insurance all load in the same direction on PC1, and median age barely matters, so PC1 measures economic disadvantage. The sign of a component is arbitrary, so the code below flips PC1 if needed so that a high score means more poverty.
+PC1 captures `r fmt(pve_key[1])`% of the variation in the six variables and PC2 captures `r fmt(pve_key[2])`%. Poverty, no vehicle, no diploma, unemployment and no health insurance all load in the same direction on PC1, and median age barely matters, so PC1 measures economic disadvantage. The sign of a component is arbitrary. Here `pct_pov` has a positive loading on PC1, so a high score already means more poverty. If it were negative, you would multiply the scores by -1.
 
 ```{r, fig.alt = "Map of North Carolina counties shaded by their PC1 disadvantage index, with a legend. The highest scores are in the northeast and the southern Coastal Plain, including Washington, Scotland, Robeson, Richmond and Halifax, and in Swain County in the mountains. The lowest scores are in the coastal resort counties and the suburban counties around Raleigh and Charlotte, such as Camden, Currituck, Brunswick, Dare, Chatham and Union."}
-#make high scores mean more poverty
-pc1_sign <- sign(county_pca$rotation["pct_pov", 1])
-nc_counties <- nc_counties |> mutate(disadvantage = county_pca$x[, 1] * pc1_sign)
+#add the PC1 scores as a disadvantage index
+nc_counties <- nc_counties |> mutate(disadvantage = county_pca$x[, 1])
 
 tm_shape(nc_counties) +
   tm_polygons(fill = "disadvantage",
@@ -231,8 +229,6 @@ Both partners classify `r nrow(meck_tracts)` census tracts in Mecklenburg County
 meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson") |>
   filter(COUNTYFP == "119", total_pop > 200) |>
   drop_na(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size)
-
-meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
 ```
 
 :::: {.partners}
@@ -285,7 +281,7 @@ Each pair turns in one exit ticket before leaving. Write both of your names on i
 meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
 meck_z <- scale(st_drop_geometry(meck_tracts)[, meck_vars])
 set.seed(391)
-meck_wss <- map_dbl(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
+meck_wss <- sapply(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
 set.seed(391); km4 <- kmeans(meck_z, centers = 4, nstart = 25)
 set.seed(391); km8 <- kmeans(meck_z, centers = 8, nstart = 25)
 profile <- function(km) {
@@ -355,17 +351,15 @@ meck_tracts <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/mai
   filter(COUNTYFP == "119", total_pop > 200) |>
   drop_na(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size)
 
-meck_vars <- c("pct_renter", "median_age", "pc_bach", "pct_no_veh", "av_hh_size")
-
 #1: keep the five variables and standardize them
 meck_z <- meck_tracts |>
   st_drop_geometry() |>
-  select(all_of(meck_vars)) |>
+  select(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size) |>
   scale()
 
 #2: elbow plot for k = 1 to 10
 set.seed(391)
-meck_wss <- map_dbl(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
+meck_wss <- sapply(1:10, function(k) kmeans(meck_z, centers = k, nstart = 25)$tot.withinss)
 ggplot(tibble(k = 1:10, wss = meck_wss), aes(x = k, y = wss)) +
   geom_line() +
   geom_point() +
@@ -380,16 +374,18 @@ meck_km$tot.withinss
 min(meck_km$size)
 
 #4: profile table
-meck_tracts <- meck_tracts |> mutate(cluster = factor(meck_km$cluster))
+meck_tracts <- meck_tracts |> mutate(cluster = as.character(meck_km$cluster))
 meck_tracts |>
   st_drop_geometry() |>
   group_by(cluster) |>
-  summarize(tracts = n(), across(all_of(meck_vars), mean))
+  summarize(across(c(pct_renter, median_age, pc_bach, pct_no_veh, av_hh_size), mean), tracts = n())
 
 #5: name and map
-meck_names <- c("1" = "Family Suburbs", "2" = "Renters Without Cars",
-                "3" = "Established Owner Neighborhoods", "4" = "Young Professional Apartments")
-meck_tracts <- meck_tracts |> mutate(cluster_name = meck_names[as.character(cluster)])
+meck_tracts <- meck_tracts |>
+  mutate(cluster_name = case_when(cluster == "1" ~ "Family Suburbs",
+                                  cluster == "2" ~ "Renters Without Cars",
+                                  cluster == "3" ~ "Established Owner Neighborhoods",
+                                  cluster == "4" ~ "Young Professional Apartments"))
 
 tm_shape(meck_tracts) +
   tm_polygons(fill = "cluster_name",
@@ -408,11 +404,9 @@ tm_shape(meck_tracts) +
               fill.scale = tm_scale_intervals(style = "quantile", n = 5, values = "brewer.pu_or"),
               fill.legend = tm_legend(title = "PC1 score"))
 
-#Partner B names (k = 8)
-# c("1" = "Mixed Renter Neighborhoods", "2" = "Older Owner Neighborhoods",
-#   "3" = "Highly Educated Mixed Neighborhoods", "4" = "Larger Renter Households",
-#   "5" = "Young Professional Apartments", "6" = "Renters Without Cars",
-#   "7" = "Affluent Family Suburbs", "8" = "Family Suburbs")
+#Partner B names (k = 8): 1 Mixed Renter Neighborhoods, 2 Older Owner Neighborhoods,
+#3 Highly Educated Mixed Neighborhoods, 4 Larger Renter Households, 5 Young Professional Apartments,
+#6 Renters Without Cars, 7 Affluent Family Suburbs, 8 Family Suburbs
 ```
 
 ```{r, echo = FALSE, fig.alt = "Two maps of Mecklenburg County census tracts in k-means clusters, with legends. With k = 4, Young Professional Apartments and Renters Without Cars sit in and around Uptown and along corridors to the east, Established Owner Neighborhoods fill the south and the area near Lake Norman in the north, and Family Suburbs cover much of the outer east, north and west. With k = 8, the same broad pattern holds, but Renters Without Cars become a small separate group near the center and the owner areas split into older and family suburbs."}

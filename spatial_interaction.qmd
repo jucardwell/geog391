@@ -38,7 +38,7 @@ library(tmap)
 nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX", quiet = TRUE) |>
   st_transform(32119)
 flow_url <- "https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/"
-centroids <- read_csv(paste0(flow_url, "nc_county_centroids.csv"), col_types = "ccdd") |>
+centroids <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_county_centroids.csv", col_types = "ccdd") |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(32119)
 xy_key <- tibble(fips = centroids$fips, x = st_coordinates(centroids)[, 1], y = st_coordinates(centroids)[, 2])
@@ -84,17 +84,16 @@ nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_3
   st_transform(32119)
 
 #county-to-county commuting flows within North Carolina (ACS 2016-2020)
-flow_url <- "https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/"
-commute <- read_csv(paste0(flow_url, "nc_commuting_2016_2020.csv"), col_types = "ccccdd")
+commute <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_commuting_2016_2020.csv", col_types = "ccccdd")
 
 #one point per county, projected to NC State Plane (meters)
-centroids <- read_csv(paste0(flow_url, "nc_county_centroids.csv"), col_types = "ccdd") |>
+centroids <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_county_centroids.csv", col_types = "ccdd") |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(32119)
 ```
 
 ```{r}
-commute <- read_csv(paste0(flow_url, "nc_commuting_2016_2020.csv"), col_types = "ccccdd")
+commute <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_commuting_2016_2020.csv", col_types = "ccccdd")
 head(commute)
 ```
 
@@ -200,7 +199,7 @@ Both partners use the 2016 to 2020 [American Community Survey](https://www.censu
 
 ```{r, eval = FALSE}
 #county-to-county migration flows within North Carolina (both partners)
-migration <- read_csv(paste0(flow_url, "nc_migration_2016_2020.csv"), col_types = "ccccdd")
+migration <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_migration_2016_2020.csv", col_types = "ccccdd")
 ```
 
 :::: {.partners}
@@ -264,7 +263,7 @@ top_mig <- mig |> slice_max(flow, n = 3)
 The power function fits better (R² of `r fmt(r2_pow)` against `r fmt(r2_exp)`). Migration's β (`r fmt(b_pow)`) is much smaller than commuting's (`r fmt(beta_key)`), so migration falls off far more slowly with distance. Commuters pay the cost of distance twice every workday, while a move happens once, and people move long distances for a new job, college, the military or retirement, often to places where they already have family or friends. The largest migration flows are `r knitr::combine_words(paste(str_remove(top_mig$origin_name, " County"), "to", str_remove(top_mig$dest_name, " County")))`: the same metro pairs as the largest commutes, as people move out to suburban counties (cheaper housing) or into the core (jobs and universities). Some long-distance flows are much larger than the model predicts, such as Wake to Watauga (Appalachian State) and Orange to Pitt (East Carolina). These are college moves, which population and distance alone cannot predict.
 
 ```{r, eval = FALSE}
-migration <- read_csv(paste0(flow_url, "nc_migration_2016_2020.csv"), col_types = "ccccdd")
+migration <- read_csv("https://raw.githubusercontent.com/jucardwell/geog391/main/data/flows/nc_migration_2016_2020.csv", col_types = "ccccdd")
 
 #1: drop same-county rows, add distances and populations
 migration <- migration |>
