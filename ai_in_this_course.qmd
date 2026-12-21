@@ -99,7 +99,7 @@ You need to know what you are talking about to be able to get the right informat
 
 Creativity and your own voice will help you stand out in the future. What AI is likely doing is standardizing human knowledge and expression, essentially smoothing everything towards an average of what it has seen before. Widespread use of LLMs diminishes the diversity of ideas at a collective level, even as individual outputs improve (Doshi & Hauser, 2024). That could create a feedback loop over time: as more people use the same tools and converge towards the same average, that average itself keeps narrowing and becoming more uniform, which means that genuine individual creativity will stand out more.
 
-### References {ai="generated"}
+### References
 
 Ames, C. (1992). Classrooms: Goals, structures, and student motivation. *Journal of Educational Psychology, 84*(3), 261–271. https://doi.org/10.1037/0022-0663.84.3.261
 
