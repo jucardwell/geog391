@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Introduction to Space"
 reading: introduction-to-space
 ---

@@ -27,14 +27,21 @@ function Pandoc(doc)
   local level = doc.meta.ai and pandoc.utils.stringify(doc.meta.ai)
   local top = level and tag(level)
   if top then blocks:insert(top) end
-  for _, b in ipairs(doc.blocks) do
-    blocks:insert(b)
-    if b.t == "Header" and b.attributes.ai then
-      local t = tag(b.attributes.ai)
-      b.attributes.ai = nil
-      if t then blocks:insert(t) end
+  -- Headings inside divs (tabsets, partner boxes) get their badge too.
+  local function walk(list)
+    local out = pandoc.List()
+    for _, b in ipairs(list) do
+      if b.t == "Div" then b.content = walk(b.content) end
+      out:insert(b)
+      if b.t == "Header" and b.attributes.ai then
+        local t = tag(b.attributes.ai)
+        b.attributes.ai = nil
+        if t then out:insert(t) end
+      end
     end
+    return out
   end
+  blocks:extend(walk(doc.blocks))
   doc.blocks = blocks
   return doc
 end

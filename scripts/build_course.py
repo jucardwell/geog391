@@ -96,7 +96,7 @@ def main():
         ("spatial-modeling", "SLM, SEM"): "Spatial Models and Interpreting and Comparing Models",
         ("beyond-one-model", "part 1 (GWR)"): "Geographically Weighted Regression (GWR)",
         ("beyond-one-model", "part 2 (clustering and PCA)"): "Geodemographic Clustering through Combining Variables: Principal Component Analysis",
-        ("continuous-surfaces", "intro and IDW"): "Overview through Inverse Distance Weighting (IDW)",
+        ("continuous-surfaces", "intro and IDW"): "Overview through Deterministic Method: Inverse Distance Weighting (IDW)",
         ("continuous-surfaces", "kriging and covariates"): "Moving from Deterministic to Probabilistic through Covariates",
     }
 
@@ -105,9 +105,35 @@ def main():
         h = re.sub(r"[^\w\s-]", "", heading.lower()).strip()
         return re.sub(r"\s+", "-", h)
 
+    def section_numbers(slug):
+        """Heading text -> section number ("3", "3.2", "3.2.1"), as Quarto numbers the reading page."""
+        nums, count = {}, [0, 0, 0]
+        path = ROOT / f"reading-{slug}.qmd"
+        if not path.exists():
+            return nums
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(#{2,4}) (.+?)\s*(\{[^}]*\})?\s*$", line)
+            if not m or (m.group(3) and "unnumbered" in m.group(3)):
+                continue
+            level = len(m.group(1)) - 2
+            count[level] += 1
+            for k in range(level + 1, 3):
+                count[k] = 0
+            nums[m.group(2).replace("\\*", "*")] = ".".join(str(c) for c in count[:level + 1])
+        return nums
+
     def section_link(slug, section):
         label = SECTIONS.get((slug, section), section)
-        first = re.split(r" through | and (?=The |Probability |Interpreting )", label)[0]
+        parts = re.split(r" (through|and) (?=[A-Z])", label, maxsplit=1)
+        first = parts[0]
+        nums = section_numbers(slug)
+        if len(parts) == 3 and parts[0] in nums and parts[2] in nums:
+            a, b = nums[parts[0]], nums[parts[2]]
+            label = f"Sections {a}\u2013{b}" if parts[1] == "through" else f"Sections {a} and {b}"
+        elif label in nums:
+            label = f"Section {nums[label]}"
+        else:
+            print(f"build_course: no section number for {slug}: {label}")
         return label, "#" + anchor(first)
 
     def reading_items(field):
@@ -208,6 +234,8 @@ def main():
                        f'{esc(units[cur_unit]["name"])}</td></tr>')
         k = r["kind"]
         cls = f"k-{k} u{cur_unit}" if cur_unit else f"k-{k}"
+        if "no class meeting" in r["note"]:
+            cls += " k-off"  # a day students work on their own is hatched like a day off
         if k == "off":
             out.append(f'<tr class="{cls}"><td>{esc(r["label"])}</td><td></td>'
                        f'<td colspan="3"><em>{esc(r["topic"])}</em></td><td>{due_html(r["due"])}</td></tr>')
@@ -220,11 +248,9 @@ def main():
             extra.append(f'<a href="tests.html#test-{case_of_date[r["date"]]}">Study guide</a>')
         if extra:
             topic += '<span class="row-links">' + "".join(extra) + '</span>'
-        inclass = esc(r["in_class"])
-        if r["tutorial"] and r["tutorial"]["href"]:
-            inclass += f'<span class="row-links"><a href="{r["tutorial"]["href"]}">Tutorial</a></span>'
-        if r["activity"]:
-            inclass += f'<span class="row-links"><a href="{r["activity"]["href"]}">Activity</a></span>'
+        # The In Class text itself links to the day's tutorial or activity page.
+        href = (r["tutorial"] or {}).get("href") or (r["activity"] or {}).get("href")
+        inclass = f'<a href="{href}">{esc(r["in_class"])}</a>' if href and r["in_class"] else esc(r["in_class"])
         if r["note"]:
             inclass += f' <span class="muted">({esc(r["note"])})</span>'
         concept = esc(r["concept"]) if k != "final" else "Final"

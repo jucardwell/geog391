@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Hypothesis Testing"
 reading: hypothesis-testing
 ai: based

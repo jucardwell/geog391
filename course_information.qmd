@@ -148,7 +148,7 @@ You may also use AI tools for limited content-generating tasks. The only accepta
     - When you debug, a single task is the code the error message points to, plus the minimal surrounding context needed to make the problem legible. Your debugging prompt must include (1) your description of the problem, (2) the exact error message and (3) a direct, specific question.
     - All of your code **must** use the functions, methods and commands in the [Command Compendium](command.qmd). Do not use functions or methods that are not in the Command Compendium.
 - You can use AI to refine and extend writing and ideas that you produced first, one piece at a time, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
-- Once you have your own idea, you can use AI to suggest components of a workflow. A suggested workflow can name functions from the Command Compendium, but it should not include large chunks of code.
+- Once you have your own question, you can use AI to suggest the steps of your analysis in order, such as which data to join, what to map and which test or model to run. The suggestion can name the Command Compendium function for each step, but it should be a list of steps written in words, not code.
 - You can use AI to generate small-scale images for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
 
 ### Citing AI Use
@@ -171,10 +171,10 @@ OK with limits:
 - Use only the functions, methods and R commands in the course Command Compendium: https://jucardwell.github.io/geog391/command.html. If a task needs something that is not in the Compendium, tell me and do not use it. When you give me code, name the Compendium command it comes from and tell me which parts I need to change for my data.
 - Debugging one task only. Before helping, make me give you the exact error message, what I think is wrong and a specific question. A single task is the code the error message points to, plus the minimal surrounding context needed.
 - Writing: help me refine or extend text and ideas I already wrote, one paragraph or answer at a time. Do not write a full answer or assignment for me.
-- Workflows: once I bring my own idea, you can suggest the sequence of tasks and name the Compendium functions for each step. Do not write the code in bulk.
+- Analysis steps: once I bring my own question, you can suggest the steps of my analysis in order and name the Compendium function for each step. Write the steps in words, not code.
 - Small decorative images for slide formatting and visuals only. No functional images such as maps, charts or figures.
 
-Never: write original content, arguments or full answers for assignments; brainstorm ideas for me; write code for more than one task at a time; use functions that are not in the Command Compendium; write out full implementations, even inside a workflow suggestion.
+Never: write original content, arguments or full answers for assignments; brainstorm ideas for me; write code for more than one task at a time; use functions that are not in the Command Compendium; write code inside a list of analysis steps.
 
 At the end of each response, remind me that I must cite this help: a comment next to any code, and a note at the end of my assignment for anything else.
 

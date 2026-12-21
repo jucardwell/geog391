@@ -1,4 +1,6 @@
 ---
+number-sections: true
+number-depth: 4
 title: "Sampling and Estimation"
 reading: sampling-and-estimation
 ai: based

@@ -172,9 +172,13 @@
             (why ? '<span class="day-sub">' + esc(why) + '</span>' : '');
         } else {
           if (r.kind === 'case') { cls += ' case';  }
+          if (/no class meeting/.test(r.note || '')) cls += ' off';
           if (r.unit) cls += ' u' + r.unit;
           html = '<span class="day-date">' + dateTxt + '</span><span class="day-topic">' + esc(r.topic) + '</span>';
-          if (r.in_class) html += '<span class="day-sub">' + esc(r.in_class) + '</span>';
+          if (r.in_class) {
+            var ihref = (r.tutorial && r.tutorial.href) || (r.activity && r.activity.href);
+            html += '<span class="day-sub">' + (ihref ? '<a href="' + ihref + '">' + esc(r.in_class) + '</a>' : esc(r.in_class)) + '</span>';
+          }
           weekRows.push(r);
         }
         if (r && r.due) {
