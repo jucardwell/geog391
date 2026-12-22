@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
 $font-family-sans-serif: Calibri, Carlito, "Segoe UI", sans-serif;
-$font-family-monospace: Menlo, Consolas, "Liberation Mono", monospace;
+$font-family-monospace: $font-family-sans-serif;
+$code-font-size: 1em;
 $headings-font-family: $font-family-sans-serif;
 $font-size-base: 1.0625rem;
 $line-height-base: 1.6;
@@ -160,9 +161,16 @@ h3, h2.h3 { font-size: 1.3rem; }
   b { font-size: 16px; }
 }
 
-// Code: monospace, ruled on the left in water blue
+// Code: Calibri like the rest of the site, ruled on the left in water blue
 div.sourceCode, pre.sourceCode { border: 0; border-left: 3px solid $water; background: $code-block-bg; }
-code { font-family: $font-family-monospace; }
+pre, code, kbd, samp { font-family: $font-family-monospace; font-variant-ligatures: none; }
+// Boxes that keep printed R tables and code indents lined up (scripts/calibri_columns.py)
+.col-l, .col-r { display: inline-block; white-space: pre; }
+pre code .col-l, pre code .col-r { color: inherit; }
+.col-l { text-align: left; }
+.col-r { text-align: right; }
+// Tables made with gt bring their own font
+.gt_table, .gt_table * { font-family: $font-family-sans-serif !important; }
 
 // ---- Course page --------------------------------------------------------
 .course-page #title-block-header { display: none; }

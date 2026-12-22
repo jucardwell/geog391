@@ -49,6 +49,7 @@ format:
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+          <script>window.MathJax = { chtml: { mtextInheritFont: true } };</script>
     include-before-body: assets/header.html
     include-after-body: assets/footer.html
 
