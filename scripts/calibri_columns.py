@@ -21,24 +21,41 @@ COLUMN = 0.56  # width of one column, in em; a Calibri digit is 0.507em
 INNER_GAP = re.compile(r"\S {2,}\S")
 NUMBER = re.compile(r"^[-+<]?[\d.][\d.,e+-]*[.,]?$|^-?Inf$|^NA$")
 
-LABEL = re.compile(r"^\s*[A-Za-z][^:]*[\w)]: ")  # "Multiple R-squared:  0.637" is not a table row
+# Lines that are not table rows, such as "Multiple R-squared:  0.637", "t = 20.389, df = 2670"
+# and "95 percent confidence interval:"
+LABEL = re.compile(r"^\s*[A-Za-z][^:]*[\w)]: | = |[a-z]:\s*$| links\s*$")
 # Column headings R writes as two words
 HEADINGS = {("Std.", "Error"), ("t", "value"), ("z", "value"), ("F", "value"),
-            ("1st", "Qu."), ("3rd", "Qu."), ("Sum", "Sq"), ("Mean", "Sq")}
+            ("1st", "Qu."), ("3rd", "Qu."), ("Sum", "Sq"), ("Mean", "Sq"),
+            ("low", "income"), ("not", "low"), ("Not", "significant"),
+            ("Cold", "spot"), ("Hot", "spot"), ("mean", "in"), ("in", "group"), ("group", "rural"),
+            ("group", "non-rural"), ("group", "urban"), ("Moran", "I"), ("I", "statistic")}
+# One entry of summary() for a data frame, such as "1st Qu.: 51378"
+SUMMARY = re.compile(r"(Min\.|1st Qu\.|Median|Mean|3rd Qu\.|Max\.) *(: *-?[\d.]+)")
 
 
 def tables(lines: list[str]) -> list[list[int]]:
-    """Line numbers of each printed table (blank lines separate tables)."""
+    """Line numbers of each printed table.
+
+    Tables are separated by blank lines. R also splits a wide table into parts
+    stacked on each other, so a new heading line starts a new table.
+    """
     found, block = [], []
+    has_numbers = False
     for i, line in enumerate(lines + [""]):
-        if line.strip():
+        numbers = any(NUMBER.match(word) for word in line.split()[1:])
+        heading = (has_numbers and line.startswith("  ")
+                   and not any(NUMBER.match(word) for word in line.split()))
+        if line.strip() and not heading:
             block.append(i)
+            has_numbers = has_numbers or numbers
             continue
-        if any(INNER_GAP.search(lines[j]) and not LABEL.match(lines[j]) for j in block):
+        if any(INNER_GAP.search(lines[j]) and not LABEL.search(lines[j]) for j in block):
             found.append([j for j in block
-                          if not LABEL.match(lines[j])
-                          and (INNER_GAP.search(lines[j]) or re.match(r"[ \d\[]", lines[j]))])
-        block = []
+                          if not LABEL.search(lines[j])
+                          and (INNER_GAP.search(lines[j]) or re.match(r"[ \d\[]", lines[j])
+                               or sum(bool(NUMBER.match(w)) for w in lines[j].split()) > 1)])
+        block, has_numbers = [i] if heading else [], False
     return found
 
 
@@ -51,9 +68,10 @@ def cells(line: str, gaps: set[int]) -> list[tuple[int, int]]:
         if n and m.start() == out[-1][1] + 1:
             start, end = out[-1]
             before = line[start:end]
-            if (text[n - 1], text[n]) in HEADINGS:
+            if (text[n - 1], text[n]) in HEADINGS or before.count("(") > before.count(")"):
                 join = True
-            elif tuple(text[n:n + 2]) in HEADINGS or tuple(text[max(n - 2, 0):n]) in HEADINGS:
+            elif tuple(text[n:n + 2]) in HEADINGS or tuple(text[max(n - 2, 0):n]) in HEADINGS \
+                    or text[n].startswith("Pr("):
                 join = False
             else:
                 join = end not in gaps and (
@@ -79,7 +97,8 @@ def align_table(soup, pre) -> bool:
     for rows in tables(lines):
         width = max(len(lines[i]) for i in rows)
         gaps = {c for c in range(width) if all(lines[i][c:c + 1] in ("", " ") for i in rows)}
-        found = {i: cells(lines[i], gaps) for i in rows}
+        summary = {i: [m.span(g) for m in SUMMARY.finditer(lines[i]) for g in (1, 2)] for i in rows}
+        found = {i: summary[i] or cells(lines[i], gaps) for i in rows}
         starts = [a for spans in found.values() for a, _ in spans]
         ends = [b for spans in found.values() for _, b in spans]
         for i, spans in found.items():
@@ -87,6 +106,8 @@ def align_table(soup, pre) -> bool:
             for n, (a, b) in enumerate(spans):
                 left = starts.count(a) > ends.count(b) or (
                     n == 0 and a < 4 and not NUMBER.match(lines[i][a:b]))
+                if summary[i]:
+                    left = n % 2 == 0
                 if a > at:
                     pieces.append((at, a, True))
                 pieces.append((a, b, left))
