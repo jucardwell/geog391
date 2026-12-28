@@ -1,10 +1,10 @@
-n,title
-1,Critiquing a Quantitative Spatial Argument
-2,Predicting a Spatial Pattern
-3,COVID-19 Policy Brief
-4,Flood and Cold-Weather Risk
-5,Chronic Absenteeism in NC Schools
-6,Wind Turbine Siting in Iowa
-7,Spatial Inequality in Household Income
-8,Interpolation
-9,"GWR, Clustering and PCA"
+n,title,unit
+1,Critiquing a Quantitative Spatial Argument,1
+2,Predicting a Spatial Pattern,1
+3,COVID-19 Policy Brief,1
+4,Flood and Cold-Weather Risk,1
+5,Chronic Absenteeism in NC Schools,2
+6,Wind Turbine Siting in Iowa,2
+7,Spatial Inequality in Household Income,3
+8,Interpolation,4
+9,"GWR, Clustering and PCA",4
