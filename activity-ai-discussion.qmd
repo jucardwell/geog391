@@ -1,16 +1,15 @@
 ---
 title: "Facilitated Discussion on AI"
-ai: generated
 ---
 
-Read the [Course AI Policy](ai_in_this_course.qmd#course-ai-policy) and its instruction template before class. Today is a full-class discussion about AI in this course and in quantitative geography.
+1. Take 10 to 12 minutes to read everything on the [AI in This Course](ai_in_this_course.qmd) page on your own. Think about points of agreement and disagreement, and pull out anything you want to talk about more.
 
-1. In groups of three or four, discuss these questions for ten minutes.
-    - How do you use AI tools for coursework now, and what have they been good or bad at?
-    - What can go wrong when you run R code that you cannot explain line by line?
-    - Why might a course ask you to use only the methods and commands from class, even when AI could suggest others?
-    - What does an AI tool not know about your data, your study area or the question you are asking?
-2. Each group shares one answer with the class, and we discuss it together.
-3. We look at the instruction template and talk through how each of its rules changes what an AI tool gives you.
+2. In small groups, discuss these questions.
 
-**Exit ticket:** one way you plan to use AI in this course, one risk of using code you did not write, and one question you still have about AI in this course.
+    1. What worries or excites you about AI's growing influence on society? What about AI in higher education specifically?
+    2. How would you characterize your personal relationship with AI? You can consider questions about learning, ethics, the environment, labor, ownership of the work it was trained on, privacy, bias, access and fairness, and your future career. Is there anything you wish you could change?
+    3. In what ways has AI helped or hurt your learning?
+    4. Is there anything you wish instructors knew about how or why students use AI?
+    5. What do you agree with and disagree with in my treatise and in my approach to AI in this class?
+
+3. As a group, choose one point of agreement or conflict, or one thing that would be interesting to discuss as a broader class. We will pick a few to start with.
