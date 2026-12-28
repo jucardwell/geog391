@@ -64,6 +64,9 @@ def main():
     # A tutorial counts as ready only once its .qmd exists.
     for t in tutorials:
         t["ready"] = (ROOT / f"{t['file']}.qmd").exists() and t["status"] == "ready"
+        t["dates"] = [s["date"] for s in schedule if s["tutorial"] == t["file"]]
+        t["label"] = " and ".join(day_label(d) for d in t["dates"])
+    tutorials.sort(key=lambda t: t["dates"][0] if t["dates"] else "9999")
     for r in readings.values():
         r["ready"] = (ROOT / f"reading-{r['slug']}.qmd").exists() and r["status"] == "ready"
 
@@ -276,10 +279,8 @@ def main():
 
     out = ['<div class="sheet-index">']
     for stop, t in enumerate(tutorials, 1):
-        code = re.sub(r"Concept (\d+)", lambda m: m.group(1).zfill(2), t["concept"])
-        code = {"R toolkit": "R", "New": "New"}.get(code, code)
         ucls, utag = unit_tag(t["file"])
-        body = (f'<span class="sheet-code">{utag}{esc(code)}</span>'
+        body = (f'<span class="sheet-code">{utag}{esc(t["label"])}</span>'
                 f'<span class="sheet-title">{esc(t["title"])}</span>')
         if t["ready"]:
             out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{t["file"]}.html">{body}</a>')
@@ -290,11 +291,11 @@ def main():
 
     # ---- In-class activities index -----------------------------------------
     out = ['<div class="sheet-index">']
-    for stop, a in enumerate([a for a in activities if a["ready"]], 1):
-        if a["ready"]:
-            ucls, utag = unit_tag(a["file"])
-            out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{a["file"]}.html"><span class="sheet-code">{utag}{esc(a["label"])}</span>'
-                       f'<span class="sheet-title">{esc(a["title"])}</span></a>')
+    # listed = no keeps a page off this index; the Schedule still links to it.
+    for stop, a in enumerate([a for a in activities if a["ready"] and a["listed"] != "no"], 1):
+        ucls, utag = unit_tag(a["file"])
+        out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{a["file"]}.html"><span class="sheet-code">{utag}{esc(a["label"])}</span>'
+                   f'<span class="sheet-title">{esc(a["title"])}</span></a>')
     out.append("</div>")
     (GEN / "activities.md").write_text(raw("\n".join(out)), encoding="utf-8")
 

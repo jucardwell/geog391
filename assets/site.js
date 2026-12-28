@@ -334,7 +334,9 @@
     }
     var amain = document.querySelector('main');
     if (amain) {
-      var aprev = activities[aIdx - 1], anext = activities[aIdx + 1];
+      // Pages left off the index (listed = no) only page among themselves.
+      var peers = activities.filter(function (a) { return a.listed === act.listed; });
+      var pIdx = peers.indexOf(act), aprev = peers[pIdx - 1], anext = peers[pIdx + 1];
       var apager = el('div', { 'class': 'sheet-pager' });
       apager.innerHTML = (aprev ? '<a href="' + aprev.file + '.html"><small>← Previous</small><b>' + esc(aprev.title) + '</b></a>' : '<span></span>') +
         (anext ? '<a href="' + anext.file + '.html"><small>Next →</small><b>' + esc(anext.title) + '</b></a>' : '');
