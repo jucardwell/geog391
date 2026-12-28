@@ -16,9 +16,6 @@ Office hours
 
 Course material
 : Everything is on this website. Canvas is only for turning in homework.
-
-Tests
-: [Dates and study guides](tests.qmd)
 :::
 
 ## Course Description and Goals
@@ -30,7 +27,7 @@ Geographers use quantitative methods to describe, estimate, and predict spatial 
 By the end of the course, students will:
 
 - Explain how quantitative thinking developed within the discipline of geography and how quantitative methods shape the ways geographers ask and answer spatial questions
-- Explain what makes spatial data different from the data traditional statistics assumes, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
+- Explain what makes spatial data different from what traditional statistics assumes about data, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
 - Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
 - Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
 - Evaluate and interpret spatial patterns in point events, attribute values, relationships between variables, and continuous surfaces
