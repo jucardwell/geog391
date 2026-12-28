@@ -2,7 +2,7 @@
 title: "Facilitated Discussion on AI"
 ---
 
-1. Take 10 to 12 minutes to read everything on the [AI in This Course](ai_in_this_course.qmd) page on your own. Think about points of agreement and disagreement, and pull out anything you want to talk about more.
+1. Take 15 minutes to read everything on the [AI in This Course](ai_in_this_course.qmd) page on your own and jot down notes. Think about points of agreement and disagreement, and pull out anything you want to talk about more.
 
 2. In small groups, discuss these questions.
 
