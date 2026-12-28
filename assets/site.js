@@ -46,14 +46,6 @@
   var caseNo = {};
   C.cases.forEach(function (c) { caseNo[c.date] = c.n; });
 
-  // Slides are linked once their class day has arrived.
-  document.querySelectorAll('a.slides-link[data-date]').forEach(function (a) {
-    if (a.getAttribute('data-date') > todayIso) {
-      var box = a.parentNode;
-      a.remove();
-      if (box && box.classList.contains('row-links') && !box.children.length) box.remove();
-    }
-  });
   document.querySelectorAll('table.schedule tr[data-date="' + todayIso + '"]').forEach(function (tr) { tr.classList.add('today'); });
 
 
@@ -124,7 +116,7 @@
     if (cs.length) groups.push(['Tests', cs]);
 
     var sl = [];
-    wrows.forEach(function (r) { if (r.slides && r.date <= todayIso) sl.push(item(r.label, '<a href="' + esc(r.slides) + '">' + esc(r.topic) + '</a>')); });
+    wrows.forEach(function (r) { if (r.slides) sl.push(item(r.label, '<a href="' + esc(r.slides) + '">' + esc(r.topic) + '</a>')); });
     if (sl.length) groups.push(['Slides', sl]);
 
     var box = el('div', { 'class': 'week-list' });
