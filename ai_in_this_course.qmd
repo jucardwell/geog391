@@ -4,7 +4,7 @@ aliases:
   - ai_disclaimer.html
 ---
 
-## How I Used AI to Update This Course
+## My AI Transparency Statement
 
 AI-generated content is now prolific in our day-to-day lives. I developed this course in Fall 2025 without AI assistance, and most of its material comes from that original version. AI assistance (primarily Claude (Anthropic)) was a helpful tool as I updated it for this semester. I am not against AI-generated or AI-assisted material, but I do lament the lack of authenticity and transparency that has come along with the ease of generating AI content. My ethos around AI is full transparency. Any AI-generated or AI-assisted material on this site will be clearly tagged with the level of AI support. All other work can be assumed to be originally my own. I take full responsibility for all content on this site.
 
@@ -38,13 +38,13 @@ Outside of class, you can use AI for non-content-generating purposes. Non-conten
 
 You may also use AI tools for limited content-generating tasks. The only acceptable content-generating tasks are:
 
-- You can use AI to write or debug the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
+- Writing or debugging the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
     - When you ask for new code, describe the one task you want to do in your own words.
     - When you debug, a single task is the code the error message points to, plus the minimal surrounding context needed to make the problem legible. Your debugging prompt must include (1) your description of the problem, (2) the exact error message and (3) a direct, specific question.
     - All of your code **must** use the functions, methods and commands in the [Command Compendium](command.qmd). Do not use functions or methods that are not in the Command Compendium.
-- You can use AI to refine and extend writing and ideas that you produced first, one piece at a time, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
-- Once you have your own question, you can use AI to suggest the steps of your analysis in order, such as which data to join, what to map and which test or model to run. The suggestion can name the Command Compendium function for each step, but it should be a list of steps written in words, not code.
-- You can use AI to generate small-scale images for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
+- Refining and extending writing and ideas that you produced first, one piece at a time, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
+- Suggesting the steps of your analysis in order, once you have your own question, such as which data to join, what to map and which test or model to run. The suggestion can name the Command Compendium function for each step, but it should be a list of steps written in words, not code.
+- Generating small-scale images for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
 
 ### Citing AI Use
 
