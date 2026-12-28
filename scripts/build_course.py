@@ -100,6 +100,14 @@ def main():
         if m and p.suffix.lower() in (".pdf", ".pptx"):
             if m.group(1) not in slides or p.suffix.lower() == ".pdf":
                 slides[m.group(1)] = f"slides/{p.name}"
+    # Live decks: course/slides.csv (date,url) points a day at Julia's Google Drive copy,
+    # so her Drive edits show up for students right away. It wins over a file in slides/.
+    live = ROOT / "course" / "slides.csv"
+    if live.exists():
+        with open(live, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row.get("date") and row.get("url"):
+                    slides[row["date"].strip()] = row["url"].strip()
 
     # Schedule section labels -> the reading's real headings (label shown, first heading linked).
     SECTIONS = {
