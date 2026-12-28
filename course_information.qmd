@@ -30,7 +30,8 @@ By the end of the course, students will:
 - Explain what makes spatial data different from what traditional statistics assumes about data, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
 - Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
 - Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
-- Evaluate and interpret spatial patterns in point events, attribute values, relationships between variables, and continuous surfaces
+- Evaluate and interpret spatial patterns in point events, movement between places, attribute values, relationships between variables, and continuous surfaces
+- Examine many variables at once to group similar places and build indices, using clustering and principal component analysis (PCA)
 - Create maps, data visualizations, and written interpretations that communicate findings effectively
 
 ## Student Learning Outcomes
@@ -78,14 +79,15 @@ By the end of the course, students will:
 - Explain the two types of error in hypothesis testing (Type I and Type II)
 - Formulate testable hypotheses and select an appropriate test based on the characteristics of the data
 - Conduct and interpret one-sample and two-sample t-tests and Chi-square tests
-- Differentiate statistical significance from substantive importance, and association from causation
+- Differentiate statistical significance from practical importance
 
 **Concept 7: Patterns in Flows and Events**
 
 - Explain distance decay and the gravity model of spatial interaction
 - Estimate a distance decay parameter from observed flows and compare it across types of interaction
 - Distinguish random, clustered, and dispersed event patterns
-- Compute and interpret nearest-neighbor and density-based methods to assess complete spatial randomness (CSR) and determine statistical significance
+- Explain how the Poisson distribution describes complete spatial randomness (CSR)
+- Compute and interpret quadrat, nearest-neighbor, and L function tests of CSR
 - Create point maps and kernel density surfaces of event patterns
 - Evaluate the effects of scale and edge boundaries on event pattern analysis
 
@@ -103,12 +105,13 @@ By the end of the course, students will:
 - Estimate and interpret linear regression models in a geographic context
 - Diagnose spatial dependence in regression residuals using spatial autocorrelation measures
 - Compare spatial lag and spatial error models with non-spatial regression and justify a model choice
+- Explain why a regression coefficient shows an association and not causation
 
 ### Unit 4: Local Models and Continuous Surfaces
 
 **Concept 10: Local Models and Clustering**
 
-- Apply geographically weighted regression (GWR) to examine how relationships vary across space
+- Apply geographically weighted regression (GWR) to examine how relationships vary across space, and compare the results with a global regression
 - Apply geodemographic clustering to group places with similar characteristics and interpret the resulting clusters
 - Build an index from many variables with principal component analysis (PCA) and interpret its loadings
 
@@ -116,7 +119,7 @@ By the end of the course, students will:
 
 - Compute estimates at unsampled locations using inverse distance weighting (IDW)
 - Interpret the semivariogram (nugget, sill, range) to describe spatial correlation and range of influence
-- Evaluate surfaces interpolated with IDW and kriging, including kriging's estimate of uncertainty
+- Compare surfaces interpolated with IDW and kriging using cross-validation, and interpret kriging's estimate of uncertainty
 
 ## Course Philosophy
 
