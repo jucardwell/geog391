@@ -274,10 +274,12 @@ def main():
             out.append(f'<tr class="{cls}"><td>{esc(r["label"])}</td><td></td>'
                        f'<td colspan="3"><em>{esc(r["topic"])}</em></td><td>{due_html(r["due"])}</td></tr>')
             continue
-        topic = f'<b>{esc(r["topic"])}</b>'
-        extra = []
+        # The topic itself links to the day's slides (Julia: no separate "Slides" link).
         if r["slides"]:
-            extra.append(f'<a class="slides-link" data-date="{r["date"]}" href="{esc(r["slides"])}">Slides</a>')
+            topic = f'<b><a class="slides-link" data-date="{r["date"]}" href="{esc(r["slides"])}">{esc(r["topic"])}</a></b>'
+        else:
+            topic = f'<b>{esc(r["topic"])}</b>'
+        extra = []
         if k == "case":
             extra.append(f'<a href="tests.html#test-{case_of_date[r["date"]]}">Study guide</a>')
         if extra:
