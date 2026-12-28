@@ -341,8 +341,7 @@ def main():
     for c in cases:
         box = (f'<div class="legend-box"><div class="legend-title">Test {c["n"]}</div>'
                f'<span>Prep day, {esc(c["prep"])}</span>'
-               f'<span>Test, {esc(c["label"])}</span>'
-               f'<span class="muted">In class, closed book.</span></div>'
+               f'<span>Test, {esc(c["label"])}</span></div>'
                f'<p>Covers {esc(c["covers"])}.</p>')
         (GEN / f"case_{c['n']}.md").write_text(raw(box), encoding="utf-8")
 
