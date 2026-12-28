@@ -47,6 +47,27 @@ def raw(html_text):
     return "```{=html}\n" + html_text + "\n```\n"
 
 
+def days_label(days):
+    """Dates for an index card: "Wed Jan 6", or "Jan 27, 29 and Feb 1" for several days."""
+    if len(days) < 2:
+        return "".join(days)
+    parts, month = [], None
+    for d in days:
+        _, m, n = d.split(" ")
+        parts.append(n if m == month else f"{m} {n}")
+        month = m
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def card(stop, unit, when, title, href):
+    """One numbered card on an index page (Tutorials, Readings, Homework...)."""
+    ucls, utag = (f" u{unit}", f'<span class="unit-tag">Unit {esc(unit)}</span>') if unit else ("", "")
+    body = f'<span class="sheet-code">{utag}{esc(when)}</span><span class="sheet-title">{esc(title)}</span>'
+    if href:
+        return f'<a class="sheet{ucls}" data-stop="{stop}" href="{href}">{body}</a>'
+    return f'<div class="sheet soon{ucls}" data-stop="{stop}">{body}<span class="muted">Coming soon</span></div>'
+
+
 def main():
     GEN.mkdir(exist_ok=True)
     schedule = read_csv("schedule.csv")
@@ -59,15 +80,15 @@ def main():
         a["label"] = day_label(a["date"])
     act_by_date = {a["date"]: a for a in activities if a["ready"]}
     units = {u["unit_no"]: u for u in read_csv("units.csv")}
-    hw_titles = {h["n"]: h["title"] for h in read_csv("homeworks.csv")}
+    homeworks = read_csv("homeworks.csv")
+    hw_titles = {h["n"]: h["title"] for h in homeworks}
+    hw_units = {h["n"]: h["unit"] for h in homeworks}
 
     # A tutorial counts as ready only once its .qmd exists.
     for t in tutorials:
         t["ready"] = (ROOT / f"{t['file']}.qmd").exists() and t["status"] == "ready"
         t["dates"] = [s["date"] for s in schedule if s["tutorial"] == t["file"]]
-        # Two-day tutorials drop the weekday so both dates fit on one line of the card.
-        days = [day_label(d) for d in t["dates"]]
-        t["label"] = " and ".join(d.split(" ", 1)[1] for d in days) if len(days) > 1 else "".join(days)
+        t["label"] = days_label([day_label(d) for d in t["dates"]])
     tutorials.sort(key=lambda t: t["dates"][0] if t["dates"] else "9999")
     for r in readings.values():
         r["ready"] = (ROOT / f"reading-{r['slug']}.qmd").exists() and r["status"] == "ready"
@@ -275,19 +296,10 @@ def main():
             if r[key] and r["unit"]:
                 unit_of.setdefault(r[key]["file"], r["unit"])
 
-    def unit_tag(file):
-        u = unit_of.get(file)
-        return (f' u{u}', f'<span class="unit-tag">Unit {esc(u)}</span>') if u else ("", "")
-
     out = ['<div class="sheet-index">']
     for stop, t in enumerate(tutorials, 1):
-        ucls, utag = unit_tag(t["file"])
-        body = (f'<span class="sheet-code">{utag}{esc(t["label"])}</span>'
-                f'<span class="sheet-title">{esc(t["title"])}</span>')
-        if t["ready"]:
-            out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{t["file"]}.html">{body}</a>')
-        else:
-            out.append(f'<div class="sheet soon{ucls}" data-stop="{stop}">{body}<span class="muted">Coming soon</span></div>')
+        out.append(card(stop, unit_of.get(t["file"]), t["label"], t["title"],
+                        f'{t["file"]}.html' if t["ready"] else ""))
     out.append("</div>")
     (GEN / "tutorials.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
@@ -295,35 +307,34 @@ def main():
     out = ['<div class="sheet-index">']
     # listed = no keeps a page off this index; the Schedule still links to it.
     for stop, a in enumerate([a for a in activities if a["ready"] and a["listed"] != "no"], 1):
-        ucls, utag = unit_tag(a["file"])
-        out.append(f'<a class="sheet{ucls}" data-stop="{stop}" href="{a["file"]}.html"><span class="sheet-code">{utag}{esc(a["label"])}</span>'
-                   f'<span class="sheet-title">{esc(a["title"])}</span></a>')
+        out.append(card(stop, unit_of.get(a["file"]), a["label"], a["title"], f'{a["file"]}.html'))
     out.append("</div>")
     (GEN / "activities.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
-    # ---- Readings list ----------------------------------------------------
+    # ---- Readings index ---------------------------------------------------
     used = {}
     for r in rows:
         for it in r["readings"]:
             if it.get("slug"):
-                used.setdefault(it["slug"], []).append(r["label"])
-    out = ['<table class="plain-list"><tbody>']
-    for i, r in enumerate(readings.values(), 1):
-        title = (f'<a href="reading-{r["slug"]}.html">{esc(r["title"])}</a>' if r["ready"]
-                 else f'{esc(r["title"])} <span class="muted">(coming soon)</span>')
-        when = ", ".join(used.get(r["slug"], []))
-        out.append(f'<tr><td class="num">{i}</td><td>{title}</td><td class="muted">{esc(when)}</td></tr>')
-    out.append("</tbody></table>")
+                used.setdefault(it["slug"], []).append(r)
+    out = ['<div class="sheet-index">']
+    for stop, r in enumerate(readings.values(), 1):
+        days = used.get(r["slug"], [])
+        out.append(card(stop, days[0]["unit"] if days else "", days_label([d["label"] for d in days]), r["title"],
+                        f'reading-{r["slug"]}.html' if r["ready"] else ""))
+    out.append("</div>")
     (GEN / "readings.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
-    # ---- Labs list --------------------------------------------------------
-    out = ['<table class="plain-list"><tbody>']
+    # ---- Homework index ---------------------------------------------------
+    # The unit comes from homeworks.csv, because some homework is due after its unit ends.
+    out = ['<div class="sheet-index">']
     for l in labs.values():
-        ws = ""
-        title = f'<a href="{l["href"]}">{esc(l["title"])}</a>' if l["href"] else esc(l["title"])
-        out.append(f'<tr><td class="num">{l["n"]}</td><td>{title}</td><td class="muted">{esc(ws)}</td>'
-                   f'<td>{("due " + esc(l["due"])).replace("due Exam slot", "due in the exam slot") if l["due"] else ""}</td></tr>')
-    out.append("</tbody></table>")
+        out.append(card(l["n"], hw_units.get(l["n"]), f'Due {l["due"]}' if l["due"] else "", l["title"], l["href"]))
+    project = next((r for r in rows if "Final project" in (r["due"] or "")), None)
+    if project:
+        out.append(card(len(labs) + 1, project["unit"], f'Due {project["label"]}',
+                        "Final Project: Segregation in Two Formerly Redlined Cities", "final_project.html"))
+    out.append("</div>")
     (GEN / "homework.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- Case study legend boxes -----------------------------------------
