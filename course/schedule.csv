@@ -1,5 +1,5 @@
 n,date,end_date,week,unit_no,concept,kind,topic,in_class,readings,tutorial,lab,due,note
-1,2027-01-06,,1,1,Intro,concept,Getting started in R and RStudio,Working in R and RStudio,,basic_R,,,
+1,2027-01-06,,1,1,Intro,concept,Welcome to the course and getting started in R and RStudio,Working in R and RStudio,,basic_R,,,
 2,2027-01-08,,1,1,Intro,concept,AI in this course,Facilitated Discussion on AI,text:Read the Course AI Policy and its instruction template on Course Information,,,,
 3,2027-01-11,,2,1,C1,concept,The Quantitative Revolution and early laws,Kwan and Schwanen Discussion,"quantitative-revolution;link:Kwan and Schwanen (2009) Quantitative Revolution 2|https://doi.org/10.1080/00330120902931903;text:As you read Kwan and Schwanen, mark at least four passages you find interesting or useful for this class. Bring your marked copy to class.",,,,
 4,2027-01-13,,2,1,C1,concept,Spatial is special,Geographer's First Spatial Pattern,introduction-to-space#Spatial is Special,,,,
