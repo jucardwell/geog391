@@ -8,6 +8,8 @@ ai: based
 
 ## Overview
 
+**Quantitative** means measured or expressed in numbers. Quantitative research collects information as numbers, such as the median household income of a county or the number of tornadoes recorded in a state, and then uses math and statistics to describe that information and test ideas about it. **Qualitative** research works with information that is not numerical, such as interviews, field notes, photographs, and historical documents.
+
 Geography has not always been a quantitative discipline. For most of its history, geography was a descriptive field that documented what places were like and how they differed from one another. In the 1950s and 1960s, a group of mostly young geographers pushed the discipline to become more scientific and much more mathematical. This shift is known as the **Quantitative Revolution**, and the methods that are core to quantitative geography today (including many of the methods we will use in this class) still trace back to it.
 
 ## Before the Revolution
