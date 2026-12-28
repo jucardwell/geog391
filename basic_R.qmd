@@ -142,8 +142,9 @@ When you finish, bring your knitted .html and the names of the parks with trails
 ## Part 3: Together {#together ai="generated"}
 
 1. Open both knitted files side by side. Check that each one hides the map code but still shows the map.
-2. Which parks have both playground equipment and trails?
-3. Where in town are those parks?
+2. How many of the 16 parks have playground equipment, and how many have trails?
+3. Compare your two lists of park names. Which parks have both playground equipment and trails?
+4. Look at your two maps side by side. Are the parks with playgrounds and the parks with trails in the same part of the map, or in different parts?
 
 ::: {.deliver}
 Each pair turns in one exit ticket before leaving. Write both of your names on it, the number of parks with playground equipment and the number with trails, and the names of the parks that have both.
