@@ -65,7 +65,9 @@ def main():
     for t in tutorials:
         t["ready"] = (ROOT / f"{t['file']}.qmd").exists() and t["status"] == "ready"
         t["dates"] = [s["date"] for s in schedule if s["tutorial"] == t["file"]]
-        t["label"] = " and ".join(day_label(d) for d in t["dates"])
+        # Two-day tutorials drop the weekday so both dates fit on one line of the card.
+        days = [day_label(d) for d in t["dates"]]
+        t["label"] = " and ".join(d.split(" ", 1)[1] for d in days) if len(days) > 1 else "".join(days)
     tutorials.sort(key=lambda t: t["dates"][0] if t["dates"] else "9999")
     for r in readings.values():
         r["ready"] = (ROOT / f"reading-{r['slug']}.qmd").exists() and r["status"] == "ready"
