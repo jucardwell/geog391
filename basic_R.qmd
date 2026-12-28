@@ -43,7 +43,7 @@ This is not a coding class, but we will use R for our data analysis. You don't n
 ### Step 1: Install R and RStudio
 
 ::: {.why}
-Install both programs: [download R](https://cran.rstudio.com/) (pick the version for your operating system) and [download RStudio](https://posit.co/download/rstudio-desktop/). Then open RStudio and change one setting. You only need to do this once.
+Install both programs: [download R](https://cran.rstudio.com/) (pick the version for your operating system) and [download RStudio](https://posit.co/download/rstudio-desktop/). If you already have R and RStudio, update both by downloading and installing the newest versions from the same links, because some packages don't work on older versions. Then open RStudio and change one setting. You only need to do this once.
 :::
 
 Go to **Tools** \> **Global Options**, uncheck "Restore .RData into workspace at startup", and choose **Never** for "Save workspace to .RData on exit".
