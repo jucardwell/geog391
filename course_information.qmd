@@ -6,13 +6,13 @@ aliases:
 
 ::: facts
 Class meetings
-: {{< var meetings >}} in [{{< var room >}}]{.tba}
+: {{< var meetings >}} in {{< var room >}}
 
 Instructor
 : {{< var instructor >}}
 
 Office hours
-: [{{< var office_hours >}}]{.tba}, {{< var office >}}
+: {{< var office_hours >}}, in {{< var office >}}
 
 Course material
 : Everything is on this website. Canvas is only for turning in homework.
