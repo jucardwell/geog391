@@ -52,7 +52,7 @@ When you map the ASOS stations, longitude goes first: `st_as_sf(coords = c("lon"
 
 Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 4 assignment on Canvas.
 
-## Rubric (10 Points)
+## Rubric (10 Points) {ai="based"}
 
 ### Required for Analysis
 
