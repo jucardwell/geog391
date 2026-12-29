@@ -151,7 +151,7 @@ On the last day of class, you and your partner give a 5-minute presentation that
 
 You and your partner have three class days to work on the project: April 19, 21 and 23. You each earn 1 point for every work day that you attend and actively work on the project. These 3 points and the 20 points from the rubric make up your final project grade, for a total of 23 points.
 
-## Rubric (20 Points)
+## Rubric (20 Points) {ai="based"}
 
 ::: {.rubric}
 | Part | Strong | Solid | Developing | Beginning |
