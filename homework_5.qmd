@@ -39,7 +39,7 @@ library(sf)
 school_sample <- st_read("https://drive.google.com/uc?export=download&id=10iHcg3hJcTfNHonzlUaEXiC5ob042WgU")
 ```
 
-Use the report header and setup chunk in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 5 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 5 assignment on Canvas.
 
 ## Rubric (10 Points) {ai="based"}
 

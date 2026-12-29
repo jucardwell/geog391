@@ -50,7 +50,7 @@ max_bolin_creek <- bolin_creek_data |> group_by(time) |> summarise(max_water = m
 
 When you map the ASOS stations, longitude goes first: `st_as_sf(coords = c("lon", "lat"), crs = 4326)`.
 
-Use the report header and setup chunk in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 4 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 4 assignment on Canvas.
 
 ## Rubric (10 Points) {ai="based"}
 
