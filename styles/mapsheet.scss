@@ -186,7 +186,7 @@ pre code .col-l, pre code .col-r { color: inherit; }
   .week-head { align-items: flex-start; }
   .week-head h1, .week-head h2 { font-size: 2rem; margin: 0; background: #FFFFFF; border: 1px solid $ink; padding: 4px 14px; }
   .week-head h1.home-title { font-size: 2.8rem; line-height: 1.1; }
-  .week-head h2 { font-size: 1.5rem; }
+  .week-head h2 { font-size: 1.6rem; background: none; border: 0; padding: 0; }
   .week-label { background: #FFFFFF; border: 1px solid $ink; padding: 3px 12px; font-weight: 700; }
   .week-days {
     position: relative; flex: 999 1 540px; min-width: 0;
