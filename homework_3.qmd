@@ -43,11 +43,33 @@ covid_deaths_04012020 <- st_read("https://drive.google.com/uc?export=download&id
 covid_deaths_07012020 <- st_read("https://drive.google.com/uc?export=download&id=1ZNka0ffMXSVAqVDCj1R-oYh37BH9ziAZ")
 ```
 
-Submit your polished knitted .html to the Homework 3 assignment on Canvas.
+Use the report header and setup chunk in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 3 assignment on Canvas.
 
-## Rubric (10 Points)
+## Rubric (10 Points) {ai="based"}
 
-| Part | Points | Criteria |
-|---|---|---|
-| Analysis and visualizations | 3 | Accurately computes and presents descriptive statistics (0.5); creates appropriate non-map visualizations (0.5); correctly calculates weighted mean centers, including shifts over time (1); produces complete, well-designed maps with clear legends, appropriate classification and readable layout (1) |
-| Discussion | 7 | Clearly describes the geographic distribution of cases and deaths and how it changes over time (2); integrates evidence from statistics, visualizations and maps into a cohesive analysis (2); provides a clear, evidence-based strategy for prioritizing counties (1.5); acknowledges at least one limitation or uncertainty (0.5); polished, well-designed document (1) |
+### Required for Analysis
+
+- Descriptive statistics for cases and deaths on both dates
+- A chart that is not a map for cases and for deaths on both dates
+- Weighted mean centers for cases and deaths on both dates
+- April and July maps that can be compared, with the mean centers on them
+
+### Required for Conclusions and Evidence
+
+- A strategy for prioritizing counties that follows from your results
+- At least one limitation of that strategy
+
+### Points
+
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Analysis** (3 points) | **3**<br>Every required piece is there and correct, and choices such as class breaks or the type of test fit the data. | **2.5**<br>Every required piece is there, with a small error that does not change a conclusion. | **2**<br>One required piece is missing, or an error changes a conclusion. | **1**<br>Several required pieces are missing or wrong. |
+| **Writing that shows understanding** (3 points) | **3**<br>Every result is explained in your own words, with the number, its units and the place it describes, and you say why the result makes sense. | **2.5**<br>Results are explained correctly, but one or two are reported without saying what they mean. | **2**<br>The writing mostly repeats numbers or describes what a figure is, or one explanation is wrong. | **1**<br>Output appears with little explanation, or the explanations show a misunderstanding of the method. |
+| **Conclusions and evidence** (2 points) | **2**<br>The conclusion or recommendation follows from specific results in the report and includes everything required. | **1.5**<br>The conclusion fits the results, but one link to the evidence is loose or one required part is only mentioned. | **1**<br>The conclusion is general and could have been written without the analysis, or a required part is missing. | **0.5**<br>A conclusion is stated without evidence. |
+| **Design of the .html** (2 points) | **2**<br>Headings guide the reader, every figure has a plain title and labels, and each figure sits next to the text about it. | **1.5**<br>The report is clean and readable, with one or two things to fix, such as a variable name left in a legend. | **1**<br>The reader has to work to follow it because of messages, raw output, unlabeled figures or missing headings. | **0.5**<br>The report looks like an unedited script. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.
