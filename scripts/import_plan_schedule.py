@@ -16,7 +16,7 @@ FRIENDLY = {"basic_R": "Partner tutorial: intro to R and RStudio", "describing_d
             "estimation_sampling": "Partner tutorial: physical vs. mental health", "ppa": "Partner tutorial: early vs. late crime",
             "regression": "Partner tutorial: lag vs. error", "gwr": "Partner tutorial: urban vs. rural",
             "clustering": "Partner tutorial: k = 4 vs. k = 8"}
-READ = [(r"^(?:NEW )?Quantitative Revolution \+ Kwan$", "quantitative-revolution;link:Kwan and Schwanen (2009) Quantitative Revolution 2|https://doi.org/10.1080/00330120902931903"),
+READ = [(r"^(?:NEW )?Quantitative Revolution \+ Kwan$", "quantitative-revolution;link:Kwan and Schwanen (2009) Quantitative Revolution 2|https://drive.google.com/file/d/1t5frc0OOKOfnq5tzPPArDgkVm6hWXcyB/view?usp=sharing"),
         (r"^Intro to Space: (.*)$", r"introduction-to-space#\1"),
         (r"^(?:NEW )?Describing Spatial Data, (.*)$", r"describing-spatial-data#\1"),
         (r"^(?:NEW )?Describing Data$", "describing-data"),
