@@ -5,15 +5,15 @@ ai: generated
 
 Read Sections 1 to 3 of [The Quantitative Revolution](reading-quantitative-revolution.qmd) before class.
 
-With a partner, pick one of these topics:
+With a partner, pick one of these North Carolina regions:
 
-- Where grocery stores are located in Durham
-- How farmland has changed in Johnston County
-- Where people who work in Chapel Hill live
+- The Outer Banks
+- The Triangle
+- The mountains around Asheville
 
-1. Write two or three sentences about how a regional geographer in the 1930s would study your topic. What would they describe, and what would they say makes this place unique?
-2. Now study the same topic as a geographer in the 1960s who was part of the Quantitative Revolution. Write one hypothesis you could test with data, list what you would measure, and write one general rule that you would expect to hold in other places too.
-3. Compare your two versions. What can you learn from the second version that you cannot learn from the first? What does the second version leave out?
-4. Join another pair and share your answers. Then decide together what the geographers of the Quantitative Revolution were trying to do, and why this was appealing after World War II.
+1. Write a paragraph describing your region the way a regional geographer in the 1930s would. Include the physical landscape, the economy, where people live, and the culture, and explain how these fit together to make the region unique.
+2. Trade paragraphs with a pair who picked a different region. What did you learn about their region? Does anything in their paragraph help you explain yours?
+3. With that pair, study both regions as geographers of the Quantitative Revolution. Write one general rule that you would expect to hold in both regions, one hypothesis you could test, and what you would measure.
+4. What does the second approach let you do that the first one does not? What does it leave out?
 
 **Exit ticket:** in two or three sentences, what the Quantitative Revolution was and what it was trying to change about geography, and one question you still have about it.
