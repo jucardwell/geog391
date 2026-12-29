@@ -9,7 +9,7 @@
 
 ### You Should Be Able To
 
-1. Describe the eras of geography and the Quantitative Revolution, explain an early law or model (Tobler's First Law, the gravity model, central place theory), and give a critique of it ([The Quantitative Revolution](reading-quantitative-revolution.qmd)).
+1. Describe the eras of geography, explain what the geographers of the Quantitative Revolution were trying to do and how they tried to do it, and critique their approach from a humanistic, Marxist or feminist perspective ([The Quantitative Revolution](reading-quantitative-revolution.qmd)).
 2. Define spatial dependence and spatial non-stationarity, explain why they make spatial data different, and describe data sources, vector data and raster data ([Introduction to Space](reading-introduction-to-space.qmd)).
 3. Identify the level of measurement of a variable (nominal, ordinal, interval, ratio) and describe central tendency, spread and shape from summary statistics, a histogram or a box plot ([Describing Data reading](reading-describing-data.qmd), [Describing Data tutorial](describing_data.qmd)).
 4. Explain the modifiable areal unit problem and how the scale and zoning of units can change a result ([Describing Data reading](reading-describing-data.qmd)).
@@ -67,7 +67,7 @@
 
 ### Practice Questions
 
-1. Explain how the gravity model reflects the scientific goals of the Quantitative Revolution. Then give one critique of it from a feminist or humanist perspective.
+1. A 1960s study claims that one equation can predict where people shop in any American city. Explain which goals of the Quantitative Revolution you see in this claim. Then write one question that a feminist or humanistic geographer would ask about the study.
 2. Name the level of measurement of each variable: county name, rurality class (rural, suburban, urban), July temperature in °F and percent of residents over 65.
 3. Here is the median age of North Carolina's 100 counties (ACS 2019 to 2023). Describe the center, spread and shape.
 
@@ -98,7 +98,7 @@ Try the practice questions first, then check your answers.
 <details class="practice-key">
 <summary>Show the answers</summary>
 
-1. The gravity model reflects the Quantitative Revolution's goal of finding general, law-like patterns that can be measured and predicted: interaction grows with size and falls with distance, everywhere. A feminist or humanist critique is that it treats people as interchangeable masses and ignores who is moving and why, such as caregiving trips, safety or the meaning of a place.
+1. The claim looks for a general rule that holds in many places instead of describing one city at a time, and it uses a mathematical model that can be tested with data. A feminist geographer might ask whose shopping trips the equation is based on, and whether it includes people who combine shopping with caregiving and school drop-offs. A humanistic geographer might ask what the stores mean to the people who use them, since people do not choose where to shop only by distance and cost.
 2. County name is nominal, rurality class is ordinal, July temperature in °F is interval (0°F is not a true zero), and percent of residents over 65 is ratio.
 3. The center is about 43 years (median 42.6, mean 43.2). The middle half of counties falls between 39.8 and 47.1 (IQR 7.3 years), and the standard deviation is 5.4 years, so a typical county is within about 5 years of the mean. The mean is slightly above the median, so the distribution is close to symmetric with a slight right skew from a few very old counties (up to 56.1).
 4. Quantile classes put the same number of counties in each class, so the top two classes always hold 40% of counties whether or not their ages are very different. If the values are bunched together, the darkest classes can start at an age that is only a few years above the middle, so the map makes ordinary counties look very old. The legend breaks show how small the differences are.
