@@ -36,7 +36,7 @@ In a brief write-up (about ½–1 page), discuss the following questions:
 
 Submit your map and write-up to the Homework 2 assignment on Canvas.
 
-## Rubric (10 Points) {ai="based"}
+## Rubric (10 Points)
 
 ::: {.rubric}
 | Part | Strong | Solid | Developing | Beginning |
