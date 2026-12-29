@@ -28,7 +28,7 @@ local function widths(t)
   local sum, long = 0, false
   for i = 1, n do
     if max[i] > 40 then long = true end
-    max[i] = math.min(math.max(max[i], 18), 80); sum = sum + max[i]
+    max[i] = math.min(math.max(max[i], 22), 80); sum = sum + max[i]
   end
   if not long then return end
   for i = 1, n do t.colspecs[i] = { t.colspecs[i][1], max[i] / sum } end
