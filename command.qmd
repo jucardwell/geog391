@@ -86,6 +86,110 @@ nrow(DATA)
 table(DATA$VARIABLE)
 ```
 
+## R Markdown Reports
+
+Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read. You can also start from the [report template (.Rmd)](assets/report_template.Rmd), which has the header and setup chunk already in place.
+
+### Report Header
+
+The header goes at the very top of the .Rmd, between the two lines of dashes. The spaces at the start of each line matter, so copy it exactly and change only the title, name and date.
+
+```yaml
+---
+title: "TITLE"
+author: "YOUR NAME"
+date: "DATE"
+output:
+  html_document:
+    theme: flatly        #fonts and colors for the whole page
+    toc: true            #table of contents made from your headings
+    toc_float: true      #keeps the table of contents on the left as you scroll
+    code_folding: hide   #hides code behind a Show button
+---
+```
+
+With `code_folding: hide`, your reader sees a clean report, and I can still open your code and the comments in it. Other themes you can use are `cosmo`, `lumen`, `sandstone`, `united` and `yeti`.
+
+### Setup Chunk
+
+Put this chunk right below the header, and load your packages and data in it. It applies to every chunk after it, so messages and warnings do not show up in the report.
+
+````markdown
+```{{r setup, message = FALSE, warning = FALSE, results = "hide"}}
+#hide messages and warnings in every chunk, and set the figure size in inches
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5)
+
+#load libraries
+library(tidyverse)
+```
+````
+
+### Headings and Text
+
+Text goes outside the chunks. Leave a blank line before and after each heading and list.
+
+```markdown
+## Section Heading
+
+### Smaller Heading
+
+A sentence with **bold** text and a [link to a source](https://www.census.gov).
+
+- First item
+- Second item
+```
+
+- Use `#` signs to make headings. Bold text looks like a heading, but it does not show up in the table of contents and a screen reader does not read it as one.
+- Name each heading for what the section is about, such as "Where Cases Increased". A heading like "Question 2" or "Map" does not help a reader who has not seen the assignment.
+- Write about a figure or table right before or right after it.
+
+### Chunk Options
+
+Chunk options go inside the curly brackets, after `r` and a comma.
+
+| Option | What it does |
+|---|---|
+| `include = FALSE` | Runs the code and shows nothing in the report |
+| `results = "hide"` | Hides printed output, but still shows figures |
+| `echo = FALSE` | Removes the code completely. Do not use this in homework, because I need to be able to open your code |
+| `fig.width = 8, fig.height = 5` | Sets the size of the figure in inches |
+| `fig.cap = "CAPTION"` | Adds a caption below the figure |
+| `fig.alt = "DESCRIPTION"` | Adds a description for readers who cannot see the figure |
+
+### Figures With Alt Text
+
+Alt text says what the figure shows, including the main pattern. Every map and chart in a report needs it.
+
+````markdown
+```{{r, fig.alt = "Map of LOCATION showing VARIABLE. The highest values are in PLACE and the lowest are in PLACE."}}
+#map with a plain title and legend title
+tm_shape(DATASET) +
+  tm_polygons("VARIABLE", fill.legend = tm_legend(title = "PLAIN NAME (UNITS)")) +
+  tm_title("TITLE")
+```
+````
+
+### Numbers in a Sentence
+
+R can put a result into your text, so the number is always the same as the one in your analysis. Save the number in a chunk, then use its name in the sentence.
+
+````markdown
+```{{r}}
+#save the median as an object
+median_value <- median(DATASET$VARIABLE, na.rm = TRUE)
+```
+
+The median is `r knitr::inline_expr("round(median_value, 1)")` percent.
+````
+
+### Before You Turn It In
+
+- Knit the file one last time and open the .html in a browser, not in RStudio.
+- Read it from top to bottom as if you had not seen the assignment.
+- Look for messages, long printed tables and variable names such as `pct_pov` in titles and legends, and fix them.
+- Check that maps you compare use the same class breaks (see Legends, Colors and Borders).
+- Check that AI help with code is cited in a comment next to the code, and all other AI help is cited in a note at the end.
+
 ## Basic Data Manipulation
 
 ### Creating Objects

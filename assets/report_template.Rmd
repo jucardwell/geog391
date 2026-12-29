@@ -1,0 +1,45 @@
+---
+title: "TITLE"
+author: "YOUR NAME"
+date: "DATE"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{r setup, message = FALSE, warning = FALSE, results = "hide"}
+#hide messages and warnings in every chunk, and set the figure size in inches
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5)
+
+#load libraries
+library(tidyverse)
+
+#read in data
+
+```
+
+## Introduction
+
+Write about the issue and the question your report answers.
+
+## Name of Your First Section
+
+Write about your results here. Say what each number, map or chart means.
+
+```{r, fig.alt = "DESCRIPTION OF THE FIGURE"}
+#add your code here
+
+```
+
+## Conclusion
+
+Write your conclusion or recommendation, and name the results that support it.
+
+## Sources
+
+## AI Use
+
+If you used an AI tool, say which one, what you used it for and why.

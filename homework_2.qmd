@@ -36,9 +36,17 @@ In a brief write-up (about ½–1 page), discuss the following questions:
 
 Submit your map and write-up to the Homework 2 assignment on Canvas.
 
-## Rubric (10 Points)
+## Rubric (10 Points) {ai="based"}
 
-| Part | Points | Criteria |
-|---|---|---|
-| Map creation | 6 | Accurately reflects the main spatial processes (3); shows interaction between processes (2); complete and clear map with values 1–7, color gradient and legend (1) |
-| Discussion | 4 | Clearly describes the spatial pattern (1); explains process interaction (1); writes a process hypothesis with a mechanism and evidence (1); addresses scale (1) |
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Mapped pattern** (3 points) | **3**<br>The map shows all four processes and how they change each other. | **2.5**<br>The map shows all four processes, but each one is treated separately. | **2**<br>The map shows two or three of the processes. | **1**<br>The map shows one of the processes. |
+| **Map design** (2 points) | **2**<br>All 35 counties have a value from 1 to 7, and the seven colors run clearly from light to dark and match the legend. | **1.5**<br>One thing needs to be fixed. | **1**<br>Several things need to be fixed, or the colors are hard to tell apart. | **0.5**<br>The map cannot be read without help. |
+| **Writing that shows understanding** (3 points) | **3**<br>You explain the pattern with specific counties, say how at least two processes change each other, and explain what a finer or coarser unit would hide or show. | **2.5**<br>All of this is there, but one part is general. | **2**<br>The processes are listed one at a time, or scale is left out. | **1**<br>The map is described but not explained. |
+| **Hypothesis** (2 points) | **2**<br>You name a new process, explain how it raises air pollution in A1 and A2, and say what evidence would support it. | **1.5**<br>All three parts are there, but one is vague. | **1**<br>One of the three parts is missing. | **0.5**<br>The process is already on the list, or only a process is named. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.

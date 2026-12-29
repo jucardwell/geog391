@@ -149,11 +149,18 @@ On the last day of class, you and your partner give a 5-minute presentation that
 
 ## Rubric (20 Points) {ai="generated"}
 
-| Part | Points | Criteria |
-|---|---|---|
-| Segregation patterns | 4 | Descriptive statistics table of ICE for each city (1); well-designed ICE map for each city, interpreted with cited background research (1); correctly runs and interprets Moran's I, LISA and Gi* for each city, with LISA and Gi* maps and a comparison of the two (2) |
-| Hypotheses | 3 | Chooses a primary city and summarizes 2–3 credible sources (1); hypothesizes the relative strength of redlining and home value in the primary city (1); hypothesizes the direction, strength and importance of the additional process, with justification (1) |
-| Models | 5 | Correctly standardizes predictors, runs OLS for both cities and interprets the coefficients against the hypotheses (2); correctly tests the residuals with Moran's I and, where needed, runs and interprets a spatial error model (1); correctly fits and interprets a GWR for the primary city, with local coefficient maps and an AICc comparison with OLS (2) |
-| Comparison | 4 | Compares the strength and direction of relationships, the most influential variables and spatial autocorrelation across the two cities (2); explains the differences with each city's history and context and connects them to spatial nonstationarity (2) |
-| Report | 2 | Polished, well-organized knitted .html that follows the assignment structure, integrates research throughout and cites sources consistently |
-| Presentation | 2 | Five minutes, built around key takeaways rather than a walk-through, with both partners presenting |
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Segregation patterns** (3 points) | **3**<br>For both cities, there is a table and map of ICE, Moran's I, and LISA and Gi\* maps. You explain the patterns with cited research on each city and say where the two methods agree and differ. | **2.5**<br>Everything is there, but one pattern or the comparison of LISA and Gi\* is described without being explained. | **2**<br>A table, map or test is missing, or the patterns are described without research on the cities. | **1**<br>Several pieces are missing, or the patterns are not explained. |
+| **Hypotheses** (2 points) | **2**<br>Two to three credible sources lead to clear expectations. You give the relative strength for redlining and home value, and the direction and strength for the additional process. | **1.5**<br>The expectations are clear, but one is only loosely tied to a source. | **1**<br>One expectation is missing, or the reasons do not come from the sources. | **0.5**<br>The expectations are stated without reasons. |
+| **Models** (4 points) | **4**<br>Predictors are standardized, both cities have an OLS model and Moran's I of the residuals, and a spatial error model is used where the residuals call for it. The primary city has a GWR with the bandwidth, maps that mark significant local coefficients, and AICc. You compare the results with your hypotheses. | **3.5**<br>All of the models are there, with a small error or one result that is not interpreted. | **2.5**<br>A model or test is missing, or an error changes a conclusion. | **1**<br>Several models are missing or wrong. |
+| **Comparison of the two cities** (5 points) | **5**<br>You compare the strength and direction of the relationships, the most influential variables and spatial autocorrelation, explain the differences with each city's history and present, and use them to explain nonstationarity. | **4**<br>The comparison is complete and correct, but one difference is not tied to what happened in the cities. | **3**<br>The differences are listed with little explanation, or nonstationarity is left out. | **1.5**<br>The cities are described one after the other without a comparison. |
+| **Writing that shows understanding** (2 points) | **2**<br>Results are explained in your own words, with numbers, units and places, and research is used throughout. | **1.5**<br>Results are explained correctly, but one or two are reported without saying what they mean. | **1**<br>The writing mostly repeats output, or the research stays in one section. | **0.5**<br>Output appears with little explanation. |
+| **Design of the .html** (2 points) | **2**<br>The report is ready to send to the planning team. Headings guide the reader, maps of the two cities can be compared, figures have plain titles and labels, and citations are consistent. | **1.5**<br>The report is clean and readable, with one or two things to fix. | **1**<br>The reader has to work to follow it because of raw output, unlabeled figures or missing headings. | **0.5**<br>The report looks like an unedited script. |
+| **Presentation** (2 points) | **2**<br>The talk runs about five minutes, is built around your main results, and both partners present. | **1.5**<br>One of these needs work. | **1**<br>The talk walks through the report section by section, or two of these need work. | **0.5**<br>The talk is hard to follow. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.

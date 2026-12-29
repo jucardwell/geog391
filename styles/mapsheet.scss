@@ -362,6 +362,9 @@ table.plain-list {
 @media (max-width: 480px) { .facts dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 8px; } }
 .facts dt { font-weight: 700; }
 .facts dd { margin: 0; }
+// Rubric tables on the homework pages: five columns, so smaller text and extra width on wide screens
+.rubric table { font-size: 14.5px; line-height: 1.4; }
+@media (min-width: 1200px) { .rubric { margin-right: -150px; } }
 .grade-table, .scale-table { width: 100%; border-collapse: collapse; }
 .grade-table { border-top: 2px solid $ink; }
 .grade-table td { padding: 10px 6px; border-bottom: 1px solid $rule; vertical-align: baseline; }
