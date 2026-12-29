@@ -46,7 +46,7 @@ library(GWmodel)
 acs_tract_nc <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson")
 ```
 
-Use the report header and setup chunk in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 9 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 9 assignment on Canvas.
 
 ## Rubric (10 Points)
 

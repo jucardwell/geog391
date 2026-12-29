@@ -45,7 +45,7 @@ early_period <- turbines |> filter(p_year < 2012)
 late_period <- turbines |> filter(p_year >= 2012)
 ```
 
-Use the report header and setup chunk in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 6 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 6 assignment on Canvas.
 
 ## Rubric (10 Points) {ai="based"}
 

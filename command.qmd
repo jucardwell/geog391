@@ -88,7 +88,13 @@ table(DATA$VARIABLE)
 
 ## R Markdown Reports
 
-Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read. You can also start from the [report template (.Rmd)](assets/report_template.Rmd), which has the header and setup chunk already in place.
+Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read.
+
+- [Example report (.html)](assets/example_report.html), a short finished report on the age of homes in North Carolina
+- [Code for the example report (.Rmd)](assets/example_report.Rmd)
+- [Report template (.Rmd)](assets/report_template.Rmd), with the header, colors, setup chunk and sections already in place
+
+Start your homework from the template. The example shows how much to write around each figure, and your own report may need more sections.
 
 ### Report Header
 
@@ -99,6 +105,7 @@ The header goes at the very top of the .Rmd, between the two lines of dashes. Th
 title: "TITLE"
 author: "YOUR NAME"
 date: "DATE"
+lang: en                 #language of the report, for screen readers
 output:
   html_document:
     theme: flatly        #fonts and colors for the whole page
@@ -108,7 +115,15 @@ output:
 ---
 ```
 
-With `code_folding: hide`, your reader sees a clean report, and I can still open your code and the comments in it. Other themes you can use are `cosmo`, `lumen`, `sandstone`, `united` and `yeti`.
+With `code_folding: hide`, your reader sees a clean report, and I can still open your code and the comments in it.
+
+### Colors and Fonts
+
+The first chunk in the template is CSS, which is code that sets how a web page looks. To change the color of the headings, links and buttons, replace the color code after `--main`. Use a dark color, so that white text on the buttons is easy to read.
+
+```css
+:root { --main: #1F5673; }
+```
 
 ### Setup Chunk
 
@@ -143,6 +158,20 @@ A sentence with **bold** text and a [link to a source](https://www.census.gov).
 - Name each heading for what the section is about, such as "Where Cases Increased". A heading like "Question 2" or "Map" does not help a reader who has not seen the assignment.
 - Write about a figure or table right before or right after it.
 
+### Main Findings Box
+
+This makes the box at the top of the template. Put your most important results in it, so that a busy reader sees them first.
+
+```markdown
+::: {.findings}
+**Main findings**
+
+- FIRST RESULT, with the number and the place
+- SECOND RESULT
+- RECOMMENDATION
+:::
+```
+
 ### Chunk Options
 
 Chunk options go inside the curly brackets, after `r` and a comma.
@@ -168,6 +197,16 @@ tm_shape(DATASET) +
   tm_title("TITLE")
 ```
 ````
+
+### Cleaner Charts and Tables
+
+```{r, eval = FALSE}
+#give any ggplot a white background and larger text
+CHART + theme_minimal(base_size = 14)
+
+#replace column names with plain words in a gt table
+TABLE |> gt() |> cols_label(COLUMN1 = "PLAIN NAME", COLUMN2 = "PLAIN NAME (UNITS)")
+```
 
 ### Numbers in a Sentence
 
@@ -626,6 +665,13 @@ tm_shape(DATABASE_OBJECT) + tm_polygons(fill = tm_vars(c("VARIABLE1", "VARIABLE2
               fill.scale = tm_scale_bivariate(values = "bivario.folk_warmth",
                 scale1 = tm_scale_intervals(n = 4, style = "quantile"),
                 scale2 = tm_scale_intervals(n = 4, style = "quantile")))
+
+#label features with a column (size changes the text, xmod moves the label left or right)
+MAPCOMMANDS + tm_shape(FEATURES_TO_LABEL) + tm_text("NAME_COLUMN", size = 0.8, xmod = 0)
+
+#merge small polygons into larger ones (for example tracts into counties) to use as outlines
+outlines <- DATASET |> group_by(LARGER_AREA) |> summarise()
+MAPCOMMANDS + tm_shape(outlines) + tm_borders()
 
 #add a basemap
 MAPCOMMANDS + tm_basemap("Esri.WorldGrayCanvas")
