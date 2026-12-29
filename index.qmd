@@ -5,7 +5,6 @@ aliases:
   - schedule.html
 toc: false
 page-layout: full
-body-classes: home
 ---
 
 {{< include _generated/week.md >}}
