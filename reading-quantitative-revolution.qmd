@@ -55,7 +55,7 @@ The Quantitative Revolution also happened at the same time that computers arrive
 
 ### Early Models and "Laws"
 
-A major goal of the Quantitative Revolution was to develop general models and laws of spatial organization. Many of these built on earlier work (much of it from German economists and geographers) that regional geographers had largely overlooked. The models of von Thünen, Weber, and Christaller came long before the Quantitative Revolution, but quantitative geographers rediscovered them in the 1950s and 1960s, tested them with data, and made them more formal. Some of the most influential include:
+A major goal of the Quantitative Revolution was to develop general models and laws of spatial organization. The geographers who worked on these models wanted to explain why things are located where they are, using rules that would hold in many different places, and then use those rules to predict spatial patterns that could be checked against data. Many of these models built on earlier work (much of it from German economists and geographers) that regional geographers had largely overlooked. The models of von Thünen, Weber, and Christaller came long before the Quantitative Revolution, but quantitative geographers rediscovered them in the 1950s and 1960s, tested them with data, and made them more formal. Some of the most influential examples include:
 
 - Johann Heinrich von Thünen's **model of agricultural land use** (1826) described how agricultural land use would arrange itself in concentric rings around a single market town, based on the cost of transporting goods. Perishable and heavy goods (like dairy and vegetables) would be produced closest to the market, with more extensive land uses (like grain and ranching) farther away.
 - Alfred Weber's **theory of industrial location** (1909) modeled where factories should locate in order to minimize transportation and labor costs, given the locations of raw materials and markets.
@@ -65,6 +65,11 @@ A major goal of the Quantitative Revolution was to develop general models and la
 - In a 1970 paper simulating urban growth in Detroit, Waldo Tobler stated what is now called **Tobler's First Law of Geography**, "everything is related to everything else, but near things are more related than distant things." This idea is behind almost every spatial method in this class, so you will see it many more times this semester.
 
 All of these models treat **distance** and **location** as variables that can be measured and used to explain spatial patterns. They also share a set of simplifying assumptions: a flat, uniform landscape (often called an *isotropic plain*), rational decision-makers who try to minimize cost, and perfect information. These assumptions made the models possible to solve mathematically, but they also became the main target of the critiques that followed.
+
+## Reading Quiz, Sections 1 to 3 {.unnumbered ai="generated"}
+
+::: {.reading-quiz data-quiz="quantitative-revolution-1"}
+:::
 
 ## Critiques of the Quantitative Revolution
 
@@ -100,7 +105,7 @@ Many geographers now practice **critical quantitative geography**, which uses nu
 
 Finally, the explosion of "new school" spatial data (from smartphones, sensors, and social media) has led to new fields like **geographic data science**, which in many ways continue the Quantitative Revolution's goals with much larger datasets and much more computing power.
 
-## Reading Quiz {.unnumbered ai="generated"}
+## Reading Quiz, Sections 4 and 5 {.unnumbered ai="generated"}
 
-::: {.reading-quiz data-quiz="quantitative-revolution"}
+::: {.reading-quiz data-quiz="quantitative-revolution-2"}
 :::

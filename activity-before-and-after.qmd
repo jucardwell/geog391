@@ -1,0 +1,19 @@
+---
+title: "Before and After the Quantitative Revolution"
+ai: generated
+---
+
+Read Sections 1 to 3 of [The Quantitative Revolution](reading-quantitative-revolution.qmd) before class.
+
+With a partner, pick one of these topics:
+
+- Where grocery stores are located in Durham
+- How farmland has changed in Johnston County
+- Where people who work in Chapel Hill live
+
+1. Write two or three sentences about how a regional geographer in the 1930s would study your topic. What would they describe, and what would they say makes this place unique?
+2. Now study the same topic as a geographer in the 1960s who was part of the Quantitative Revolution. Write one hypothesis you could test with data, list what you would measure, and write one general rule that you would expect to hold in other places too.
+3. Compare your two versions. What can you learn from the second version that you cannot learn from the first? What does the second version leave out?
+4. Join another pair and share your answers. Then decide together what the geographers of the Quantitative Revolution were trying to do, and why this was appealing after World War II.
+
+**Exit ticket:** in two or three sentences, what the Quantitative Revolution was and what it was trying to change about geography, and one question you still have about it.

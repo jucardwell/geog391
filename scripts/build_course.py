@@ -111,7 +111,9 @@ def main():
 
     # Schedule section labels -> the reading's real headings (label shown, first heading linked).
     SECTIONS = {
-        ("introduction-to-space", "Spatial is Special"): "Spatial is Special",
+        ("quantitative-revolution", "part 1 (the revolution)"): "Overview through The Quantitative Revolution",
+        ("quantitative-revolution", "part 2 (critiques)"): "Critiques of the Quantitative Revolution and Legacy",
+        ("introduction-to-space", "Overview and Spatial is Special"): "Overview and Spatial is Special",
         ("introduction-to-space", "data sources, categories, vector and raster"): "What Is Spatial Data? through Data Quality",
         ("describing-spatial-data", "part 1 (mapping)"): "Mapping Areal Data",
         ("describing-spatial-data", "part 2 (centrography)"): "Spatial Descriptive Statistics",

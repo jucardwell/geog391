@@ -26,7 +26,8 @@ Geographers use quantitative methods to describe, estimate, and predict spatial 
 
 By the end of the course, students will:
 
-- Explain how quantitative thinking developed within the discipline of geography and how quantitative methods shape the ways geographers ask and answer spatial questions
+- Explain what the Quantitative Revolution was, what it was trying to do, and how quantitative methods shape the ways geographers ask and answer spatial questions
+- Use critical perspectives to question quantitative work, including who collected the data, what assumptions are built into a model, and who the results serve
 - Explain what makes spatial data different from what traditional statistics assumes about data, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
 - Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
 - Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
@@ -41,9 +42,10 @@ By the end of the course, students will:
 **Concept 1: The Quantitative Revolution**
 
 - Describe the origins of the Quantitative Revolution in geography and how political and academic pressures pushed geography toward a "spatial science"
+- Explain what the Quantitative Revolution was trying to do, including its focus on hypotheses, measurement, models, and generalization
+- Explain the general aims of early spatial laws and models
 - Analyze assumptions built into quantitative reasoning (measurability, objectivity, universality)
 - Critique the Quantitative Revolution using humanistic, radical, feminist, and critical GIS perspectives
-- Explain early spatial laws and models, such as Tobler's First Law, the gravity model and central place theory
 - Explain how spatial dependence, spatial heterogeneity, and distance decay influence the structure and interpretation of spatial data
 
 **Concept 2: Data and Descriptive Statistics**

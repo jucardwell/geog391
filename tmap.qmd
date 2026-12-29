@@ -51,6 +51,8 @@ Run each chunk in your own .Rmd. You will reuse this code in Part 2.
 
 ::: {.why}
 We'll use 2019 to 2023 American Community Survey estimates for the `r nrow(triangle)` census tracts in Orange, Durham and Wake counties. [This file](https://docs.google.com/spreadsheets/d/1aI2YqE_Tc69ekA48e5jmbyVMXv5uszl-/edit?usp=sharing&ouid=101338019870957132383&rtpof=true&sd=true) explains each variable name.
+
+These tracts are an example of the vector data you read about in [Introduction to Space](reading-introduction-to-space.qmd#vector-data). Each tract is a polygon with its own row of attributes, which makes this areal data. The Census Bureau collected the data, so for us it is secondary data, and it is aggregated to tracts to protect people's privacy.
 :::
 
 ```{r, eval = FALSE}

@@ -1,5 +1,5 @@
 {
- "reading": "quantitative-revolution",
+ "reading": "quantitative-revolution-1",
  "questions": [
   {
    "q": "Before the Quantitative Revolution, geography was mostly...",
@@ -90,37 +90,15 @@
    "why": "William Garrison's students at Washington, the \"space cadets,\" included Berry, Bunge, Morrill, Marble, Nystuen, Dacey and Tobler. The other three were also important centers."
   },
   {
-   "q": "Von Thünen's model predicts that perishable, heavy goods like dairy are produced...",
+   "q": "What were early models like central place theory and the gravity model trying to do?",
    "options": [
-    "farthest from the market town",
-    "closest to the market town",
-    "in a hexagonal pattern",
-    "wherever labor is cheapest"
+    "Describe what makes a single region unique",
+    "Record how people feel about the places they live",
+    "Explain and predict spatial patterns with general rules that hold in many places",
+    "Show that location has little effect on human activity"
    ],
-   "answer": 1,
-   "why": "Transport cost drives the concentric rings, so goods that spoil or are expensive to move are produced near the market."
-  },
-  {
-   "q": "Gravity models propose that interaction between two places is...",
-   "options": [
-    "the same everywhere",
-    "proportional to the product of the sizes of the two places and inversely proportional to the distance between them",
-    "determined by climate",
-    "random"
-   ],
-   "answer": 1,
-   "why": "The idea borrows from Newton. Ravenstein had already noticed in the 1880s that most migrants travel short distances."
-  },
-  {
-   "q": "Donna Haraway's \"god trick\" describes...",
-   "options": [
-    "a statistical shortcut for large datasets",
-    "the claim that a researcher can see everything objectively, from nowhere, with no position of their own",
-    "a model of how innovations spread",
-    "the use of religious maps in early geography"
-   ],
-   "answer": 1,
-   "why": "Feminist geographers questioned whether researchers could stand outside the systems they study. Haraway (1988) called that claim to a view from nowhere the god trick."
+   "answer": 2,
+   "why": "The models were attempts at general rules of spatial organization that could be used to predict patterns and could be checked against data."
   },
   {
    "q": "Which assumption did the early spatial models share?",
@@ -132,50 +110,6 @@
    ],
    "answer": 0,
    "why": "These assumptions made the models mathematically tractable, and they became the main target of later critiques."
-  },
-  {
-   "q": "Humanistic geographers like Yi-Fu Tuan argued that the Quantitative Revolution...",
-   "options": [
-    "didn't use enough data",
-    "stripped geography of human experience; people experience places full of meaning, memory and emotion",
-    "should have used more computers",
-    "was correct about environmental determinism"
-   ],
-   "answer": 1,
-   "why": "Humanistic geography emphasized qualitative methods and the subjective experience of place."
-  },
-  {
-   "q": "A radical geography critique of a model that explains segregation as the result of individual housing choices would say it...",
-   "options": [
-    "is too complicated",
-    "ignores why the pattern exists and who benefits, such as racism, redlining and capitalist land markets",
-    "uses the wrong projection",
-    "should use a raster"
-   ],
-   "answer": 1,
-   "why": "Radical geographers like David Harvey asked why patterns exist and who benefits from them, not just what the pattern looks like."
-  },
-  {
-   "q": "Feminist geographers criticized transportation models built around the commute to work because they...",
-   "options": [
-    "used too few observations",
-    "ignored complex trip chains like school drop-offs, errands and caregiving that fall disproportionately on women",
-    "were too expensive",
-    "assumed people walk"
-   ],
-   "answer": 1,
-   "why": "The \"rational economic actor\" in many models was implicitly a white, middle-class man, and the questions and data reflected that."
-  },
-  {
-   "q": "Critical quantitative geography holds that...",
-   "options": [
-    "quantitative methods should be abandoned",
-    "quantitative methods and critical perspectives can work together, asking who collected the data, what assumptions are built in and who the results serve",
-    "only qualitative methods are valid",
-    "GIS is a neutral tool"
-   ],
-   "answer": 1,
-   "why": "Mei-Po Kwan's feminist GIS work is the reading's example. Ground Truth (1995) had argued that GIS is not neutral."
   }
  ]
 }
