@@ -38,7 +38,7 @@ This example shows how the three slides fit together. Its source is older than t
 
 **Slide 3:** This slide would propose combining crash data with more experiential or qualitative forms of data to produce a more complete understanding of pedestrian safety. Rather than replacing quantitative analysis, the approach would extend it by incorporating data on near misses, perceived safety, or pedestrian activity patterns. For example, planners could combine mapped crash data with surveys, community reporting, or observational data to identify both where crashes occur and where people feel unsafe but incidents may go unreported.
 
-## Rubric (10 Points) {ai="based"}
+## Rubric (10 Points)
 
 ::: {.rubric}
 | Part | Strong | Solid | Developing | Beginning |
