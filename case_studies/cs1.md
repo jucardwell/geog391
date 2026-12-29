@@ -4,7 +4,7 @@
 
 - In class on Friday, February 12.
 - Closed book and handwritten. You will not write any code.
-- Eight questions, each worth 2 points.
+- Eight questions, worth 20 points in total. Four questions are worth 2 points and four are worth 3 points.
 - Most questions give you R output, graphs or maps from a North Carolina dataset you have not seen before and ask you to interpret them.
 
 ### You Should Be Able To
