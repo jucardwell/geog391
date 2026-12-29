@@ -8,6 +8,8 @@ ai: based
 
 ## Overview
 
+Geography is the study of where things are, why they are there, and how people, places, and environments are connected to each other. Geographers have disagreed about exactly how to define the field, but an interest in space and place runs through all of its history. What has changed over time is the kinds of questions that geographers ask and the methods that they use to answer them.
+
 Geography has not always been a quantitative discipline (i.e. using math, statistics, and modeling to test hypotheses and measure patterns). For most of its history, geography was a descriptive field that documented what places were like and how they differed from one another. In the 1950s and 1960s, a group of mostly young geographers pushed the discipline to become more scientific and much more mathematical. This shift is known as the **Quantitative Revolution**, and the methods that are core to quantitative geography today (including many of the methods we will use in this class) still trace back to it. Academic fields do not develop in a vacuum. They are very much products of cultural, social, and economic conditions in society more broadly. Understanding the context in which academic fields develop and change is incredibly important for understanding why a field is the way that it is.
 
 ## Before the Revolution
