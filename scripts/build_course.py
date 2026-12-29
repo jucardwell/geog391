@@ -360,7 +360,7 @@ def main():
     # ---- This week section shell (filled in by site.js) -------------------
     svg = (ROOT / "assets" / "contours.svg").read_text(encoding="utf-8")
     week = ('<section id="this-week" class="this-week">'
-            '<div class="week-head"><h2>This Week</h2>'
+            '<div class="week-head"><h2>This Week</h2><span class="week-label"></span>'
             '</div><div class="week-days">'
             '</div></section>')
     (GEN / "week.md").write_text(raw(week), encoding="utf-8")

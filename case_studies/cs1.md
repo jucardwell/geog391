@@ -10,9 +10,9 @@
 ### You Should Be Able To
 
 1. Describe the eras of geography, explain what the geographers of the Quantitative Revolution were trying to do and how they tried to do it, and critique their approach from a humanistic, Marxist or feminist perspective ([The Quantitative Revolution](reading-quantitative-revolution.qmd)).
-2. Define spatial dependence and spatial non-stationarity, explain why they make spatial data different, and describe data sources, vector data and raster data ([Introduction to Space](reading-introduction-to-space.qmd)).
+2. Tell a spatial pattern apart from a spatial process, describe a pattern on a map, write a hypothesis about a process that could produce it, and identify a possible confounding factor. Describe data sources, vector data and raster data ([Introduction to Space](reading-introduction-to-space.qmd)).
 3. Identify the level of measurement of a variable (nominal, ordinal, interval, ratio) and describe central tendency, spread and shape from summary statistics, a histogram or a box plot ([Describing Data reading](reading-describing-data.qmd), [Describing Data tutorial](describing_data.qmd)).
-4. Explain the modifiable areal unit problem and how the scale and zoning of units can change a result ([Describing Data reading](reading-describing-data.qmd)).
+4. Explain the modifiable areal unit problem and how the scale and zoning of units can change a result ([Describing Data reading](reading-describing-data.qmd), [Introduction to Space](reading-introduction-to-space.qmd#special-issues-modifiable-areal-unit-problem), [Mapping with tmap, Step 6](tmap.qmd#step-6-map-the-same-variable-at-two-scales)).
 5. Explain how equal interval, quantile and natural breaks classes change what a choropleth map shows, and how maps can mislead ([Describing Spatial Data reading](reading-describing-spatial-data.qmd), [Mapping with tmap](tmap.qmd)).
 6. Interpret a mean center, weighted mean center, standard distance and standard deviational ellipse, and compare them between groups ([Describing Spatial Data tutorial](describing_spatial_data.qmd)).
 7. Explain what a binomial or normal probability means in context, compare a model probability with an empirical one, and name the assumptions behind the model ([Probability reading](reading-probability.qmd), [Probability tutorial](probability.qmd)).
@@ -68,8 +68,9 @@
 ### Practice Questions
 
 1. A 1960s study claims that one equation can predict where people shop in any American city. Explain which goals of the Quantitative Revolution you see in this claim. Then write one question that a feminist or humanistic geographer would ask about the study.
-2. Name the level of measurement of each variable: county name, rurality class (rural, suburban, urban), July temperature in °F and percent of residents over 65.
-3. Here is the median age of North Carolina's 100 counties (ACS 2019 to 2023). Describe the center, spread and shape.
+2. The percent of homes that are vacation homes is highest in North Carolina's coastal and mountain counties and lowest in the Piedmont. Name one spatial process that could produce this pattern, explain how, and say what evidence you would look for. Then suppose that counties with more vacation homes also have older residents. Name one confounding factor that could explain part of that relationship.
+3. Name the level of measurement of each variable: county name, rurality class (rural, suburban, urban), July temperature in °F and percent of residents over 65.
+4. Here is the median age of North Carolina's 100 counties (ACS 2019 to 2023). Describe the center, spread and shape.
 
     ```
     > summary(nc_counties$median_age)
@@ -79,17 +80,17 @@
     [1] 5.4
     ```
 
-4. A map of median age uses quantile classes, and a classmate says, "Half of North Carolina's counties are very old." Explain how the classification scheme could lead to that reading.
-5. Suppose the weighted mean center of North Carolina's population moved 12 miles east between 1990 and 2020, the standard distance got smaller, and the standard deviational ellipse became longer from southwest to northeast. Explain what these changes tell you, and suggest one process that could cause them.
-6. Suppose a study finds that income and asthma rates are strongly related across counties but only weakly related across census tracts. Explain how the modifiable areal unit problem could cause this.
-7. Suppose the July high temperature at RDU is approximately normal with a mean of 90°F and a standard deviation of 3°F. Interpret this output, and explain whether a normal model is reasonable for the hottest days.
+5. A map of median age uses quantile classes, and a classmate says, "Half of North Carolina's counties are very old." Explain how the classification scheme could lead to that reading.
+6. Suppose the weighted mean center of North Carolina's population moved 12 miles east between 1990 and 2020, the standard distance got smaller, and the standard deviational ellipse became longer from southwest to northeast. Explain what these changes tell you, and suggest one process that could cause them.
+7. Suppose a study finds that income and asthma rates are strongly related across counties but only weakly related across census tracts. Explain how the modifiable areal unit problem could cause this.
+8. Suppose the July high temperature at RDU is approximately normal with a mean of 90°F and a standard deviation of 3°F. Interpret this output, and explain whether a normal model is reasonable for the hottest days.
 
     ```
     > 1 - pnorm(95, mean = 90, sd = 3)
     [1] 0.0478
     ```
 
-8. Suppose a sample of 25 census tracts gives a 95% confidence interval of 25.4% to 37.0% for the mean percent of households that rent. Interpret the interval, explain what would happen to it with a sample of 100 tracts, and explain when a stratified sample would be better than a simple random sample.
+9. Suppose a sample of 25 census tracts gives a 95% confidence interval of 25.4% to 37.0% for the mean percent of households that rent. Interpret the interval, explain what would happen to it with a sample of 100 tracts, and explain when a stratified sample would be better than a simple random sample.
 
 ### Answer Key {#practice-answers-1 ai="generated"}
 
@@ -99,12 +100,13 @@ Try the practice questions first, then check your answers.
 <summary>Show the answers</summary>
 
 1. The claim looks for a general rule that holds in many places instead of describing one city at a time, and it uses a mathematical model that can be tested with data. A feminist geographer might ask whose shopping trips the equation is based on, and whether it includes people who combine shopping with caregiving and school drop-offs. A humanistic geographer might ask what the stores mean to the people who use them, since people do not choose where to shop only by distance and cost.
-2. County name is nominal, rurality class is ordinal, July temperature in °F is interval (0°F is not a true zero), and percent of residents over 65 is ratio.
-3. The center is about 43 years (median 42.6, mean 43.2). The middle half of counties falls between 39.8 and 47.1 (IQR 7.3 years), and the standard deviation is 5.4 years, so a typical county is within about 5 years of the mean. The mean is slightly above the median, so the distribution is close to symmetric with a slight right skew from a few very old counties (up to 56.1).
-4. Quantile classes put the same number of counties in each class, so the top two classes always hold 40% of counties whether or not their ages are very different. If the values are bunched together, the darkest classes can start at an age that is only a few years above the middle, so the map makes ordinary counties look very old. The legend breaks show how small the differences are.
-5. The population's balance point moved east, the population became more concentrated around that center, and the spread is directional along a southwest to northeast axis. One process is growth concentrated along the I-85 and I-40 corridor through Charlotte, the Triad and the Triangle, while rural western and eastern counties grew slowly or lost people.
-6. The MAUP says results depend on the scale and zoning of the units. Counties average over very different neighborhoods, which can make the relationship look stronger, while tracts keep more local variation and noise. The relationship at one scale does not have to hold at another.
-7. About 4.8% of July days are expected to be above 95°F if highs are normal with a mean of 90 and a standard deviation of 3. A normal model fits ordinary days well, but heat waves can make the upper tail heavier than a normal curve, so it may underestimate how often the hottest days happen. Comparing it with the share of days that actually hit 95 would check this.
-8. We are 95% confident that the mean percent of renting households across all tracts is between 25.4% and 37.0%. The 95% describes the method: about 95% of intervals built this way contain the true mean. With 100 tracts the standard error halves, so the interval would be about half as wide (about 6 points instead of 11.6). A stratified sample would be better when renting differs a lot between groups, such as urban and rural tracts, because it guarantees each group is represented.
+2. Environmental constraints are one possibility, because beaches and mountains are only in certain places and people build vacation homes near them. If this is right, the percent should fall with distance from the beach or the mountains. Scenery could be a confounding factor, because it attracts both vacation homes and retirees.
+3. County name is nominal, rurality class is ordinal, July temperature in °F is interval (0°F is not a true zero), and percent of residents over 65 is ratio.
+4. The center is about 43 years (median 42.6, mean 43.2). The middle half of counties falls between 39.8 and 47.1 (IQR 7.3 years), and the standard deviation is 5.4 years, so a typical county is within about 5 years of the mean. The mean is slightly above the median, so the distribution is close to symmetric with a slight right skew from a few very old counties (up to 56.1).
+5. Quantile classes put the same number of counties in each class, so the top two classes always hold 40% of counties whether or not their ages are very different. If the values are bunched together, the darkest classes can start at an age that is only a few years above the middle, so the map makes ordinary counties look very old. The legend breaks show how small the differences are.
+6. The population's balance point moved east, the population became more concentrated around that center, and the spread is directional along a southwest to northeast axis. One process is growth concentrated along the I-85 and I-40 corridor through Charlotte, the Triad and the Triangle, while rural western and eastern counties grew slowly or lost people.
+7. The MAUP says results depend on the scale and zoning of the units. Counties average over very different neighborhoods, which can make the relationship look stronger, while tracts keep more local variation and noise. The relationship at one scale does not have to hold at another.
+8. About 4.8% of July days are expected to be above 95°F if highs are normal with a mean of 90 and a standard deviation of 3. A normal model fits ordinary days well, but heat waves can make the upper tail heavier than a normal curve, so it may underestimate how often the hottest days happen. Comparing it with the share of days that actually hit 95 would check this.
+9. We are 95% confident that the mean percent of renting households across all tracts is between 25.4% and 37.0%. The 95% describes the method: about 95% of intervals built this way contain the true mean. With 100 tracts the standard error halves, so the interval would be about half as wide (about 6 points instead of 11.6). A stratified sample would be better when renting differs a lot between groups, such as urban and rural tracts, because it guarantees each group is represented.
 
 </details>
