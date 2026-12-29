@@ -66,6 +66,11 @@ A major goal of the Quantitative Revolution was to develop general models and la
 
 All of these models treat **distance** and **location** as variables that can be measured and used to explain spatial patterns. They also share a set of simplifying assumptions: a flat, uniform landscape (often called an *isotropic plain*), rational decision-makers who try to minimize cost, and perfect information. These assumptions made the models possible to solve mathematically, but they also became the main target of the critiques that followed.
 
+## Reading Quiz, Sections 1 to 3 {.unnumbered ai="generated"}
+
+::: {.reading-quiz data-quiz="quantitative-revolution-1"}
+:::
+
 ## Critiques of the Quantitative Revolution
 
 By the late 1960s and 1970s, many geographers (including some of the same people who had led the Quantitative Revolution) began to question its assumptions. These critiques generally fall into a few groups.
@@ -100,7 +105,7 @@ Many geographers now practice **critical quantitative geography**, which uses nu
 
 Finally, the explosion of "new school" spatial data (from smartphones, sensors, and social media) has led to new fields like **geographic data science**, which in many ways continue the Quantitative Revolution's goals with much larger datasets and much more computing power.
 
-## Reading Quiz {.unnumbered ai="generated"}
+## Reading Quiz, Sections 4 and 5 {.unnumbered ai="generated"}
 
-::: {.reading-quiz data-quiz="quantitative-revolution"}
+::: {.reading-quiz data-quiz="quantitative-revolution-2"}
 :::
