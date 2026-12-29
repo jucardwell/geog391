@@ -477,6 +477,10 @@ fill.scale = tm_scale_intervals(values = "-brewer.rd_yl_bu", style = "quantile",
 #center a diverging palette on zero (for example for residuals)
 fill.scale = tm_scale_intervals(values = "brewer.rd_bu", style = "pretty", midpoint = 0)
 
+#set the class breaks yourself (use the same breaks on two maps you want to compare)
+tm_shape(DATABASE_OBJECT) + tm_polygons(fill = "VARIABLE_OF_INTEREST",
+                fill.scale = tm_scale_intervals(values = "brewer.COLOR_PALETTE", breaks = c(BREAK1, BREAK2, BREAK3)))
+
 #hide polygon borders (useful for small polygons like tracts)
 tm_shape(DATABASE_OBJECT) + tm_polygons(fill = "VARIABLE_OF_INTEREST", col_alpha = 0)
 
