@@ -4,7 +4,7 @@
 
 - In class on Friday, April 16.
 - Closed book and handwritten. You will not write any code.
-- Nine questions, each worth 2 points.
+- Nine questions, worth 20 points in total. Seven questions are worth 2 points and two are worth 3 points.
 - The questions give you maps, plots and R output from datasets you have not seen before and ask you to interpret them.
 
 ### You Should Be Able To
