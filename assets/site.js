@@ -140,7 +140,7 @@
     var head = wk.querySelector('.week-label');
     if (d > last) {
       var fin = rows.filter(function (r) { return r.kind === 'final'; })[0];
-      head.textContent = 'After the last class';
+      if (head) head.textContent = 'After the last class';
       days.style.gridTemplateColumns = '1fr';
       days.appendChild(el('div', { 'class': 'day' },
         '<span class="day-date">Exam period</span><span class="day-topic">' + esc(fin ? fin.topic : 'Final project') + '</span>' +
@@ -183,7 +183,7 @@
       var wkNo = anyRow ? anyRow.week : (rowFor(iso(monday)) || {}).week;
       var range = MON[monday.getMonth()] + ' ' + monday.getDate() + '–' +
         (fri.getMonth() !== monday.getMonth() ? MON[fri.getMonth()] + ' ' : '') + fri.getDate();
-      head.textContent = range;
+      if (head) head.textContent = range;
       if (anyRow && anyRow.unit) days.classList.add('u' + anyRow.unit);
       wk.appendChild(weekList(weekRows, iso(monday), iso(fri)));
     }
