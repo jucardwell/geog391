@@ -86,7 +86,7 @@ nrow(DATA)
 table(DATA$VARIABLE)
 ```
 
-## R Markdown Reports
+## R Markdown Reports {ai="generated"}
 
 Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read.
 
@@ -94,6 +94,8 @@ Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries he
 - [Code for the example report](report_templates.qmd#example-report-code)
 - [Report template](report_templates.qmd#report-template), with the header, colors, setup chunk and sections already in place
 - [Theme template](report_templates.qmd#theme-template), the same report for trying the themes that come with R Markdown
+
+Claude generated the example report, both templates, the CSS and code inside them, and the entries in this section. The themes come with R Markdown.
 
 Start your homework from the template. The example shows how much to write around each figure, and your own report may need more sections.
 
