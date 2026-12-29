@@ -1,5 +1,6 @@
 ---
 title: "Test 3 Prep"
+ai: generated
 ---
 
 With a partner, work the Practice Questions in the [Test 3 study guide](tests.qmd#test-3). Write your answers by hand, without code or notes, the way you will on the test. We go over the answers together in the last ten minutes.

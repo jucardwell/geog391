@@ -1,10 +1,14 @@
 ---
-title: "This Week"
+title: "Schedule"
 aliases:
   - this_week.html
+  - schedule.html
 toc: false
 page-layout: full
-body-classes: course-page
 ---
 
 {{< include _generated/week.md >}}
+
+## Full Schedule {#full-schedule}
+
+{{< include _generated/schedule.md >}}

@@ -1,5 +1,6 @@
 ---
 title: "Designing a Sample"
+ai: generated
 ---
 
 The Town of Chapel Hill wants to estimate two things about its households: the average one-way commute time, and the share of households within a ten-minute walk of a bus stop. With a partner, plan the survey.

@@ -6,19 +6,16 @@ aliases:
 
 ::: facts
 Class meetings
-: {{< var meetings >}} in [{{< var room >}}]{.tba}
+: {{< var meetings >}} in {{< var room >}}
 
 Instructor
 : {{< var instructor >}}
 
 Office hours
-: [{{< var office_hours >}}]{.tba}, {{< var office >}}
+: {{< var office_hours >}}, in {{< var office >}}
 
 Course material
 : Everything is on this website. Canvas is only for turning in homework.
-
-Tests
-: [Dates and study guides](tests.qmd)
 :::
 
 ## Course Description and Goals
@@ -29,11 +26,13 @@ Geographers use quantitative methods to describe, estimate, and predict spatial 
 
 By the end of the course, students will:
 
-- Explain how quantitative thinking developed within the discipline of geography and how quantitative methods shape the ways geographers ask and answer spatial questions
-- Explain what makes spatial data different from the data traditional statistics assumes, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
+- Explain what the Quantitative Revolution was, what it was trying to do, and how quantitative methods shape the ways geographers ask and answer spatial questions
+- Use critical perspectives to question quantitative work, including who collected the data, what assumptions are built into a model, and who the results serve
+- Explain what makes spatial data different from what traditional statistics assumes about data, including spatial dependence, spatial heterogeneity, distance decay, scale, the Modifiable Areal Unit Problem and edge effects
 - Formulate geographic research questions and hypotheses that can be investigated through quantitative methods
 - Apply statistical reasoning to calculate and interpret descriptive and inferential statistics using a variety of geographic datasets in R
-- Evaluate and interpret spatial patterns in point events, attribute values, relationships between variables, and continuous surfaces
+- Evaluate and interpret spatial patterns in point events, movement between places, attribute values, relationships between variables, and continuous surfaces
+- Examine many variables at once to group similar places and build indices, using clustering and principal component analysis (PCA)
 - Create maps, data visualizations, and written interpretations that communicate findings effectively
 
 ## Student Learning Outcomes
@@ -43,9 +42,10 @@ By the end of the course, students will:
 **Concept 1: The Quantitative Revolution**
 
 - Describe the origins of the Quantitative Revolution in geography and how political and academic pressures pushed geography toward a "spatial science"
+- Explain what the Quantitative Revolution was trying to do, including its focus on hypotheses, measurement, models, and generalization
+- Explain the general aims of early spatial laws and models
 - Analyze assumptions built into quantitative reasoning (measurability, objectivity, universality)
 - Critique the Quantitative Revolution using humanistic, radical, feminist, and critical GIS perspectives
-- Explain early spatial laws and models, such as Tobler's First Law, the gravity model and central place theory
 - Explain how spatial dependence, spatial heterogeneity, and distance decay influence the structure and interpretation of spatial data
 
 **Concept 2: Data and Descriptive Statistics**
@@ -81,14 +81,15 @@ By the end of the course, students will:
 - Explain the two types of error in hypothesis testing (Type I and Type II)
 - Formulate testable hypotheses and select an appropriate test based on the characteristics of the data
 - Conduct and interpret one-sample and two-sample t-tests and Chi-square tests
-- Differentiate statistical significance from substantive importance, and association from causation
+- Differentiate statistical significance from practical importance
 
 **Concept 7: Patterns in Flows and Events**
 
 - Explain distance decay and the gravity model of spatial interaction
 - Estimate a distance decay parameter from observed flows and compare it across types of interaction
 - Distinguish random, clustered, and dispersed event patterns
-- Compute and interpret nearest-neighbor and density-based methods to assess complete spatial randomness (CSR) and determine statistical significance
+- Explain how the Poisson distribution describes complete spatial randomness (CSR)
+- Compute and interpret quadrat, nearest-neighbor, and L function tests of CSR
 - Create point maps and kernel density surfaces of event patterns
 - Evaluate the effects of scale and edge boundaries on event pattern analysis
 
@@ -111,7 +112,7 @@ By the end of the course, students will:
 
 **Concept 10: Local Models and Clustering**
 
-- Apply geographically weighted regression (GWR) to examine how relationships vary across space
+- Apply geographically weighted regression (GWR) to examine how relationships vary across space, and compare the results with a global regression
 - Apply geodemographic clustering to group places with similar characteristics and interpret the resulting clusters
 - Build an index from many variables with principal component analysis (PCA) and interpret its loadings
 
@@ -119,7 +120,7 @@ By the end of the course, students will:
 
 - Compute estimates at unsampled locations using inverse distance weighting (IDW)
 - Interpret the semivariogram (nugget, sill, range) to describe spatial correlation and range of influence
-- Evaluate surfaces interpolated with IDW and kriging, including kriging's estimate of uncertainty
+- Compare surfaces interpolated with IDW and kriging using cross-validation, and interpret kriging's estimate of uncertainty
 
 ## Course Philosophy
 
@@ -127,64 +128,13 @@ In a rapidly changing educational landscape, our time in class is becoming incre
 
 ## Course AI Policy
 
-The goal of this policy is to protect critical thinking, building a working knowledge base, and genuine creativity.
-
-### AI in Class
-
-Intentional AI use is prohibited during class time, except with my permission for use in debugging.
-
-### AI Outside of Class
-
-Outside of class, you can use AI for non-content-generating purposes. Non-content-generating means that the AI tool is only editing, clarifying or restructuring what already exists. Non-content-generating uses include:
-
-- Copy-editing for grammar and clarity
-- Formatting or organizing existing text, without generating new text
-- Asking questions and extending your knowledge about course material
-
-You may also use AI tools for limited content-generating tasks. The only acceptable content-generating tasks are:
-
-- **Code for one task at a time.** You can use AI to write or debug the code for a single task, never your whole script. A single task is one function call, one chained sequence of functions or one variable assignment.
-    - When you ask for new code, describe the one task you want to do in your own words.
-    - When you debug, a single task is the code the error message points to, plus the minimal surrounding context needed to make the problem legible. Your debugging prompt must include (1) your description of the problem, (2) the exact error message and (3) a direct, specific question.
-    - All of your code **must** use the functions, methods and commands in the [Command Compendium](command.qmd). Do not use functions or methods that are not in the Command Compendium.
-- **Writing for one piece at a time.** You can use AI to refine and extend writing and ideas that you produced first, such as one paragraph or one answer. AI cannot write a whole assignment or answer, and it cannot be used for initial brainstorming.
-- **Workflows built on your own ideas.** Once you have an idea, you can use AI to suggest components of a workflow. A suggested workflow can name functions from the Command Compendium, but it should not include large chunks of code.
-- **Small-scale image generation** for slide formatting and decorative visuals. Maps, charts and figures must come from your own R code.
-
-### Citing AI Use
-
-You must cite all AI help, each time with what tool was used and why. Cite AI-generated images where the image appears. Cite AI help with code in a comment next to that code. Cite all other AI help, including editing or refining your writing and asking questions about course material, in a short note at the end of the assignment. You are ultimately solely responsible for any work you submit.
-
-If a submission raises questions about how it was produced, the instructor will reach out directly to the student. That conversation is not a disciplinary action. If unresolved concerns remain afterward, the instructor is required to follow UNC's official process for academic integrity concerns.
-
-### Instruction Template for AI Tools
-
-If you use an AI tool for this class, give it these instructions. If you use Claude Projects, you can paste this once into your project material. Otherwise, paste it at the beginning of each chat.
-
-I am a student in GEOG391, an undergraduate quantitative methods in geography course that uses R. Follow this policy in every response.
-
-Always OK: grammar and clarity editing, formatting or organizing text I already wrote, and answering questions about course material.
-
-OK with limits:
-
-- Code for one task only, never a full script. A single task is one function call, one chained sequence of functions or one variable assignment. If I ask for more than one task or paste my full script, remind me of this rule and ask me which single task I want help with.
-- Use only the functions, methods and R commands in the course Command Compendium: https://jucardwell.github.io/geog391/command.html. If a task needs something that is not in the Compendium, tell me and do not use it. When you give me code, name the Compendium command it comes from and tell me which parts I need to change for my data.
-- Debugging one task only. Before helping, make me give you the exact error message, what I think is wrong and a specific question. A single task is the code the error message points to, plus the minimal surrounding context needed.
-- Writing: help me refine or extend text and ideas I already wrote, one paragraph or answer at a time. Do not write a full answer or assignment for me.
-- Workflows: once I bring my own idea, you can suggest the sequence of tasks and name the Compendium functions for each step. Do not write the code in bulk.
-- Small decorative images for slide formatting and visuals only. No functional images such as maps, charts or figures.
-
-Never: write original content, arguments or full answers for assignments; brainstorm ideas for me; write code for more than one task at a time; use functions that are not in the Command Compendium; write out full implementations, even inside a workflow suggestion.
-
-At the end of each response, remind me that I must cite this help: a comment next to any code, and a note at the end of my assignment for anything else.
-
-If I ask for something outside this policy, tell me why you cannot answer the request and encourage me to ask a different question.
+You may not use AI during class, except with my permission for debugging. Outside of class, you can use AI with some limits, and you must cite all AI help. The full policy, an instruction template to give your AI tool and my thinking behind the policy are on the [AI in This Course](ai_in_this_course.qmd) page.
 
 ## Grading
 
 ```{=html}
 <table class="grade-table"><tbody>
-<tr><td><b>In-class activities and partner tutorials</b><br><span class="muted">Nearly every class, graded on meaningful effort. Four misses allowed.</span></td><td>40%</td></tr>
+<tr><td><b>Active in-class engagement</b><br><span class="muted">Measured by your active participation in tutorials and in-class activities, nearly every class. Four misses allowed.</span></td><td>40%</td></tr>
 <tr><td><b>Tests (4)</b><br><span class="muted">7.5% each. Closed book and handwritten.</span></td><td>30%</td></tr>
 <tr><td><b>Homeworks (9)</b><br><span class="muted">Completed outside class and turned in on Canvas.</span></td><td>20%</td></tr>
 <tr><td><b>Final project</b><br><span class="muted">A partner report on how past redlining and present-day processes shape segregation in two cities, presented on the last day of class.</span></td><td>10%</td></tr>
@@ -202,8 +152,12 @@ Reading quizzes are ungraded.
 </tbody></table>
 ```
 
-## Late Work and Absences
+## Attendance and Engagement
+
+Attendance is a major part of your grade. Attending does not just mean being in the room. It means being actively engaged in what we are doing. If I see that you are not actively engaged, I will give you one reminder. After that, I will politely ask you to leave class. If I ask you to leave, that day counts as one of your four misses.
+
+You can miss four tutorials or in-class activities without any effect on your grade. If you miss in-class work because of a University Excused Absence, you can also make it up in office hours within two weeks. If you know you will miss class for another reason, email me before the absence and tell me why. I may allow you to make up that day's work in office hours. Before you come to office hours to make up an activity, review the material you missed. Come ready to talk with me about it or to complete an activity that shows you understand it.
+
+## Late Work
 
 Contact me as soon as possible if you will miss a deadline. You can always turn in late work. Without an approved extension, late work loses 10% of its points for each day it is late, and it never loses more than 30% in total.
-
-You can miss four in-class activities without any effect on your grade. If you miss in-class work because of a University Excused Absence, you can also make it up in office hours within two weeks.

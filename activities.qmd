@@ -4,6 +4,4 @@ toc: false
 page-layout: full
 ---
 
-Every activity ends with one exit ticket per pair or group. Write all of your names on the exit ticket and hand it in before you leave.
-
 {{< include _generated/activities.md >}}

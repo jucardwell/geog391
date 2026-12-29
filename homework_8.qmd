@@ -1,34 +1,31 @@
 ---
-title: "Homework 8: Uninsured Rates and Medicaid Outreach"
+title: "Homework 8: Mapping Summer Heat Across North Carolina"
+ai: generated
 ---
 
 ## Overview
 
-For this assignment you will create a well-designed knitted .html report that uses geographically weighted regression (GWR), geodemographic clustering and principal component analysis (PCA) to support health insurance outreach in North Carolina.
+For this assignment you will create a well-designed knitted .html report that uses spatial interpolation to estimate summer temperatures across North Carolina and to support heat preparedness funding decisions.
 
 ## Scenario
 
-North Carolina expanded Medicaid in December 2023, but many eligible residents still have not enrolled. You are an analyst at the North Carolina Department of Health and Human Services. The outreach team has a limited budget and wants to know two things before it plans the next enrollment campaign:
+You are an analyst at the North Carolina Office of Recovery and Resiliency (NCORR). The office has funding for cooling centers and heat outreach in five counties. Temperature is known only at a set of locations, so to compare counties fairly you need a continuous temperature surface for the whole state, an honest sense of how accurate that surface is, and a way to combine heat with who is most vulnerable to it.
 
-1. **Do the factors linked to being uninsured differ from place to place?** If poverty or language barriers matter more in some regions than others, a single statewide message will miss people.
-2. **What kinds of places need different outreach strategies?** The team wants a small number of neighborhood types it can design campaigns around, rather than 2,600 individual census tracts.
+The data are average summer temperatures (°F) at 480 locations across North Carolina for two periods: 2000–2010 and 2010–2020.
 
 ## Task
 
-Create a well-organized knitted .html report for the outreach team that integrates analysis, visualization, and interpretation throughout. At a minimum, your report should:
+Create a well-organized knitted .html report for the office that integrates analysis, visualization, and interpretation throughout. At a minimum, your report should:
 
-- Introduce Medicaid expansion in North Carolina and explain why uninsurance is geographically uneven, using at least two external research or policy sources.
-- Map the percent of residents without health insurance (`no_health_insur`) across census tracts and describe the pattern.
-- Fit an OLS regression with `no_health_insur` as the dependent variable and at least three predictors from the ACS data (for example `pct_pov`, `pct_hisp`, `pct_unemp`, `pc_bach`, `pct_no_veh`). Interpret the coefficients.
-- Fit a GWR with the same predictors. Report how the bandwidth was chosen, map the local coefficients for at least two predictors, and map local R². Interpret where each relationship is stronger, weaker, or reverses sign, and compare the GWR results with the OLS results.
-- Build a geodemographic classification with k-means clustering on at least four standardized ACS variables of your choosing. Justify the number of clusters (for example with an elbow plot), map the clusters, and give each cluster a short descriptive name based on its average values.
-- Build a single need index with principal component analysis (PCA) on at least four standardized ACS variables you think relate to being uninsured or hard to reach. Report the percent of variance PC1 captures, use the loadings to explain what PC1 measures (check its sign so that a high score means more need), map the PC1 scores, and compare the index map with your cluster map.
-- Combine the analyses into a recommendation: which clusters and regions should the outreach team prioritize, and what kind of message or channel would fit each? Note at least one limitation of GWR or of your classification.
+- Introduce heat as a public health hazard in North Carolina, using at least two external research or policy sources.
+- Map the 480 locations and describe the spatial pattern in average summer temperature for 2010–2020.
+- Interpolate 2010–2020 summer temperature across the state with inverse distance weighting (IDW). Try at least two power values and explain how the surface changes.
+- Interpolate the same variable with ordinary kriging. Show and interpret the experimental variogram and your fitted model, and map both the kriging predictions and the kriging variance.
+- Compare IDW and kriging with leave-one-out cross-validation (`krige.cv()`), report the RMSE for each, and choose a surface.
+- Summarize your chosen surface by county (average predicted temperature per county, using the county polygons in `acs_county_nc`) and combine it with at least one vulnerability variable from the same data (for example poverty, median age, or households without a vehicle).
+- Recommend five counties for funding and explain how heat and vulnerability shaped your choice. Note at least one limitation of the interpolation, such as places far from any location or the strong mountain-to-coast trend in the data.
 
-Two practical notes:
-
-- Some tracts have missing values. Drop tracts with missing values in the variables you use (`drop_na()`) and say how many you dropped.
-- GWR measures distance, so project the data first: `st_transform(32119)` (NC State Plane, meters).
+Project the points before interpolating: `st_transform(32119)` (NC State Plane, meters).
 
 ## Data
 
@@ -39,10 +36,17 @@ In your .Rmd, add a chunk for loading libraries and reading in data, and paste i
 library(tidyverse)
 library(sf)
 library(tmap)
-library(GWmodel)
+library(gstat)
+library(terra)
 
-#2023 ACS estimates for North Carolina census tracts
-acs_tract_nc <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson")
+#average summer temperature at 480 locations, 2000-2010 and 2010-2020
+summer_temp <- st_read("https://drive.google.com/uc?export=download&id=1byhsYTBnqegfPGsZWtAHH4pZgGbSTr_s")
+
+#North Carolina state outline (for the interpolation grid)
+nc_boundaries <- st_read("https://drive.google.com/uc?export=download&id=1SNy838Q7f7rvL6TFLmIZm-sKyRO7Htjw")
+
+#2023 ACS estimates and boundaries for NC counties
+acs_county_nc <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX")
 ```
 
 Submit your polished knitted .html to the Homework 8 assignment on Canvas.
@@ -51,5 +55,5 @@ Submit your polished knitted .html to the Homework 8 assignment on Canvas.
 
 | Part | Points | Criteria |
 |---|---|---|
-| Analysis and visualizations | 6 | Maps and describes uninsurance with appropriate statistics (0.5); correctly fits and interprets OLS (1); correctly fits GWR, explains bandwidth choice, and maps local coefficients and local R² (1.5); builds and justifies a k-means classification on standardized variables, with a cluster map and cluster profiles (1.5); builds a PCA index, interprets PC1 from its loadings, and maps it (1); clear, well-designed maps and figures (0.5) |
-| Discussion | 4 | Explains Medicaid expansion and uneven uninsurance with external sources (1); interprets how relationships vary across the state and how GWR changes the OLS story (1); gives a clear, evidence-based outreach recommendation tied to clusters, the need index and regions, with a limitation (1); polished, well-organized report for the outreach team (1) |
+| Analysis and visualizations | 6 | Maps and describes the point data (0.5); correctly produces IDW surfaces with at least two powers (1); correctly fits and interprets a variogram and kriging surface, with a variance map (1.5); correctly cross-validates both methods and compares RMSE (1); correctly summarizes the surface by county and joins a vulnerability variable (1); clear, well-designed maps (1) |
+| Discussion | 4 | Explains heat as a health hazard with external sources (1); interprets the surfaces, their differences and their uncertainty (1); gives a clear, evidence-based five-county recommendation that combines heat and vulnerability (1); polished, well-organized report with a stated limitation (1) |

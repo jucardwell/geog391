@@ -38,6 +38,7 @@ library(classInt)
 acs_tract_nc <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_acs_2023.geojson", quiet = TRUE)
 triangle <- acs_tract_nc |> filter(COUNTYFP %in% c("135", "183", "063"))
 meck <- acs_tract_nc |> filter(COUNTYFP == "119")
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX", quiet = TRUE)
 
 #numbers quoted in the text below come from here, so they stay right if the data changes
 fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
@@ -51,6 +52,8 @@ Run each chunk in your own .Rmd. You will reuse this code in Part 2.
 
 ::: {.why}
 We'll use 2019 to 2023 American Community Survey estimates for the `r nrow(triangle)` census tracts in Orange, Durham and Wake counties. [This file](https://docs.google.com/spreadsheets/d/1aI2YqE_Tc69ekA48e5jmbyVMXv5uszl-/edit?usp=sharing&ouid=101338019870957132383&rtpof=true&sd=true) explains each variable name.
+
+These tracts are an example of the vector data you read about in [Introduction to Space](reading-introduction-to-space.qmd#vector-data). Each tract is a polygon with its own row of attributes, which makes this areal data. The Census Bureau collected the data, so for us it is secondary data, and it is aggregated to tracts to protect people's privacy.
 :::
 
 ```{r, eval = FALSE}
@@ -133,9 +136,56 @@ tm_shape(triangle) +
   tm_basemap("Esri.WorldGrayCanvas")
 ```
 
-## Part 2: Partner Practice {#partner-practice}
+### Step 6: Map the Same Variable at Two Scales {ai="generated"}
 
-Both partners map `med_house_val`, the median value of owner-occupied homes, for the `r nrow(meck)` census tracts in Mecklenburg County (Charlotte). Partner A uses equal interval classes and Partner B uses quantile classes. Each task tells you in parentheses which walkthrough step to reuse.
+::: {.why}
+Percent poverty can be mapped by county or by census tract. These maps show the [scale effect](reading-introduction-to-space.qmd#scale-effects) of the [Modifiable Areal Unit Problem (MAUP)](reading-introduction-to-space.qmd#special-issues-modifiable-areal-unit-problem), where the size of the units changes the pattern you see. Both maps need the same class breaks, so that a color means the same thing on each one. Setting `breaks` yourself is manual classification.
+:::
+
+```{r, eval = FALSE}
+#ACS data for NC's 100 counties
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX")
+```
+
+```{r, fig.alt = c("Map of percent of people in poverty for North Carolina's 100 counties in five classes: 0 to 10, 10 to 20, 20 to 30, 30 to 40 and 40 to 100. Most counties are in the 10 to 20 class. Counties from 20 to 30 are mostly in the northeast and southeast, and no county is above 30.", "Map of percent of people in poverty for North Carolina's census tracts with the same five classes. Tracts above 30 percent appear in many parts of the state, including inside cities such as Charlotte, Greensboro, Durham and Chapel Hill, often next to tracts below 10 percent.")}
+#counties
+tm_shape(nc_counties) +
+  tm_polygons(fill = "pct_pov",
+              fill.scale = tm_scale_intervals(breaks = c(0, 10, 20, 30, 40, 100), values = "bu_pu"),
+              fill.legend = tm_legend(title = "People in poverty (%)")) +
+  tm_title("Poverty by county")
+
+#tracts (col_alpha = 0 hides the borders)
+tm_shape(acs_tract_nc) +
+  tm_polygons(fill = "pct_pov", col_alpha = 0,
+              fill.scale = tm_scale_intervals(breaks = c(0, 10, 20, 30, 40, 100), values = "bu_pu"),
+              fill.legend = tm_legend(title = "People in poverty (%)")) +
+  tm_title("Poverty by census tract")
+```
+
+```{r}
+#spread of the county values
+nc_counties |>
+  st_drop_geometry() |>
+  summarize(min = min(pct_pov), max = max(pct_pov), sd = sd(pct_pov))
+
+#spread of the tract values
+acs_tract_nc |>
+  st_drop_geometry() |>
+  summarize(min = min(pct_pov), max = max(pct_pov), sd = sd(pct_pov))
+```
+
+```{r scale-values, include = FALSE}
+orange_cty <- nc_counties$pct_pov[grepl("^Orange County", nc_counties$county_name)]
+orange_tr <- acs_tract_nc$pct_pov[acs_tract_nc$COUNTYFP == "135"]
+stopifnot(length(orange_cty) == 1)
+```
+
+The highest county value is `r fmt(max(nc_counties$pct_pov), 1)`%, but `r sum(acs_tract_nc$pct_pov > 30)` tracts are above 30%. Orange County's poverty rate is `r fmt(orange_cty, 1)`%, while its tracts run from `r fmt(min(orange_tr), 1)`% to `r fmt(max(orange_tr), 1)`%. The county value averages over those differences.
+
+## Part 2: Partner Practice {#partner-practice ai="generated"}
+
+Both partners map `med_house_val`, the median value of owner-occupied homes, for the `r nrow(meck)` census tracts in Mecklenburg County (Charlotte). Partner A uses equal interval classes and Partner B uses quantile classes. Then you will map the percent of adults with a bachelor's degree for the whole state, with Partner A using counties and Partner B using census tracts. Each task tells you in parentheses which walkthrough step to reuse.
 
 ```{r, eval = FALSE}
 #Mecklenburg County tracts (both partners)
@@ -150,8 +200,10 @@ meck <- acs_tract_nc |> filter(COUNTYFP == "119")
 2. Map it with 5 equal interval classes and a palette you choose. *(Step 4)*
 3. Write down the class breaks from the legend. Then count the tracts in each class by using those breaks in `cut()` and `table()`.
 4. Add a title, transparency and a basemap. *(Step 5)*
+5. Map `pct_bach` in `nc_counties` by county, with class breaks at 0, 20, 40, 60, 80 and 100. *(Step 6)*
+6. Find the minimum, maximum and standard deviation of `pct_bach`. *(Step 6)*
 
-When you finish, bring your class breaks and the number of tracts in each class to Part 3.
+When you finish, bring your class breaks, the number of tracts in each class, and your county map and its three statistics to Part 3.
 :::
 
 ::: {.partner .partner-b}
@@ -161,12 +213,14 @@ When you finish, bring your class breaks and the number of tracts in each class 
 2. Map it with 5 quantile classes and a palette you choose. *(Step 4)*
 3. Write down the class breaks from the legend. Then count the tracts in each class by using those breaks in `cut()` and `table()`.
 4. Add a title, transparency and a basemap. *(Step 5)*
+5. Map `pc_bach` in `acs_tract_nc` by census tract, with class breaks at 0, 20, 40, 60, 80 and 100. *(Step 6)*
+6. Find the minimum, maximum and standard deviation of `pc_bach`. *(Step 6)* Some tracts have no estimate, so add `na.rm = TRUE` inside each function.
 
-When you finish, bring your class breaks and the number of tracts in each class to Part 3.
+When you finish, bring your class breaks, the number of tracts in each class, and your census tract map and its three statistics to Part 3.
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Put your two maps side by side and fill in the table.
 2. Find a tract that is in the top class on one map but not on the other, and explain why.
@@ -177,8 +231,16 @@ When you finish, bring your class breaks and the number of tracts in each class 
 | Equal interval (Partner A) | | |
 | Quantile (Partner B) | | |
 
+4. Put your county and tract maps of bachelor's degrees side by side and fill in the second table.
+5. Find a county where the tract map shows a pattern that the county map hides, and describe it.
+
+| Units | Minimum | Maximum | Standard deviation |
+|---|---|---|---|
+| Counties (Partner A) | | | |
+| Census tracts (Partner B) | | | |
+
 ::: {.deliver}
-Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the class breaks and counts from the table, and add two or three sentences saying which map the nonprofit should use and why.
+Each pair turns in one exit ticket before leaving. Write both of your names on it, copy the class breaks and counts from the table, and add two or three sentences saying which map the nonprofit should use and why. Then name the county you chose in question 5 and write one sentence on what its county value hides.
 :::
 
 ## Answer Key {#answer-key .answer-key}
@@ -200,6 +262,21 @@ brk_text <- function(b) paste0("$", fmt(b), collapse = ", ")
 Tracts with no estimate: `r sum(is.na(meck$med_house_val))`. tmap may round the legend breaks a little differently, which is fine.
 
 A good exit ticket says something like this. Home values are strongly right-skewed, with most tracts below about $500,000 and a few far above it. Equal interval classes put `r n_eq[1]` of the `r length(x)` tracts in the lowest class, so most of the county looks the same and only a handful of very expensive tracts stand out. Quantile classes put about `r round(length(x) / 5)` tracts in each class, which shows the differences across the whole county. The cost is that the top class stretches from `r paste0("$", fmt(br_q[5]))` to `r paste0("$", fmt(br_q[6]))`. For showing where homes are least affordable, the quantile map is the better choice, as long as the legend makes the wide top class clear.
+
+```{r key-scale, include = FALSE}
+b_c <- nc_counties$pct_bach
+b_t <- acs_tract_nc$pc_bach
+meck_c <- b_c[grepl("^Mecklenburg County", nc_counties$county_name)]
+meck_t <- na.omit(meck$pc_bach)
+stopifnot(length(meck_c) == 1)
+```
+
+| Units | Minimum | Maximum | Standard deviation |
+|---|---|---|---|
+| Counties (A) | `r fmt(min(b_c), 1)` | `r fmt(max(b_c), 1)` | `r fmt(sd(b_c), 1)` |
+| Census tracts (B) | `r fmt(min(b_t, na.rm = TRUE), 1)` | `r fmt(max(b_t, na.rm = TRUE), 1)` | `r fmt(sd(b_t, na.rm = TRUE), 1)` |
+
+The tract values are more spread out than the county values, which is the scale effect. Many counties work for question 5. In Mecklenburg County, for example, the county value is `r fmt(meck_c, 1)`%, but its tracts run from `r fmt(min(meck_t), 1)`% to `r fmt(max(meck_t), 1)`%. The tract map shows high values in south Charlotte and the northern end of the county, with a band of lower values west, north and east of uptown. The county map shows one color.
 
 ```{r, eval = FALSE}
 #### both partners ####
@@ -239,4 +316,29 @@ tm_shape(meck) +
               fill.legend = tm_legend(title = "Median home value ($)")) +
   tm_title("Median home value, Mecklenburg County (quantile)") +
   tm_basemap("Esri.WorldGrayCanvas")
+
+#### Partner A: bachelor's degrees by county ####
+nc_counties <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX")
+
+tm_shape(nc_counties) +
+  tm_polygons(fill = "pct_bach",
+              fill.scale = tm_scale_intervals(breaks = c(0, 20, 40, 60, 80, 100), values = "brewer.yl_gn"),
+              fill.legend = tm_legend(title = "Bachelor's degree (%)")) +
+  tm_title("Adults with a bachelor's degree by county")
+
+nc_counties |>
+  st_drop_geometry() |>
+  summarize(min = min(pct_bach), max = max(pct_bach), sd = sd(pct_bach))
+
+#### Partner B: bachelor's degrees by census tract ####
+tm_shape(acs_tract_nc) +
+  tm_polygons(fill = "pc_bach", col_alpha = 0,
+              fill.scale = tm_scale_intervals(breaks = c(0, 20, 40, 60, 80, 100), values = "brewer.yl_gn"),
+              fill.legend = tm_legend(title = "Bachelor's degree (%)")) +
+  tm_title("Adults with a bachelor's degree by census tract")
+
+acs_tract_nc |>
+  st_drop_geometry() |>
+  summarize(min = min(pc_bach, na.rm = TRUE), max = max(pc_bach, na.rm = TRUE),
+            sd = sd(pc_bach, na.rm = TRUE))
 ```

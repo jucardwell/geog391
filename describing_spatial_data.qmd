@@ -113,7 +113,7 @@ tm_shape(torn) + tm_dots(fill = "grey70") +
   tm_shape(torn_ellipse) + tm_polygons(fill_alpha = 0.4)
 ```
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners use the `r nrow(nc_hosp)` licensed hospitals in North Carolina, from [NC OneMap](https://www.nconemap.gov/datasets/hospitals). `hgenlic` is the number of general beds and `psylic` is the number of psychiatric beds. The data come in latitude and longitude, so project them to the NC State Plane system (in feet) first. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -147,7 +147,7 @@ When you finish, bring the count from item 1 and the distance between your two c
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Partner A finds the distance in miles between the general-bed center and the psychiatric-bed center with `st_distance()`.
 2. Put your maps side by side and compare the two ellipses. Which kind of care is more spread out across the state?

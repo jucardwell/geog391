@@ -47,6 +47,27 @@ def raw(html_text):
     return "```{=html}\n" + html_text + "\n```\n"
 
 
+def days_label(days):
+    """Dates for an index card: "Wed Jan 6", or "Jan 27, 29 and Feb 1" for several days."""
+    if len(days) < 2:
+        return "".join(days)
+    parts, month = [], None
+    for d in days:
+        _, m, n = d.split(" ")
+        parts.append(n if m == month else f"{m} {n}")
+        month = m
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def card(stop, unit, when, title, href):
+    """One numbered card on an index page (Tutorials, Readings, Homework...)."""
+    ucls, utag = (f" u{unit}", f'<span class="unit-tag">Unit {esc(unit)}</span>') if unit else ("", "")
+    body = f'<span class="sheet-code">{utag}{esc(when)}</span><span class="sheet-title">{esc(title)}</span>'
+    if href:
+        return f'<a class="sheet{ucls}" data-stop="{stop}" href="{href}">{body}</a>'
+    return f'<div class="sheet soon{ucls}" data-stop="{stop}">{body}<span class="muted">Coming soon</span></div>'
+
+
 def main():
     GEN.mkdir(exist_ok=True)
     schedule = read_csv("schedule.csv")
@@ -59,11 +80,16 @@ def main():
         a["label"] = day_label(a["date"])
     act_by_date = {a["date"]: a for a in activities if a["ready"]}
     units = {u["unit_no"]: u for u in read_csv("units.csv")}
-    hw_titles = {h["n"]: h["title"] for h in read_csv("homeworks.csv")}
+    homeworks = read_csv("homeworks.csv")
+    hw_titles = {h["n"]: h["title"] for h in homeworks}
+    hw_units = {h["n"]: h["unit"] for h in homeworks}
 
     # A tutorial counts as ready only once its .qmd exists.
     for t in tutorials:
         t["ready"] = (ROOT / f"{t['file']}.qmd").exists() and t["status"] == "ready"
+        t["dates"] = [s["date"] for s in schedule if s["tutorial"] == t["file"]]
+        t["label"] = days_label([day_label(d) for d in t["dates"]])
+    tutorials.sort(key=lambda t: t["dates"][0] if t["dates"] else "9999")
     for r in readings.values():
         r["ready"] = (ROOT / f"reading-{r['slug']}.qmd").exists() and r["status"] == "ready"
 
@@ -74,10 +100,20 @@ def main():
         if m and p.suffix.lower() in (".pdf", ".pptx"):
             if m.group(1) not in slides or p.suffix.lower() == ".pdf":
                 slides[m.group(1)] = f"slides/{p.name}"
+    # Live decks: course/slides.csv (date,url) points a day at Julia's Google Drive copy,
+    # so her Drive edits show up for students right away. It wins over a file in slides/.
+    live = ROOT / "course" / "slides.csv"
+    if live.exists():
+        with open(live, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row.get("date") and row.get("url"):
+                    slides[row["date"].strip()] = row["url"].strip()
 
     # Schedule section labels -> the reading's real headings (label shown, first heading linked).
     SECTIONS = {
-        ("introduction-to-space", "Spatial is Special"): "Spatial is Special",
+        ("quantitative-revolution", "part 1 (the revolution)"): "Overview through The Quantitative Revolution",
+        ("quantitative-revolution", "part 2 (critiques)"): "Critiques of the Quantitative Revolution and Legacy",
+        ("introduction-to-space", "Overview and Spatial is Special"): "Overview and Spatial is Special",
         ("introduction-to-space", "data sources, categories, vector and raster"): "What Is Spatial Data? through Data Quality",
         ("describing-spatial-data", "part 1 (mapping)"): "Mapping Areal Data",
         ("describing-spatial-data", "part 2 (centrography)"): "Spatial Descriptive Statistics",
@@ -96,7 +132,7 @@ def main():
         ("spatial-modeling", "SLM, SEM"): "Spatial Models and Interpreting and Comparing Models",
         ("beyond-one-model", "part 1 (GWR)"): "Geographically Weighted Regression (GWR)",
         ("beyond-one-model", "part 2 (clustering and PCA)"): "Geodemographic Clustering through Combining Variables: Principal Component Analysis",
-        ("continuous-surfaces", "intro and IDW"): "Overview through Inverse Distance Weighting (IDW)",
+        ("continuous-surfaces", "intro and IDW"): "Overview through Deterministic Method: Inverse Distance Weighting (IDW)",
         ("continuous-surfaces", "kriging and covariates"): "Moving from Deterministic to Probabilistic through Covariates",
     }
 
@@ -105,9 +141,35 @@ def main():
         h = re.sub(r"[^\w\s-]", "", heading.lower()).strip()
         return re.sub(r"\s+", "-", h)
 
+    def section_numbers(slug):
+        """Heading text -> section number ("3", "3.2", "3.2.1"), as Quarto numbers the reading page."""
+        nums, count = {}, [0, 0, 0]
+        path = ROOT / f"reading-{slug}.qmd"
+        if not path.exists():
+            return nums
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^(#{2,4}) (.+?)\s*(\{[^}]*\})?\s*$", line)
+            if not m or (m.group(3) and "unnumbered" in m.group(3)):
+                continue
+            level = len(m.group(1)) - 2
+            count[level] += 1
+            for k in range(level + 1, 3):
+                count[k] = 0
+            nums[m.group(2).replace("\\*", "*")] = ".".join(str(c) for c in count[:level + 1])
+        return nums
+
     def section_link(slug, section):
         label = SECTIONS.get((slug, section), section)
-        first = re.split(r" through | and (?=The |Probability |Interpreting )", label)[0]
+        parts = re.split(r" (through|and) (?=[A-Z])", label, maxsplit=1)
+        first = parts[0]
+        nums = section_numbers(slug)
+        if len(parts) == 3 and parts[0] in nums and parts[2] in nums:
+            a, b = nums[parts[0]], nums[parts[2]]
+            label = f"Sections {a}\u2013{b}" if parts[1] == "through" else f"Sections {a} and {b}"
+        elif label in nums:
+            label = f"Section {nums[label]}"
+        else:
+            print(f"build_course: no section number for {slug}: {label}")
         return label, "#" + anchor(first)
 
     def reading_items(field):
@@ -183,7 +245,6 @@ def main():
     def due_html(due):
         return "<br>".join(due_one(d.strip()) for d in (due or "").split(";")) if due else ""
 
-    quiz_slugs = {p.stem for p in (ROOT / "quizzes").glob("*.json")}
 
     def readings_html(items):
         parts = []
@@ -191,8 +252,6 @@ def main():
             if it["href"]:
                 title = esc(it["title"]) + (f', {esc(it["section"])}' if it.get("section") else "")
                 parts.append(f'<a href="{esc(it["href"])}">{title}</a>')
-                if it.get("slug") and it["slug"] in quiz_slugs:
-                    parts.append(f'<a href="{esc(it["page"])}#reading-quiz">Reading quiz</a>')
             elif it.get("soon"):
                 parts.append(f'{esc(it["title"])} <span class="muted">(coming soon)</span>')
             else:
@@ -207,27 +266,29 @@ def main():
     for r in rows:
         if r["unit"] and r["unit"] != cur_unit and r["kind"] != "final":
             cur_unit = r["unit"]
-            out.append(f'<tr class="unit"><td colspan="6"><span class="unit-no">Unit {esc(cur_unit)}</span> '
+            out.append(f'<tr class="unit u{esc(cur_unit)}"><td colspan="6"><span class="unit-no">Unit {esc(cur_unit)}</span> '
                        f'{esc(units[cur_unit]["name"])}</td></tr>')
         k = r["kind"]
-        cls = f"k-{k}"
+        cls = f"k-{k} u{cur_unit}" if cur_unit else f"k-{k}"
+        if "no class meeting" in r["note"]:
+            cls += " k-off"  # a day students work on their own is hatched like a day off
         if k == "off":
             out.append(f'<tr class="{cls}"><td>{esc(r["label"])}</td><td></td>'
                        f'<td colspan="3"><em>{esc(r["topic"])}</em></td><td>{due_html(r["due"])}</td></tr>')
             continue
-        topic = f'<b>{esc(r["topic"])}</b>'
-        extra = []
+        # The topic itself links to the day's slides (Julia: no separate "Slides" link).
         if r["slides"]:
-            extra.append(f'<a class="slides-link" data-date="{r["date"]}" href="{esc(r["slides"])}">Slides</a>')
+            topic = f'<b><a class="slides-link" data-date="{r["date"]}" href="{esc(r["slides"])}">{esc(r["topic"])}</a></b>'
+        else:
+            topic = f'<b>{esc(r["topic"])}</b>'
+        extra = []
         if k == "case":
             extra.append(f'<a href="tests.html#test-{case_of_date[r["date"]]}">Study guide</a>')
         if extra:
             topic += '<span class="row-links">' + "".join(extra) + '</span>'
-        inclass = esc(r["in_class"])
-        if r["tutorial"] and r["tutorial"]["href"]:
-            inclass += f'<span class="row-links"><a href="{r["tutorial"]["href"]}">Tutorial</a></span>'
-        if r["activity"]:
-            inclass += f'<span class="row-links"><a href="{r["activity"]["href"]}">Activity</a></span>'
+        # The In Class text itself links to the day's tutorial or activity page.
+        href = (r["tutorial"] or {}).get("href") or (r["activity"] or {}).get("href")
+        inclass = f'<a href="{href}">{esc(r["in_class"])}</a>' if href and r["in_class"] else esc(r["in_class"])
         if r["note"]:
             inclass += f' <span class="muted">({esc(r["note"])})</span>'
         concept = esc(r["concept"]) if k != "final" else "Final"
@@ -240,66 +301,66 @@ def main():
     (GEN / "schedule.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- Tutorials index --------------------------------------------------
+    # Unit of each tutorial and activity = unit of the first class day that uses it.
+    unit_of = {}
+    for r in rows:
+        for key in ("tutorial", "activity"):
+            if r[key] and r["unit"]:
+                unit_of.setdefault(r[key]["file"], r["unit"])
+
     out = ['<div class="sheet-index">']
-    for t in tutorials:
-        code = re.sub(r"Concept (\d+)", lambda m: m.group(1).zfill(2), t["concept"])
-        code = {"R toolkit": "R", "New": "New"}.get(code, code)
-        body = (f'<span class="sheet-code">{esc(code)}</span>'
-                f'<span class="sheet-title">{esc(t["title"])}</span>')
-        if t["ready"]:
-            out.append(f'<a class="sheet" href="{t["file"]}.html">{body}</a>')
-        else:
-            out.append(f'<div class="sheet soon">{body}<span class="muted">Coming soon</span></div>')
+    for stop, t in enumerate(tutorials, 1):
+        out.append(card(stop, unit_of.get(t["file"]), t["label"], t["title"],
+                        f'{t["file"]}.html' if t["ready"] else ""))
     out.append("</div>")
     (GEN / "tutorials.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- In-class activities index -----------------------------------------
     out = ['<div class="sheet-index">']
-    for a in activities:
-        if a["ready"]:
-            out.append(f'<a class="sheet" href="{a["file"]}.html"><span class="sheet-code">{esc(a["label"])}</span>'
-                       f'<span class="sheet-title">{esc(a["title"])}</span></a>')
+    # listed = no keeps a page off this index; the Schedule still links to it.
+    for stop, a in enumerate([a for a in activities if a["ready"] and a["listed"] != "no"], 1):
+        out.append(card(stop, unit_of.get(a["file"]), a["label"], a["title"], f'{a["file"]}.html'))
     out.append("</div>")
     (GEN / "activities.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
-    # ---- Readings list ----------------------------------------------------
+    # ---- Readings index ---------------------------------------------------
     used = {}
     for r in rows:
         for it in r["readings"]:
             if it.get("slug"):
-                used.setdefault(it["slug"], []).append(r["label"])
-    out = ['<table class="plain-list"><tbody>']
-    for i, r in enumerate(readings.values(), 1):
-        title = (f'<a href="reading-{r["slug"]}.html">{esc(r["title"])}</a>' if r["ready"]
-                 else f'{esc(r["title"])} <span class="muted">(coming soon)</span>')
-        when = ", ".join(used.get(r["slug"], []))
-        out.append(f'<tr><td class="num">{i}</td><td>{title}</td><td class="muted">{esc(when)}</td></tr>')
-    out.append("</tbody></table>")
+                used.setdefault(it["slug"], []).append(r)
+    out = ['<div class="sheet-index">']
+    for stop, r in enumerate(readings.values(), 1):
+        days = used.get(r["slug"], [])
+        out.append(card(stop, days[0]["unit"] if days else "", days_label([d["label"] for d in days]), r["title"],
+                        f'reading-{r["slug"]}.html' if r["ready"] else ""))
+    out.append("</div>")
     (GEN / "readings.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
-    # ---- Labs list --------------------------------------------------------
-    out = ['<table class="plain-list"><tbody>']
+    # ---- Homework index ---------------------------------------------------
+    # The unit comes from homeworks.csv, because some homework is due after its unit ends.
+    out = ['<div class="sheet-index">']
     for l in labs.values():
-        ws = ""
-        title = f'<a href="{l["href"]}">{esc(l["title"])}</a>' if l["href"] else esc(l["title"])
-        out.append(f'<tr><td class="num">{l["n"]}</td><td>{title}</td><td class="muted">{esc(ws)}</td>'
-                   f'<td>{("due " + esc(l["due"])).replace("due Exam slot", "due in the exam slot") if l["due"] else ""}</td></tr>')
-    out.append("</tbody></table>")
+        out.append(card(l["n"], hw_units.get(l["n"]), f'Due {l["due"]}' if l["due"] else "", l["title"], l["href"]))
+    project = next((r for r in rows if "Final project" in (r["due"] or "")), None)
+    if project:
+        out.append(card(len(labs) + 1, project["unit"], f'Due {project["label"]}',
+                        "Final Project: Segregation in Two Formerly Redlined Cities", "final_project.html"))
+    out.append("</div>")
     (GEN / "homework.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
     # ---- Case study legend boxes -----------------------------------------
     for c in cases:
         box = (f'<div class="legend-box"><div class="legend-title">Test {c["n"]}</div>'
                f'<span>Prep day, {esc(c["prep"])}</span>'
-               f'<span>Test, {esc(c["label"])}</span>'
-               f'<span class="muted">In class, closed book.</span></div>'
+               f'<span>Test, {esc(c["label"])}</span></div>'
                f'<p>Covers {esc(c["covers"])}.</p>')
         (GEN / f"case_{c['n']}.md").write_text(raw(box), encoding="utf-8")
 
     # ---- This week section shell (filled in by site.js) -------------------
     svg = (ROOT / "assets" / "contours.svg").read_text(encoding="utf-8")
-    week = (f'<section id="this-week" class="this-week">{svg}'
-            '<div class="week-head"><h1>This Week</h1><span class="week-label"></span>'
+    week = ('<section id="this-week" class="this-week">'
+            '<div class="week-head"><h2>This Week</h2>'
             '</div><div class="week-days">'
             '</div></section>')
     (GEN / "week.md").write_text(raw(week), encoding="utf-8")

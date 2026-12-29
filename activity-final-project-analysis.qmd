@@ -1,5 +1,6 @@
 ---
 title: "Final Project Work Day: Analysis"
+ai: generated
 ---
 
 With your partner, run the OLS model for each city with standardized predictors, test the residuals with Moran's I, and fit a spatial error model where you need one. I check in with each pair during class.

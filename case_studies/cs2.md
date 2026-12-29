@@ -96,3 +96,22 @@
 7. Suppose the ANN for those cell towers is 1.31 times the value expected under CSR (p = 0.002). Describe the second-order structure and propose a process.
 8. An L-function compared against CSR is above the envelope from 0 to 10 km. Compared against an inhomogeneous Poisson process from a kernel density surface, it is inside the envelope everywhere. Explain what the two results together tell you about first-order and second-order structure.
 9. A gravity model of migration into Wake County gives a coefficient of −0.9 on log(dist_km). Interpret β, say what doubling the distance does to the number of migrants, and explain why β for migration is usually smaller than β for commuting.
+
+### Answer Key {#practice-answers-2 ai="generated"}
+
+Try the practice questions first, then check your answers.
+
+<details class="practice-key">
+<summary>Show the answers</summary>
+
+1. H0: the mean percent decrease is the same in rural and urban counties. HA: rural counties have a smaller mean decrease than urban counties. A two-sample t-test (Welch) fits. One assumption to check is that each group is roughly normal or large enough, and that the counties are independent.
+2. Values near the bounds can make the distribution skewed and keep it from being normal, which matters for a t-test with small groups. Neighboring counties have similar values, so they are not independent observations. The test treats them as more pieces of information than there really are, so the standard error is too small and the p-value is too small.
+3. Rural counties had a mean change of -24.1% and urban counties -27.8%, so the rural decrease was about 3.7 points smaller. The p-value of 0.07 is above 0.05, so we fail to reject the null hypothesis, and the confidence interval (-0.31 to 7.62) includes 0. A Type II error would mean rural counties really did have smaller decreases but the test missed it, which is possible with a p-value this close to 0.05.
+4. No. With 2 million commutes, even a tiny difference is statistically significant. A difference of 0.3 percentage points in on-time arrival is too small to matter for anyone deciding how to commute.
+5. The towers are not spread evenly: there are more than expected along the interstate and fewer than expected in the state forest. This is first-order structure, where intensity changes across the county. A likely process is that companies place towers where traffic and people are and cannot build in protected land.
+6. With 200 m the map would show many small, sharp peaks around individual shops and clusters on a single street. With 5 km it would be one smooth hill over downtown and hide differences between neighborhoods. A bandwidth near the size of a neighborhood (closer to 200 m to 1 km) is better for comparing neighborhoods.
+7. Towers are farther apart than expected under CSR, so they are dispersed (regularly spaced), and the p-value says this is very unlikely to be chance. Companies space towers apart so each covers its own area and they do not overlap.
+8. Against CSR the points look clustered at all distances up to 10 km. Once the changing intensity is accounted for, the clustering disappears. So the clustering is first-order (some areas simply have more points), and there is no extra second-order attraction between points.
+9. β = 0.9 means that a 1% increase in distance is associated with about 0.9% fewer migrants. Doubling the distance multiplies the flow by 2^-0.9 ≈ 0.54, about 46% fewer migrants. Migration β is usually smaller than commuting β because people move once and often far for a job or family, while a commute is repeated every day, so distance costs more.
+
+</details>

@@ -46,14 +46,6 @@
   var caseNo = {};
   C.cases.forEach(function (c) { caseNo[c.date] = c.n; });
 
-  // Slides are linked once their class day has arrived.
-  document.querySelectorAll('a.slides-link[data-date]').forEach(function (a) {
-    if (a.getAttribute('data-date') > todayIso) {
-      var box = a.parentNode;
-      a.remove();
-      if (box && box.classList.contains('row-links') && !box.children.length) box.remove();
-    }
-  });
   document.querySelectorAll('table.schedule tr[data-date="' + todayIso + '"]').forEach(function (tr) { tr.classList.add('today'); });
 
 
@@ -74,7 +66,6 @@
         var t = esc(it.title) + (it.section ? ', ' + esc(it.section) : '');
         var body = it.href ? '<a href="' + esc(it.href) + '">' + t + '</a>'
           : !it.slug ? t : '<a href="readings.html">' + t + '</a>' + (it.soon ? ' <span class="muted">(coming soon)</span>' : '');
-        if (it.slug && it.href && C.quizzes[it.slug]) body += '<a href="' + esc(it.page || it.href) + '#reading-quiz">Reading quiz</a>';
         read.push(item(when, body));
       });
     }
@@ -125,7 +116,7 @@
     if (cs.length) groups.push(['Tests', cs]);
 
     var sl = [];
-    wrows.forEach(function (r) { if (r.slides && r.date <= todayIso) sl.push(item(r.label, '<a href="' + esc(r.slides) + '">' + esc(r.topic) + '</a>')); });
+    wrows.forEach(function (r) { if (r.slides) sl.push(item(r.label, '<a href="' + esc(r.slides) + '">' + esc(r.topic) + '</a>')); });
     if (sl.length) groups.push(['Slides', sl]);
 
     var box = el('div', { 'class': 'week-list' });
@@ -149,7 +140,7 @@
     var head = wk.querySelector('.week-label');
     if (d > last) {
       var fin = rows.filter(function (r) { return r.kind === 'final'; })[0];
-      head.textContent = 'After the last class';
+      if (head) head.textContent = 'After the last class';
       days.style.gridTemplateColumns = '1fr';
       days.appendChild(el('div', { 'class': 'day' },
         '<span class="day-date">Exam period</span><span class="day-topic">' + esc(fin ? fin.topic : 'Final project') + '</span>' +
@@ -173,23 +164,79 @@
             (why ? '<span class="day-sub">' + esc(why) + '</span>' : '');
         } else {
           if (r.kind === 'case') { cls += ' case';  }
+          if (/no class meeting/.test(r.note || '')) cls += ' off';
+          if (r.unit) cls += ' u' + r.unit;
           html = '<span class="day-date">' + dateTxt + '</span><span class="day-topic">' + esc(r.topic) + '</span>';
-          if (r.in_class) html += '<span class="day-sub">' + esc(r.in_class) + '</span>';
+          if (r.in_class) {
+            var ihref = (r.tutorial && r.tutorial.href) || (r.activity && r.activity.href);
+            html += '<span class="day-sub">' + (ihref ? '<a href="' + ihref + '">' + esc(r.in_class) + '</a>' : esc(r.in_class)) + '</span>';
+          }
           weekRows.push(r);
         }
         if (r && r.due) {
           var m = /^HW (\d+)/.exec(r.due), hw = m && (C.homeworks || []).filter(function (h) { return h.n === m[1]; })[0];
           html += '<span class="day-due">Due: ' + (hw && hw.href ? '<a href="' + hw.href + '">' + esc(r.due) + '</a>' : esc(r.due)) + '</span>';
         }
-        days.appendChild(el('div', { 'class': cls }, html));
+        var stop = cls.indexOf('case') >= 0 ? '' : DAY[day.getDay()].charAt(0);
+        days.appendChild(el('div', { 'class': cls }, '<span class="stop" aria-hidden="true">' + stop + '</span>' + html));
       });
       var wkNo = anyRow ? anyRow.week : (rowFor(iso(monday)) || {}).week;
       var range = MON[monday.getMonth()] + ' ' + monday.getDate() + '–' +
         (fri.getMonth() !== monday.getMonth() ? MON[fri.getMonth()] + ' ' : '') + fri.getDate();
-      head.textContent = range;
+      if (head) head.textContent = range;
+      if (anyRow && anyRow.unit) days.classList.add('u' + anyRow.unit);
       wk.appendChild(weekList(weekRows, iso(monday), iso(fri)));
     }
   }
+
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Trail down the Full Schedule ----------------------------------------
+  var sched = document.querySelector('table.schedule');
+  if (sched) {
+    var hereRow = null;
+    sched.querySelectorAll('tbody tr[data-date]').forEach(function (tr) {
+      if (!hereRow && tr.getAttribute('data-date') >= todayIso && !tr.classList.contains('k-off')) hereRow = tr;
+    });
+    if (hereRow) {
+      hereRow.classList.add('next');
+      hereRow.cells[0].insertAdjacentHTML('beforeend', '<span class="here">You are here</span>');
+      var schedBox = sched.closest('.schedule-scroll');
+      if (schedBox) {
+        var pin = el('span', { 'class': 'trail-pin', 'aria-hidden': 'true' });
+        schedBox.appendChild(pin);
+        var pinTo = function () {
+          var hb = schedBox.getBoundingClientRect(), rb = hereRow.getBoundingClientRect();
+          return (rb.top - hb.top + 8) + 'px';
+        };
+        var firstRow = sched.querySelector('tbody tr');
+        pin.style.top = (firstRow.getBoundingClientRect().top - schedBox.getBoundingClientRect().top + 8) + 'px';
+        var walkPin = function () { pin.style.top = pinTo(); };
+        // Start walking once the schedule scrolls into view.
+        if (still || !('IntersectionObserver' in window)) walkPin();
+        else {
+          var pinIO = new IntersectionObserver(function (ents) {
+            if (ents[0].isIntersecting) { pinIO.disconnect(); setTimeout(walkPin, 200); }
+          }, { threshold: 0.05 });
+          pinIO.observe(sched);
+        }
+        window.addEventListener('resize', function () { pin.style.transition = 'none'; walkPin(); });
+      }
+    }
+  }
+
+  // ---- Trail cards: no dashed link off the end of a row ---------------------
+  var markRowEnds = function () {
+    document.querySelectorAll('.sheet-index').forEach(function (ix) {
+      var cards = ix.querySelectorAll('.sheet');
+      cards.forEach(function (c, i) {
+        var nx = cards[i + 1];
+        c.classList.toggle('row-end', !nx || nx.offsetTop !== c.offsetTop);
+      });
+    });
+  };
+  markRowEnds();
+  window.addEventListener('resize', markRowEnds);
 
   // ---- Table of contents: drop a lone top entry (the page's own title) ----
   var tocList = document.querySelector('#TOC > ul');
@@ -215,6 +262,15 @@
       if (col) svgEl.style.stroke = col;
       tb.classList.add('has-contours');
       tb.insertBefore(svgEl, tb.firstChild);
+      // A stretch of dashed trail across the band, with a stop on it.
+      var bw = tb.clientWidth || 1000, bh = tb.clientHeight || 120, ns = 'http://www.w3.org/2000/svg';
+      var tr = document.createElementNS(ns, 'svg');
+      tr.setAttribute('class', 'trail'); tr.setAttribute('aria-hidden', 'true');
+      tr.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh); tr.setAttribute('preserveAspectRatio', 'none');
+      tr.innerHTML = '<path d="M0 ' + bh * 0.85 + ' C ' + bw * 0.25 + ' ' + bh * 0.35 + ', ' + bw * 0.45 + ' ' + bh + ', ' + bw * 0.7 + ' ' + bh * 0.45 +
+        ' S ' + bw * 0.92 + ' ' + bh * 0.25 + ', ' + bw + ' ' + bh * 0.4 + '" fill="none" stroke="#C8352B" stroke-width="3" stroke-dasharray="9 6"/>' +
+        '<circle cx="' + bw * 0.7 + '" cy="' + bh * 0.45 + '" r="9" fill="#C8352B" stroke="#FFFFFF" stroke-width="3"/>';
+      tb.insertBefore(tr, svgEl.nextSibling);
     }
   }
 
@@ -230,7 +286,7 @@
   }
   function classDays(test) {
     return rows.filter(test).map(function (r) {
-      return '<a href="schedule.html">' + esc(r.label) + ', ' + esc(r.topic) + '</a>';
+      return '<a href="index.html#full-schedule">' + esc(r.label) + ', ' + esc(r.topic) + '</a>';
     }).join('');
   }
 
@@ -267,7 +323,9 @@
     }
     var amain = document.querySelector('main');
     if (amain) {
-      var aprev = activities[aIdx - 1], anext = activities[aIdx + 1];
+      // Pages left off the index (listed = no) only page among themselves.
+      var peers = activities.filter(function (a) { return a.listed === act.listed; });
+      var pIdx = peers.indexOf(act), aprev = peers[pIdx - 1], anext = peers[pIdx + 1];
       var apager = el('div', { 'class': 'sheet-pager' });
       apager.innerHTML = (aprev ? '<a href="' + aprev.file + '.html"><small>← Previous</small><b>' + esc(aprev.title) + '</b></a>' : '<span></span>') +
         (anext ? '<a href="' + anext.file + '.html"><small>Next →</small><b>' + esc(anext.title) + '</b></a>' : '');

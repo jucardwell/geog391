@@ -477,6 +477,10 @@ fill.scale = tm_scale_intervals(values = "-brewer.rd_yl_bu", style = "quantile",
 #center a diverging palette on zero (for example for residuals)
 fill.scale = tm_scale_intervals(values = "brewer.rd_bu", style = "pretty", midpoint = 0)
 
+#set the class breaks yourself (use the same breaks on two maps you want to compare)
+tm_shape(DATABASE_OBJECT) + tm_polygons(fill = "VARIABLE_OF_INTEREST",
+                fill.scale = tm_scale_intervals(values = "brewer.COLOR_PALETTE", breaks = c(BREAK1, BREAK2, BREAK3)))
+
 #hide polygon borders (useful for small polygons like tracts)
 tm_shape(DATABASE_OBJECT) + tm_polygons(fill = "VARIABLE_OF_INTEREST", col_alpha = 0)
 
@@ -746,8 +750,18 @@ gravity <- lm(log(FLOW) ~ log(ORIGIN_POP) + log(DEST_POP) + log(dist_km), data =
 round(coef(gravity), 3)
 summary(gravity)$r.squared
 
+#beta from the power function (the minus sign makes beta positive)
+beta <- -coef(gravity)[["log(dist_km)"]]
+
+#what doubling the distance does to the flow (0.5 means half as many)
+2^(-beta)
+
 #exponential function: the coefficient on dist_km is -beta per km
 gravity_exp <- lm(log(FLOW) ~ log(ORIGIN_POP) + log(DEST_POP) + dist_km, data = FLOWS)
+beta_exp <- -coef(gravity_exp)[["dist_km"]]
+
+#what 100 more km does to the flow
+exp(-beta_exp * 100)
 ```
 
 ### Desire Lines (Flow Map)

@@ -119,7 +119,7 @@ sd(sample_means)
 pop_sd / sqrt(75)
 ```
 
-## Part 2: Partner Practice {#partner-practice}
+## Part 2: Partner Practice {#partner-practice ai="generated"}
 
 Both partners treat the path lengths of all `r fmt(nrow(torn), 0)` U.S. tornadoes from 1954 to 2022 as the population. The `len` column is the path length in miles. Partner A takes small samples of 5 tornadoes, and Partner B takes larger samples of 50. Each task tells you in parentheses which walkthrough step to reuse.
 
@@ -153,7 +153,7 @@ When you finish, bring your mean of the sample means, both standard errors and y
 :::
 ::::
 
-## Part 3: Together {#together}
+## Part 3: Together {#together ai="generated"}
 
 1. Fill in the table.
 2. Put your two histograms side by side. Which one looks normal, and why doesn't the other one?
