@@ -194,9 +194,6 @@
   // ---- Trail down the Full Schedule ----------------------------------------
   var sched = document.querySelector('table.schedule');
   if (sched) {
-    var fsHead = document.querySelector('#full-schedule > h2');
-    if (fsHead) fsHead.insertAdjacentElement('afterend', el('div', { 'class': 'trail-key' },
-      '<span><i></i>Class day</span><span><i class="test"></i>Test</span><span><i class="off"></i>No class</span>'));
     var hereRow = null;
     sched.querySelectorAll('tbody tr[data-date]').forEach(function (tr) {
       if (!hereRow && tr.getAttribute('data-date') >= todayIso && !tr.classList.contains('k-off')) hereRow = tr;
