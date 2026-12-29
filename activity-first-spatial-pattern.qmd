@@ -5,7 +5,7 @@ title: "Geographer's First Spatial Pattern"
 With a partner, answer these questions for each of the three maps below.
 
 1. Describe the spatial pattern. Where are the high and low values? Are similar values clustered together or spread apart?
-2. Name two spatial processes that could produce the pattern, such as economic, social, environmental or diffusion processes.
+2. Name two spatial processes that could produce the pattern, using the general processes from the reading (diffusion, environmental constraints, social and economic processes, institutions and governance, or unmeasured spatially structured variables), and explain how each one would produce it.
 
 The maps:
 
