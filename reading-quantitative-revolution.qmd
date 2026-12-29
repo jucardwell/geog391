@@ -26,6 +26,8 @@ Cartography, which is the making and study of maps, is closely tied to geography
 
 By the 1930s and 1940s, American geography had largely embraced **regional geography** (sometimes called *chorology*). In this approach, geographers described the unique character of individual regions and explained how the pieces of a region fit together. A geographer might spend a career studying a single region, documenting its landforms, climate, agriculture, settlement, and culture, and explaining how these combine to make that place what it is.
 
+One example of regional geography is Carl Sauer's *Geography of the Pennyroyal* (1927), which is a study of one region in Kentucky. Sauer and his assistants described the physical geography of the Pennyroyal, which is a limestone region with many sinkholes, and connected it to how people lived and worked there. For example, they documented which parts of the region specialized in tobacco and which parts sold strawberries and livestock. The result was a detailed description of how the land, the economy, and the people of the Pennyroyal fit together. The study was about the Pennyroyal itself, which means that it was not trying to find patterns that would also apply to other regions.
+
 One of the most influential books on this view was Richard Hartshorne's *The Nature of Geography* (1939), which argued that geography's role was to study areal differentiation (how and why places differ from one another). In this framework every region was considered unique, which means that finding general laws about space was not a goal.
 
 Regional geography produced a lot of rich, detailed description. However, critics argued that it did not produce knowledge that could be generalized to other places or tested with data.
