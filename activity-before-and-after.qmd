@@ -5,15 +5,35 @@ ai: generated
 
 Read Sections 1 to 3 of [The Quantitative Revolution](reading-quantitative-revolution.qmd) before class.
 
-With a partner, pick one of these North Carolina regions:
+You and a partner will be assigned one of the three North Carolina regions below. Use the starting points for your region.
 
-- The Outer Banks
-- The Triangle
-- The mountains around Asheville
+1. Write three or four sentences describing your region the way a regional geographer in the 1930s would. Explain how the landscape, the economy, where people live, and the culture fit together to make the region unique.
+2. Now study the same region as a geographer of the Quantitative Revolution. Write one general rule that you would expect to hold in other regions too, and list what you would measure to test it.
 
-1. Write a paragraph describing your region the way a regional geographer in the 1930s would. Include the physical landscape, the economy, where people live, and the culture, and explain how these fit together to make the region unique.
-2. Trade paragraphs with a pair who picked a different region. What did you learn about their region? Does anything in their paragraph help you explain yours?
-3. With that pair, study both regions as geographers of the Quantitative Revolution. Write one general rule that you would expect to hold in both regions, one hypothesis you could test, and what you would measure.
-4. What does the second approach let you do that the first one does not? What does it leave out?
+**Exit ticket:** in one sentence, what the Quantitative Revolution was trying to change about geography.
 
-**Exit ticket:** in two or three sentences, what the Quantitative Revolution was and what it was trying to change about geography, and one question you still have about it.
+## Starting Points
+
+### The Outer Banks
+
+- The Outer Banks are a chain of barrier islands more than 175 miles long, separated from the mainland by shallow sounds. The beaches and inlets are always shifting.
+- In the 1800s, people lived by fishing, salvaging shipwrecks, guiding ships through the inlets, and hunting waterfowl. Commercial fishing grew after the Civil War, and tourism grew once cars and paved roads arrived in the 1920s and 1930s.
+- About 45,000 people lived there year-round in 2004, and about 7 million people visit each year.
+- The islands were isolated for a long time, and Ocracoke still has its own dialect, called the brogue.
+- Read more: [Outer Banks](https://www.ncpedia.org/outer-banks)
+
+### The Triangle
+
+- The Triangle is in the gently rolling Piedmont, near the edge of the flat Coastal Plain. The streams are narrow and rocky.
+- Tobacco drove Durham's economy for almost a century. Research Triangle Park was created in 1959 to move the state away from tobacco, textiles, and furniture.
+- Raleigh was planned as the state capital in 1792, and Durham grew up around a railroad station. Durham went from about 229,000 people in 2010 to about 296,000 in 2023.
+- The region has three large research universities. Durham also became a center of Black-owned business around 1900.
+- Read more: [Durham](https://www.ncpedia.org/geography/durham-city), [Raleigh](https://www.ncpedia.org/raleigh), and [Research Triangle Park](https://www.ncpedia.org/research-triangle-park)
+
+### The Mountains Around Asheville
+
+- Asheville is in the Blue Ridge Mountains, where the French Broad and Swannanoa Rivers meet. Mount Mitchell, the highest point in the state (6,684 feet), is nearby.
+- In the 1800s, farmers drove hogs and turkeys to market on the Buncombe Turnpike. The railroad arrived in 1880, and people came for their health and for vacations. Tourism is still one of the main industries.
+- This is Cherokee land. White settlers began farming the fertile river bottoms in the 1780s, and the federal government forced most Cherokee people out in 1838. Asheville had about 95,000 people in 2023.
+- The area is known for its crafts and arts, including the Southern Highland Craft Guild.
+- Read more: [Asheville](https://www.ncpedia.org/geography/asheville) and [Settlement of the Mountains](https://www.ncpedia.org/history/1776-1860/mountain-settlement)
