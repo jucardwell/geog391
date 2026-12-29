@@ -93,6 +93,7 @@ Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries he
 - [Example report (.html)](assets/example_report.html), a short finished report on the age of homes in North Carolina
 - [Code for the example report (.Rmd)](assets/example_report.Rmd)
 - [Report template (.Rmd)](assets/report_template.Rmd), with the header, colors, setup chunk and sections already in place
+- [Theme template (.Rmd)](assets/report_template_themes.Rmd), the same report for trying the themes that come with R Markdown
 
 Start your homework from the template. The example shows how much to write around each figure, and your own report may need more sections.
 
@@ -119,11 +120,65 @@ With `code_folding: hide`, your reader sees a clean report, and I can still open
 
 ### Colors and Fonts
 
-The first chunk in the template is CSS, which is code that sets how a web page looks. To change the color of the headings, links and buttons, replace the color code after `--main`. Use a dark color, so that white text on the buttons is easy to read.
+The first chunk in the template is CSS, which is code that sets how a web page looks. The three lines at the top of it are there for you to change, so that the report looks like yours. Knit again after each change to see it.
 
 ```css
-:root { --main: #1F5673; }
+:root {
+  /* headings, links, buttons and lines */
+  --main: #1F5673;
+  /* background of the main findings box */
+  --box: #FFFFFF;
+  /* font for all of the text */
+  --font: Calibri, Carlito, sans-serif;
+}
 ```
+
+These colors are all easy to read. Use the main color and the box color from the same row, and the palette for your maps.
+
+| Color | `--main` | `--box` | tmap palette |
+|---|---|---|---|
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#1F5673;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#EAF2F6;border:1px solid #444;border-left:0"></span> Blue | `#1F5673` | `#EAF2F6` | `brewer.blues` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#2E5E3E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#EAF4EC;border:1px solid #444;border-left:0"></span> Green | `#2E5E3E` | `#EAF4EC` | `brewer.greens` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#0B5D5E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#E6F3F2;border:1px solid #444;border-left:0"></span> Teal | `#0B5D5E` | `#E6F3F2` | `brewer.bu_gn` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#5A3A7E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#F1EBF7;border:1px solid #444;border-left:0"></span> Purple | `#5A3A7E` | `#F1EBF7` | `brewer.purples` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#96400F;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#FCEFE6;border:1px solid #444;border-left:0"></span> Burnt orange | `#96400F` | `#FCEFE6` | `brewer.oranges` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#8E1F2F;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#FBECEE;border:1px solid #444;border-left:0"></span> Red | `#8E1F2F` | `#FBECEE` | `brewer.reds` |
+
+You can use any other color too. Search the web for "color picker", choose a color and copy the code that starts with `#`. Then put your main color and white (`#FFFFFF`) into the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). The contrast needs to be at least 4.5 to 1. If you change the box color, check your main color and the box color the same way.
+
+For the font, use one that most computers already have, and keep the general name at the end in case your reader's computer does not have it.
+
+```css
+--font: Georgia, serif;
+--font: Verdana, sans-serif;
+--font: "Trebuchet MS", sans-serif;
+```
+
+The CSS does not change your charts and maps, so set their colors in your R code.
+
+```{r, eval = FALSE}
+#use your main color in a chart
+ggplot(DATASET, aes(x = VARIABLE)) +
+  geom_histogram(fill = "#1F5673", color = "white")
+
+#use a matching palette in a map
+tm_shape(DATASET) +
+  tm_polygons("VARIABLE",
+    fill.scale = tm_scale_intervals(values = "brewer.blues",
+      style = "CLASSIFICATION", n = NUMBEROFCLASSES))
+```
+
+### Themes
+
+A theme is a set of fonts and heading styles that comes with R Markdown. The CSS in the report template replaces most of what a theme does, so changing the theme there makes very little difference. To try themes, start from the [theme template (.Rmd)](assets/report_template_themes.Rmd) and change the name after `theme:` in the header.
+
+```yaml
+    theme: journal
+```
+
+These six themes work well with the theme template. You can also use `default`, `flatly`, `lumen`, `paper`, `simplex`, `spacelab` or `yeti`. Do not use `darkly`, because its dark background makes the text in the template hard to read.
+
+![The same report in six themes](images/report_themes.png){fig-alt="The top of the same report in six R Markdown themes. Cerulean has blue headings. Cosmo has thin gray headings. Journal has narrow bold black headings and serif text. Readable has wide bold headings and serif text. Sandstone and united have plain dark headings and sans serif text."}
 
 ### Setup Chunk
 

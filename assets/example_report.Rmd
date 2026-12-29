@@ -12,11 +12,15 @@ output:
 ---
 
 ```{css, echo = FALSE}
-/* change this one color to change the headings, links, buttons and lines */
-:root { --main: #1F5673; }
+/* change these three lines to make the report your own */
+:root {
+  --main: #1F5673;                         /* headings, links, buttons and lines */
+  --box: #FFFFFF;                          /* background of the main findings box */
+  --font: Calibri, Carlito, sans-serif;    /* font for all of the text */
+}
 
 /* font, text size and page width */
-body, h1, h2, h3, h4 { font-family: Calibri, Carlito, sans-serif; }
+body, h1, h2, h3, h4 { font-family: var(--font); }
 body { font-size: 18px; line-height: 1.6; color: #222222; }
 .main-container { max-width: 1150px; }
 
@@ -27,19 +31,19 @@ h2 { font-size: 27px; font-weight: 700; color: var(--main); margin-top: 48px; pa
 
 /* links, code buttons and the table of contents */
 a, a:hover { color: var(--main); text-decoration: underline; }
-.btn, .btn:hover, .btn:focus { background-color: var(--main) !important; border-color: var(--main) !important; color: #FFFFFF !important; }
+.btn, .btn:hover, .btn:focus { background-image: none !important; background-color: var(--main) !important; border-color: var(--main) !important; color: #FFFFFF !important; }
 .tocify a { text-decoration: none; }
 .tocify .list-group-item { text-indent: 0; padding: 8px 12px; }
 .list-group-item.active, .list-group-item.active:hover, .list-group-item.active:focus { background-color: var(--main); border-color: var(--main); color: #FFFFFF; }
 
 /* box for the main findings at the top */
-.findings { border: 2px solid var(--main); padding: 16px 20px 6px 20px; margin: 24px 0; }
+.findings { background-color: var(--box); border: 2px solid var(--main); padding: 16px 20px 6px 20px; margin: 24px 0; }
 
 h3 { font-size: 22px; font-weight: 700; }
 
 /* figures, captions and tables */
 img { max-width: 100%; height: auto; }
-.gt_table * { font-family: Calibri, Carlito, sans-serif !important; }
+.gt_table * { font-family: var(--font) !important; }
 .gt_col_heading, .gt_title { font-weight: 700 !important; }
 pre code, pre code * { color: #222222 !important; }
 p.caption { font-size: 15px; color: #444444; margin-top: 6px; }
