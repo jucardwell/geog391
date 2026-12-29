@@ -1,0 +1,41 @@
+---
+title: "Report Templates"
+ai: generated
+---
+
+Each file on this page is an .Rmd that you open in RStudio. The entries in [R Markdown Reports](command.qmd#r-markdown-reports) explain the parts of each file.
+
+To use a file, download it, move it into the folder for your homework, open it in RStudio and click Knit. The finished report is an .html file in the same folder.
+
+You can also copy the code. In RStudio, choose File, New File, R Markdown, and click OK. Delete everything in the new file, paste the code and save it.
+
+## Report Template
+
+Start your homework from this file. It has the header, colors, setup chunk and sections already in place.
+
+{{< include _generated/report_template.md >}}
+
+## Theme Template
+
+Use this file if you want to try the themes that come with R Markdown. Change the name after `theme:` in the header, and knit again to see the new theme.
+
+{{< include _generated/report_template_themes.md >}}
+
+## Example Report Code
+
+This is the code for the [example report](assets/example_report.html){target="_blank" rel="noopener"} (opens in a new tab).
+
+{{< include _generated/example_report.md >}}
+
+```{=html}
+<script>
+document.querySelectorAll("button[data-copy]").forEach(function (b) {
+  var msg = b.parentNode.querySelector(".rmd-msg");
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(
+      function () { msg.textContent = "Copied"; },
+      function () { msg.textContent = "Copying did not work. Select the code and copy it."; });
+  });
+});
+</script>
+```

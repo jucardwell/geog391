@@ -49,11 +49,35 @@ nc_boundaries <- st_read("https://drive.google.com/uc?export=download&id=1SNy838
 acs_county_nc <- st_read("https://drive.google.com/uc?export=download&id=1hXVtKL_33c4QRw6_Z9LlYqjgisdYCRqX")
 ```
 
-Submit your polished knitted .html to the Homework 8 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 8 assignment on Canvas.
 
 ## Rubric (10 Points)
 
-| Part | Points | Criteria |
-|---|---|---|
-| Analysis and visualizations | 6 | Maps and describes the point data (0.5); correctly produces IDW surfaces with at least two powers (1); correctly fits and interprets a variogram and kriging surface, with a variance map (1.5); correctly cross-validates both methods and compares RMSE (1); correctly summarizes the surface by county and joins a vulnerability variable (1); clear, well-designed maps (1) |
-| Discussion | 4 | Explains heat as a health hazard with external sources (1); interprets the surfaces, their differences and their uncertainty (1); gives a clear, evidence-based five-county recommendation that combines heat and vulnerability (1); polished, well-organized report with a stated limitation (1) |
+### Required for Analysis
+
+- A map of the 480 locations
+- IDW surfaces with at least two power values
+- A variogram with a fitted model, and maps of the kriging predictions and variance
+- The cross-validation RMSE for both methods
+- Your chosen surface averaged by county and combined with a vulnerability variable
+
+### Required for Conclusions and Evidence
+
+- At least two external sources on heat as a health hazard
+- Five counties chosen with both heat and vulnerability
+- At least one limitation of the interpolation
+
+### Points
+
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Analysis** (3 points) | **3**<br>Every required piece is there and correct, and choices such as class breaks or the type of test fit the data. | **2.5**<br>Every required piece is there, with a small error that does not change a conclusion. | **2**<br>One required piece is missing, or an error changes a conclusion. | **1**<br>Several required pieces are missing or wrong. |
+| **Writing that shows understanding** (3 points) | **3**<br>Every result is explained in your own words, with the number, its units and the place it describes, and you say why the result makes sense. | **2.5**<br>Results are explained correctly, but one or two are reported without saying what they mean. | **2**<br>The writing mostly repeats numbers or describes what a figure is, or one explanation is wrong. | **1**<br>Output appears with little explanation, or the explanations show a misunderstanding of the method. |
+| **Conclusions and evidence** (2 points) | **2**<br>The conclusion or recommendation follows from specific results in the report and includes everything required. | **1.5**<br>The conclusion fits the results, but one link to the evidence is loose or one required part is only mentioned. | **1**<br>The conclusion is general and could have been written without the analysis, or a required part is missing. | **0.5**<br>A conclusion is stated without evidence. |
+| **Design of the .html** (2 points) | **2**<br>Headings guide the reader, every figure has a plain title and labels, and each figure sits next to the text about it. | **1.5**<br>The report is clean and readable, with one or two things to fix, such as a variable name left in a legend. | **1**<br>The reader has to work to follow it because of messages, raw output, unlabeled figures or missing headings. | **0.5**<br>The report looks like an unedited script. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.

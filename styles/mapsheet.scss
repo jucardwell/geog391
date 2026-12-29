@@ -362,6 +362,9 @@ table.plain-list {
 @media (max-width: 480px) { .facts dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 8px; } }
 .facts dt { font-weight: 700; }
 .facts dd { margin: 0; }
+// Rubric tables on the homework pages: five columns, so smaller text and extra width on wide screens
+.rubric table { font-size: 14.5px; line-height: 1.4; }
+@media (min-width: 1200px) { .rubric { margin-right: -150px; } }
 .grade-table, .scale-table { width: 100%; border-collapse: collapse; }
 .grade-table { border-top: 2px solid $ink; }
 .grade-table td { padding: 10px 6px; border-bottom: 1px solid $rule; vertical-align: baseline; }
@@ -383,6 +386,9 @@ table.plain-list {
 .answer-key { border: 1px solid $ink; padding: 14px 18px; margin-top: 2rem; }
 .practice-key { border: 1px solid $ink; padding: 10px 16px; margin: 0.5rem 0 1rem; }
 .practice-key summary { cursor: pointer; font-weight: 700; }
+.rmd-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0.75rem 0; }
+.rmd-button, a.rmd-button { border: 1px solid $ink; background: $ink; color: #FFFFFF; padding: 6px 14px; font: inherit; text-decoration: none; cursor: pointer; }
+pre.rmd-code { max-height: 420px; overflow: auto; border: 1px solid $ink; padding: 12px 16px; }
 form.key-unlock { display: flex; gap: 8px; flex-wrap: wrap; }
 form.key-unlock input { border: 1px solid $ink; padding: 4px 8px; font: inherit; }
 form.key-unlock button { border: 1px solid $ink; background: $ink; color: #FFFFFF; padding: 4px 14px; font: inherit; }

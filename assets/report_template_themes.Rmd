@@ -1,0 +1,92 @@
+---
+title: "TITLE"
+author: "YOUR NAME"
+date: "DATE"
+lang: en
+output:
+  html_document:
+    theme: journal
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{css, echo = FALSE}
+/* change this color to change the links, buttons and lines. The theme sets the fonts and headings. */
+:root { --main: #1F5673; }
+
+/* text size and color */
+body { font-size: 18px; line-height: 1.6; color: #333333; }
+.main-container { max-width: 1150px; }
+h2 { margin-top: 40px; }
+
+/* links, code buttons and the table of contents */
+a, a:hover { color: var(--main); text-decoration: underline; }
+.btn, .btn:hover, .btn:focus { background-image: none !important; background-color: var(--main) !important; border-color: var(--main) !important; color: #FFFFFF !important; }
+.tocify { font-size: 16px; }
+.tocify a { text-decoration: none; }
+.tocify .list-group-item { text-indent: 0; padding: 8px 12px; }
+.list-group-item.active, .list-group-item.active:hover, .list-group-item.active:focus { background-color: var(--main); border-color: var(--main); color: #FFFFFF; }
+
+/* box for the main findings at the top */
+.findings { border: 2px solid var(--main); padding: 16px 20px 6px 20px; margin: 24px 0; }
+
+/* figures, captions and tables */
+img { max-width: 100%; height: auto; }
+.gt_col_heading, .gt_title { font-weight: 700 !important; }
+pre code, pre code * { color: #222222 !important; }
+p.caption { font-size: 15px; color: #444444; margin-top: 6px; }
+```
+
+```{r setup, message = FALSE, warning = FALSE, results = "hide"}
+#hide messages and warnings in every chunk, and set the figure size in inches
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 150)
+
+#load libraries
+library(tidyverse)
+library(sf)
+library(tmap)
+library(gt)
+
+#read in data
+
+```
+
+::: {.findings}
+**Main findings**
+
+- Write your most important result here, with the number and the place.
+- Write your second result here.
+- Write your recommendation here.
+:::
+
+## Why This Issue Matters
+
+Write about the issue for your reader, and use your sources. End with the question your report answers.
+
+## Name of Your First Result
+
+Say what you did and what the result means before the reader gets to the figure.
+
+```{r, fig.alt = "DESCRIPTION OF THE FIGURE AND ITS MAIN PATTERN", fig.cap = "Figure 1. SHORT CAPTION. Data: SOURCE."}
+#add your code here
+
+```
+
+Write about what the reader should notice in the figure, and name the places.
+
+## Recommendation
+
+Write your recommendation, and name the results that support it.
+
+### Limitations
+
+Write about what your data or method cannot show, and how that affects your recommendation.
+
+## Sources
+
+Author. (Year). *Title*. [Link text](https://www.census.gov)
+
+## AI Use
+
+If you used an AI tool, say which one, what you used it for and why. If you did not use one, say so.

@@ -1,0 +1,216 @@
+---
+title: "Where Are North Carolina's Older Homes?"
+author: "Example report for GEOG 391"
+date: "Spring 2027"
+lang: en
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{css, echo = FALSE}
+/* change these three lines to make the report your own */
+:root {
+  --main: #1F5673;                         /* headings, links, buttons and lines */
+  --box: #FFFFFF;                          /* background of the main findings box */
+  --font: Calibri, Carlito, sans-serif;    /* font for all of the text */
+}
+
+/* font, text size and page width */
+body, h1, h2, h3, h4 { font-family: var(--font); }
+body { font-size: 18px; line-height: 1.6; color: #222222; }
+.main-container { max-width: 1150px; }
+
+/* title and headings */
+h1.title { font-size: 38px; font-weight: 700; color: var(--main); }
+h4.author, h4.date { font-size: 17px; color: #444444; }
+h2 { font-size: 27px; font-weight: 700; color: var(--main); margin-top: 48px; padding-bottom: 6px; border-bottom: 2px solid var(--main); }
+
+/* links, code buttons and the table of contents */
+a, a:hover { color: var(--main); text-decoration: underline; }
+.btn, .btn:hover, .btn:focus { background-image: none !important; background-color: var(--main) !important; border-color: var(--main) !important; color: #FFFFFF !important; }
+.tocify a { text-decoration: none; }
+.tocify .list-group-item { text-indent: 0; padding: 8px 12px; }
+.list-group-item.active, .list-group-item.active:hover, .list-group-item.active:focus { background-color: var(--main); border-color: var(--main); color: #FFFFFF; }
+
+/* box for the main findings at the top */
+.findings { background-color: var(--box); border: 2px solid var(--main); padding: 16px 20px 6px 20px; margin: 24px 0; }
+
+h3 { font-size: 22px; font-weight: 700; }
+
+/* figures, captions and tables */
+img { max-width: 100%; height: auto; }
+.gt_table * { font-family: var(--font) !important; }
+.gt_col_heading, .gt_title { font-weight: 700 !important; }
+pre code, pre code * { color: #222222 !important; }
+p.caption { font-size: 15px; color: #444444; margin-top: 6px; }
+```
+
+```{r setup, message = FALSE, warning = FALSE, results = "hide"}
+#hide messages and warnings in every chunk, and set the figure size in inches
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5, dpi = 150)
+
+#load libraries
+library(tidyverse)
+library(sf)
+library(tmap)
+library(gt)
+library(e1071)
+
+#median year homes were built in each census tract (2019-2023 American Community Survey)
+homes <- st_read("https://raw.githubusercontent.com/jucardwell/geog391/main/data/nc_tract_home_age.geojson")
+
+#project to NC State Plane (meters)
+homes <- homes |> st_transform(32119)
+
+#drop tracts with no value, and mark tracts where the median home was built before 1978
+homes_complete <- homes |>
+  drop_na(med_year_built) |>
+  mutate(older = ifelse(med_year_built < 1978, 1, 0))
+
+#numbers used in the text
+n_missing <- nrow(homes) - nrow(homes_complete)
+n_older <- sum(homes_complete$older)
+pct_older <- mean(homes_complete$older) * 100
+
+#older tracts in each county
+counties <- homes_complete |>
+  st_drop_geometry() |>
+  group_by(county) |>
+  summarise(tracts = n(), older_tracts = sum(older), pct_older = mean(older) * 100)
+
+#the five counties with the most older tracts
+top_five <- counties |> slice_max(older_tracts, n = 5)
+
+#older tracts in rural areas, and in cities and suburbs
+areas <- homes_complete |>
+  st_drop_geometry() |>
+  group_by(area) |>
+  summarise(pct_older = mean(older) * 100)
+
+rural <- areas |> filter(area == "Rural") |> pull(pct_older)
+city <- areas |> filter(area == "City or suburb") |> pull(pct_older)
+```
+
+::: {.findings}
+**Main findings**
+
+- In `r n_older` of North Carolina's census tracts (`r round(pct_older)`%), the median home was built before 1978, when lead paint was banned.
+- These tracts are about twice as common in cities and suburbs (`r round(city)`%) as in rural areas (`r round(rural)`%).
+- Lead paint outreach should start in Guilford, Forsyth and Gaston counties, where older tracts are both numerous and a large share of the county.
+:::
+
+## Why the Age of a Home Matters
+
+The federal government banned lead-based paint for homes in 1978, but the paint is still on the walls of many older homes. The Environmental Protection Agency (2026) estimates that 24% of homes built from 1960 to 1977 have lead-based paint, and that this rises to 87% for homes built before 1940. When old paint peels or cracks, it makes chips and dust that young children can swallow or breathe in (Centers for Disease Control and Prevention, 2024).
+
+A state program cannot test every home, so it helps to know which neighborhoods have the most older housing. This report uses the median year that homes were built in each census tract to answer one question: where should North Carolina start its lead paint outreach?
+
+## Most Neighborhoods Were Built After the Ban
+
+In the middle tract in the state, the median home was built in `r median(homes_complete$med_year_built)`, ten years after lead paint was banned. The standard deviation is about `r round(sd(homes_complete$med_year_built))` years, so it is common for one neighborhood to be a decade or more older than another.
+
+```{r}
+#descriptive statistics table
+homes_complete |>
+  st_drop_geometry() |>
+  summarise(
+    "Number of census tracts" = n(),
+    "Mean" = mean(med_year_built),
+    "Median" = median(med_year_built),
+    "Standard deviation (years)" = sd(med_year_built),
+    "Skewness" = skewness(med_year_built)
+  ) |>
+  pivot_longer(everything(), names_to = "Statistic", values_to = "Value") |>
+  gt() |>
+  tab_header(title = "Median Year Homes Were Built, by Census Tract") |>
+  fmt_number(columns = Value, decimals = 1, use_seps = FALSE, drop_trailing_zeros = TRUE)
+```
+
+The histogram shows the tracts that matter most for lead paint. The `r n_older` tracts to the left of the dashed line have a median year before 1978, which means that at least half of their homes are old enough to have lead paint. About `r round(sum(homes_complete$total_pop[homes_complete$older == 1]) / sum(homes$total_pop) * 100)`% of the state's residents live in one of these tracts.
+
+```{r, fig.alt = "Histogram of the median year homes were built in North Carolina census tracts, with a dashed line at 1978. Most tracts are to the right of the line, with the most tracts between about 1980 and 2000. A smaller group to the left of the line reaches back to about 1940.", fig.cap = "Figure 1. Median year homes were built in each census tract. The dashed line marks the 1978 ban on lead paint. Data: American Community Survey, 2019 to 2023."}
+#histogram with a line at 1978
+ggplot(homes_complete, aes(x = med_year_built)) +
+  geom_histogram(binwidth = 3, boundary = 1978, fill = "#7FA8BC", color = "white") +
+  geom_vline(xintercept = 1978, linetype = "dashed", linewidth = 0.9) +
+  labs(title = "About One in Five Tracts Has Mostly Pre-1978 Homes",
+       x = "Median year homes were built", y = "Number of census tracts") +
+  theme_minimal(base_size = 14)
+```
+
+## Older Homes Cluster in the Piedmont Cities
+
+The orange and brown areas on the map are tracts where the median home was built before 1978. In the Piedmont, they form small, dense groups inside cities. Greensboro (Guilford County), Winston-Salem (Forsyth County), Charlotte (Mecklenburg County) and Gastonia (Gaston County) each have a group of older tracts near the center, with newer tracts around them. This fits the way these cities grew, with housing near the center built first and suburbs added later.
+
+```{r, fig.width = 9, fig.height = 4.2, fig.alt = "Map of North Carolina census tracts colored by the median year homes were built, with county outlines and labels on five counties. The oldest tracts are small and grouped in Forsyth, Guilford, Gaston, Mecklenburg and Cumberland counties. Larger older tracts are scattered across the northeast and along the South Carolina border. The newest tracts surround Charlotte and Raleigh and follow the coast.", fig.cap = "Figure 2. Median year homes were built, with the five counties that have the most older tracts labeled. Orange and brown tracts have a median year before 1978, and white tracts have no data. Data: American Community Survey, 2019 to 2023."}
+#merge the tracts into counties for the outlines and labels
+county_lines <- homes |> group_by(county) |> summarise()
+county_labels <- county_lines |> filter(county %in% top_five$county)
+
+#labels go to the left or right of the county so they do not overlap
+labels_left <- county_labels |> filter(county %in% c("Forsyth", "Gaston"))
+labels_right <- county_labels |> filter(!county %in% c("Forsyth", "Gaston"))
+
+#oranges are before 1978 and blues are 1978 or later
+year_colors <- c("#8C2D04", "#E8853B", "#DCE6EB", "#B3C9D5", "#7FA3B8")
+
+#map with a class break at 1978
+tm_shape(homes) +
+  tm_polygons(fill = "med_year_built", col_alpha = 0,
+              fill.scale = tm_scale_intervals(values = year_colors,
+                                              breaks = c(1938, 1960, 1978, 1990, 2000, 2016),
+                                              labels = c("Before 1960", "1960 to 1977", "1978 to 1989", "1990 to 1999", "2000 or later"),
+                                              value.na = "white"),
+              fill.legend = tm_legend(title = "Median year built", position = tm_pos_in("left", "bottom"),
+                                      frame = FALSE, text.size = 0.7, title.size = 0.9, na.show = FALSE)) +
+  tm_shape(county_lines) + tm_borders(col = "grey50", lwd = 0.5) +
+  tm_shape(county_labels) + tm_borders(col = "black", lwd = 2) +
+  tm_shape(labels_left) + tm_text("county", size = 0.8, fontface = "bold", xmod = -2.4, bgcol = "white", bgcol_alpha = 0.85) +
+  tm_shape(labels_right) + tm_text("county", size = 0.8, fontface = "bold", xmod = 3.4, bgcol = "white", bgcol_alpha = 0.85) +
+  tm_title("The Oldest Neighborhoods Are Inside Cities") +
+  tm_layout(frame = FALSE)
+```
+
+The rural pattern is different. Only `r round(rural)`% of rural tracts have a median year before 1978, compared with `r round(city)`% of tracts in cities and suburbs. There are exceptions along the South Carolina border and in the northeast. In Anson County, `r counties$older_tracts[counties$county == "Anson"]` of the `r counties$tracts[counties$county == "Anson"]` tracts are older, and in Northampton County it is `r counties$older_tracts[counties$county == "Northampton"]` of `r counties$tracts[counties$county == "Northampton"]`.
+
+## Five Counties Have a Third of the Older Tracts
+
+Together, the five counties in the table have `r sum(top_five$older_tracts)` of the state's `r n_older` older tracts (`r round(sum(top_five$older_tracts) / n_older * 100)`%). The number of older tracts does not tell the whole story, though. Guilford and Mecklenburg counties are tied at `r counties$older_tracts[counties$county == "Guilford"]`, but Mecklenburg has more than twice as many tracts overall. Older tracts are `r round(counties$pct_older[counties$county == "Guilford"])`% of Guilford County and only `r round(counties$pct_older[counties$county == "Mecklenburg"])`% of Mecklenburg County.
+
+```{r}
+#table of the five counties
+top_five |>
+  arrange(desc(older_tracts), desc(pct_older)) |>
+  gt() |>
+  cols_label(county = "County", tracts = "All tracts", older_tracts = "Older tracts", pct_older = "Older tracts (%)") |>
+  fmt_number(columns = pct_older, decimals = 0) |>
+  tab_header(title = "Counties With the Most Older Tracts")
+```
+
+## Where to Start
+
+Outreach should begin in Guilford, Forsyth and Gaston counties. Each one has more than 30 older tracts, and those tracts are over a third of the county. A county-wide program in these places, such as free testing kits or a mailing to landlords, would reach many older homes. In Mecklenburg County, the same program should go only to the older tracts near the center of Charlotte, because most of the county was built after 1978.
+
+Anson and Northampton counties need a separate, smaller effort. They have few tracts, so they would be missed in a ranking by number, but most of their tracts are older.
+
+### Limitations
+
+- The median hides variation inside a tract. A tract with a median year of 1990 can still have hundreds of homes built before 1978.
+- The age of a home shows where lead paint is possible. It does not show whether the paint is still there, what condition it is in or whether young children live in the home. The state should compare this map with childhood blood lead test results before it spends money.
+- `r n_missing` tracts have no value, and they are white on the map.
+
+## Sources
+
+Centers for Disease Control and Prevention. (2024). *About lead in paint*. [CDC page on lead in paint](https://www.cdc.gov/lead-prevention/prevention/paint.html)
+
+U.S. Census Bureau. (2024). *American Community Survey 5-year estimates, 2019 to 2023*. [Census Bureau data site](https://data.census.gov)
+
+U.S. Environmental Protection Agency. (2026). *Protect your family from sources of lead*. [EPA page on sources of lead](https://www.epa.gov/lead/protect-your-family-sources-lead)
+
+## AI Use
+
+Claude (Anthropic) wrote this example report and its code so that students can see what a finished report looks like. In your own report, this section says which tool you used, what you used it for and why.

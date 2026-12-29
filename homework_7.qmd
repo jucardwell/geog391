@@ -21,7 +21,7 @@ Create a polished knitted .html report that clearly communicates your spatial an
 - Conduct and interpret a global Moran's I test, a Local Indicators of Spatial Association (LISA) analysis and a Getis-Ord Gi\* hot spot analysis on the dependent variable (`median_hh_inc`), and explain where the LISA and Gi\* maps agree and differ.
 - Fit and interpret an OLS regression model with `median_hh_inc` as the dependent variable and at least two predictor variables from the ACS data.
 - Test the OLS residuals for spatial autocorrelation and interpret the results.
-- Decide whether a Spatial Lag Model (SLM) or Spatial Error Model (SEM) is more appropriate, and fit that model.
+- Decide whether a Spatial Lag Model (SLM) or Spatial Error Model (SEM) is more appropriate, and fit that model. Explain your choice with the Lagrange multiplier tests or with what you know about the process.
 - Compare the OLS and spatial regression results, and discuss how spatial modeling changes the interpretation relative to OLS.
 - Include clear, policy-relevant conclusions about spatial inequality in North Carolina.
 
@@ -41,11 +41,33 @@ library(spatialreg)
 acs_tract_nc <- st_read("https://drive.google.com/uc?export=download&id=1cnz4xgdDRZvlXzN3IyvCxOETRWfrpw-0")
 ```
 
-Submit your polished knitted .html to the Homework 7 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 7 assignment on Canvas.
 
-## Rubric (10 Points)
+## Rubric (10 Points) {ai="based"}
 
-| Part | Points | Criteria |
-|---|---|---|
-| Analysis and visualizations | 6 | Summarizes and maps income patterns with appropriate statistics and visualizations (1); correctly conducts and interprets global Moran's I, LISA and Gi\* (1.5); correctly fits and interprets OLS (1); correctly tests OLS residuals for spatial dependence (1); correctly selects and interprets SLM or SEM (1.5) |
-| Discussion | 4 | Explains spatial inequality in NC with external sources (1); compares the OLS and spatial regression findings (1); interprets maps and statistics in plain language with planning implications (1); polished report appropriate for planners and policymakers (1) |
+### Required for Analysis
+
+- Descriptive statistics and a map of median household income
+- Global Moran's I, a LISA map and a Gi\* map
+- An OLS model with at least two predictors, and Moran's I of its residuals
+- A spatial lag or error model, with the reason you chose it
+
+### Required for Conclusions and Evidence
+
+- At least two external sources on spatial inequality
+- Conclusions for planning that name specific parts of North Carolina
+
+### Points
+
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Analysis** (3 points) | **3**<br>Every required piece is there and correct, and choices such as class breaks or the type of test fit the data. | **2.5**<br>Every required piece is there, with a small error that does not change a conclusion. | **2**<br>One required piece is missing, or an error changes a conclusion. | **1**<br>Several required pieces are missing or wrong. |
+| **Writing that shows understanding** (3 points) | **3**<br>Every result is explained in your own words, with the number, its units and the place it describes, and you say why the result makes sense. | **2.5**<br>Results are explained correctly, but one or two are reported without saying what they mean. | **2**<br>The writing mostly repeats numbers or describes what a figure is, or one explanation is wrong. | **1**<br>Output appears with little explanation, or the explanations show a misunderstanding of the method. |
+| **Conclusions and evidence** (2 points) | **2**<br>The conclusion or recommendation follows from specific results in the report and includes everything required. | **1.5**<br>The conclusion fits the results, but one link to the evidence is loose or one required part is only mentioned. | **1**<br>The conclusion is general and could have been written without the analysis, or a required part is missing. | **0.5**<br>A conclusion is stated without evidence. |
+| **Design of the .html** (2 points) | **2**<br>Headings guide the reader, every figure has a plain title and labels, and each figure sits next to the text about it. | **1.5**<br>The report is clean and readable, with one or two things to fix, such as a variable name left in a legend. | **1**<br>The reader has to work to follow it because of messages, raw output, unlabeled figures or missing headings. | **0.5**<br>The report looks like an unedited script. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.

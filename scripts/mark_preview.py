@@ -61,4 +61,11 @@ for page in root.rglob("*.html"):
     # The bar goes last in the page so skip links and headings stay first in
     # reading order; it is pinned to the bottom of the window by CSS.
     html = html.replace("</body>", '<style>body{padding-bottom:48px}</style>' + BAR + "</body>", 1)
+    # The private preview runs in one frame, so a new tab may not open. Open the
+    # example report in place there, with a link back.
+    html = re.sub(r'(<a [^>]*href="[^"]*assets/example_report\.html"[^>]*?) target="_blank"', r"\1", html)
+    if page.name == "example_report.html":
+        html = html.replace("Draft preview, built", '<a href="../command.html#r-markdown-reports" '
+                            'style="color:#ffffff;text-decoration:underline;">Back to the Command Compendium</a>. '
+                            "Draft preview, built", 1)
     page.write_text(html, encoding="utf-8")

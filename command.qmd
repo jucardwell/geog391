@@ -86,6 +86,204 @@ nrow(DATA)
 table(DATA$VARIABLE)
 ```
 
+## R Markdown Reports
+
+Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read.
+
+- [Example report](assets/example_report.html){target="_blank" rel="noopener"} (opens in a new tab), a short finished report on the age of homes in North Carolina
+- [Code for the example report](report_templates.qmd#example-report-code)
+- [Report template](report_templates.qmd#report-template), with the header, colors, setup chunk and sections already in place
+- [Theme template](report_templates.qmd#theme-template), the same report for trying the themes that come with R Markdown
+
+Start your homework from the template. The example shows how much to write around each figure, and your own report may need more sections.
+
+### Report Header
+
+The header goes at the very top of the .Rmd, between the two lines of dashes. The spaces at the start of each line matter, so copy it exactly and change only the title, name and date.
+
+```yaml
+---
+title: "TITLE"
+author: "YOUR NAME"
+date: "DATE"
+lang: en                 #language of the report, for screen readers
+output:
+  html_document:
+    theme: flatly        #fonts and colors for the whole page
+    toc: true            #table of contents made from your headings
+    toc_float: true      #keeps the table of contents on the left as you scroll
+    code_folding: hide   #hides code behind a Show button
+---
+```
+
+With `code_folding: hide`, your reader sees a clean report, and I can still open your code and the comments in it.
+
+### Colors and Fonts
+
+The first chunk in the template is CSS, which is code that sets how a web page looks. The three lines at the top of it are there for you to change, so that the report looks like yours. Knit again after each change to see it.
+
+```css
+:root {
+  /* headings, links, buttons and lines */
+  --main: #1F5673;
+  /* background of the main findings box */
+  --box: #FFFFFF;
+  /* font for all of the text */
+  --font: Calibri, Carlito, sans-serif;
+}
+```
+
+These colors are all easy to read. Use the main color and the box color from the same row, and the palette for your maps.
+
+| Color | `--main` | `--box` | tmap palette |
+|---|---|---|---|
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#1F5673;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#EAF2F6;border:1px solid #444;border-left:0"></span> Blue | `#1F5673` | `#EAF2F6` | `brewer.blues` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#2E5E3E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#EAF4EC;border:1px solid #444;border-left:0"></span> Green | `#2E5E3E` | `#EAF4EC` | `brewer.greens` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#0B5D5E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#E6F3F2;border:1px solid #444;border-left:0"></span> Teal | `#0B5D5E` | `#E6F3F2` | `brewer.bu_gn` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#5A3A7E;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#F1EBF7;border:1px solid #444;border-left:0"></span> Purple | `#5A3A7E` | `#F1EBF7` | `brewer.purples` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#96400F;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#FCEFE6;border:1px solid #444;border-left:0"></span> Burnt orange | `#96400F` | `#FCEFE6` | `brewer.oranges` |
+| <span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#8E1F2F;border:1px solid #444"></span><span aria-hidden="true" style="display:inline-block;width:1.6em;height:1.3em;vertical-align:middle;background:#FBECEE;border:1px solid #444;border-left:0"></span> Red | `#8E1F2F` | `#FBECEE` | `brewer.reds` |
+
+You can use any other color too. Search the web for "color picker", choose a color and copy the code that starts with `#`. Then put your main color and white (`#FFFFFF`) into the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/). The contrast needs to be at least 4.5 to 1. If you change the box color, check your main color and the box color the same way.
+
+For the font, use one that most computers already have, and keep the general name at the end in case your reader's computer does not have it.
+
+```css
+--font: Georgia, serif;
+--font: Verdana, sans-serif;
+--font: "Trebuchet MS", sans-serif;
+```
+
+The CSS does not change your charts and maps, so set their colors in your R code.
+
+```{r, eval = FALSE}
+#use your main color in a chart
+ggplot(DATASET, aes(x = VARIABLE)) +
+  geom_histogram(fill = "#1F5673", color = "white")
+
+#use a matching palette in a map
+tm_shape(DATASET) +
+  tm_polygons("VARIABLE",
+    fill.scale = tm_scale_intervals(values = "brewer.blues",
+      style = "CLASSIFICATION", n = NUMBEROFCLASSES))
+```
+
+### Themes
+
+A theme is a set of fonts and heading styles that comes with R Markdown. The CSS in the report template replaces most of what a theme does, so changing the theme there makes very little difference. To try themes, start from the [theme template](report_templates.qmd#theme-template) and change the name after `theme:` in the header.
+
+```yaml
+    theme: journal
+```
+
+These six themes work well with the theme template. You can also use `default`, `flatly`, `lumen`, `paper`, `simplex`, `spacelab` or `yeti`. Do not use `darkly`, because its dark background makes the text in the template hard to read.
+
+![The same report in six themes](images/report_themes.png){fig-alt="The top of the same report in six R Markdown themes. Cerulean has blue headings. Cosmo has thin gray headings. Journal has narrow bold black headings and serif text. Readable has wide bold headings and serif text. Sandstone and united have plain dark headings and sans serif text."}
+
+### Setup Chunk
+
+Put this chunk right below the header, and load your packages and data in it. It applies to every chunk after it, so messages and warnings do not show up in the report.
+
+````markdown
+```{{r setup, message = FALSE, warning = FALSE, results = "hide"}}
+#hide messages and warnings in every chunk, and set the figure size in inches
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5)
+
+#load libraries
+library(tidyverse)
+```
+````
+
+### Headings and Text
+
+Text goes outside the chunks. Leave a blank line before and after each heading and list.
+
+```markdown
+## Section Heading
+
+### Smaller Heading
+
+A sentence with **bold** text and a [link to a source](https://www.census.gov).
+
+- First item
+- Second item
+```
+
+- Use `#` signs to make headings. Bold text looks like a heading, but it does not show up in the table of contents and a screen reader does not read it as one.
+- Name each heading for what the section is about, such as "Where Cases Increased". A heading like "Question 2" or "Map" does not help a reader who has not seen the assignment.
+- Write about a figure or table right before or right after it.
+
+### Main Findings Box
+
+This makes the box at the top of the template. Put your most important results in it, so that a busy reader sees them first.
+
+```markdown
+::: {.findings}
+**Main findings**
+
+- FIRST RESULT, with the number and the place
+- SECOND RESULT
+- RECOMMENDATION
+:::
+```
+
+### Chunk Options
+
+Chunk options go inside the curly brackets, after `r` and a comma.
+
+| Option | What it does |
+|---|---|
+| `include = FALSE` | Runs the code and shows nothing in the report |
+| `results = "hide"` | Hides printed output, but still shows figures |
+| `echo = FALSE` | Removes the code completely. Do not use this in homework, because I need to be able to open your code |
+| `fig.width = 8, fig.height = 5` | Sets the size of the figure in inches |
+| `fig.cap = "CAPTION"` | Adds a caption below the figure |
+| `fig.alt = "DESCRIPTION"` | Adds a description for readers who cannot see the figure |
+
+### Figures With Alt Text
+
+Alt text says what the figure shows, including the main pattern. Every map and chart in a report needs it.
+
+````markdown
+```{{r, fig.alt = "Map of LOCATION showing VARIABLE. The highest values are in PLACE and the lowest are in PLACE."}}
+#map with a plain title and legend title
+tm_shape(DATASET) +
+  tm_polygons("VARIABLE", fill.legend = tm_legend(title = "PLAIN NAME (UNITS)")) +
+  tm_title("TITLE")
+```
+````
+
+### Cleaner Charts and Tables
+
+```{r, eval = FALSE}
+#give any ggplot a white background and larger text
+CHART + theme_minimal(base_size = 14)
+
+#replace column names with plain words in a gt table
+TABLE |> gt() |> cols_label(COLUMN1 = "PLAIN NAME", COLUMN2 = "PLAIN NAME (UNITS)")
+```
+
+### Numbers in a Sentence
+
+R can put a result into your text, so the number is always the same as the one in your analysis. Save the number in a chunk, then use its name in the sentence.
+
+````markdown
+```{{r}}
+#save the median as an object
+median_value <- median(DATASET$VARIABLE, na.rm = TRUE)
+```
+
+The median is `r knitr::inline_expr("round(median_value, 1)")` percent.
+````
+
+### Before You Turn It In
+
+- Knit the file one last time and open the .html in a browser, not in RStudio.
+- Read it from top to bottom as if you had not seen the assignment.
+- Look for messages, long printed tables and variable names such as `pct_pov` in titles and legends, and fix them.
+- Check that maps you compare use the same class breaks (see Legends, Colors and Borders).
+- Check that AI help with code is cited in a comment next to the code, and all other AI help is cited in a note at the end.
+
 ## Basic Data Manipulation
 
 ### Creating Objects
@@ -522,6 +720,13 @@ tm_shape(DATABASE_OBJECT) + tm_polygons(fill = tm_vars(c("VARIABLE1", "VARIABLE2
               fill.scale = tm_scale_bivariate(values = "bivario.folk_warmth",
                 scale1 = tm_scale_intervals(n = 4, style = "quantile"),
                 scale2 = tm_scale_intervals(n = 4, style = "quantile")))
+
+#label features with a column (size changes the text, xmod moves the label left or right)
+MAPCOMMANDS + tm_shape(FEATURES_TO_LABEL) + tm_text("NAME_COLUMN", size = 0.8, xmod = 0)
+
+#merge small polygons into larger ones (for example tracts into counties) to use as outlines
+outlines <- DATASET |> group_by(LARGER_AREA) |> summarise()
+MAPCOMMANDS + tm_shape(outlines) + tm_borders()
 
 #add a basemap
 MAPCOMMANDS + tm_basemap("Esri.WorldGrayCanvas")

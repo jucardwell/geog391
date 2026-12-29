@@ -14,9 +14,9 @@ The data include the location of every wind turbine in Iowa from the [U.S. Wind 
 
 ## Task
 
-The report should integrate narrative interpretation, spatial analysis, and visualizations to describe how wind turbines are distributed across Iowa and how these patterns differ between the two periods. For each period, use point pattern analysis to evaluate first-order and second-order spatial structure. Connect the observed patterns to features of Iowa's landscape and infrastructure, such as wind resources, transmission lines, farmland, or population centers, and state clear hypotheses about the processes generating the patterns.
+The report should integrate narrative interpretation, spatial analysis, and visualizations to describe how wind turbines are distributed across Iowa and how these patterns differ between the two periods. For each period, use a kernel density map and a quadrat test to evaluate first-order spatial structure, and a nearest neighbor analysis and the L function, L(r) − r, with an envelope to evaluate second-order spatial structure. Connect the observed patterns to features of Iowa's landscape and infrastructure, such as wind resources, transmission lines, farmland, or population centers, and state clear hypotheses about the processes generating the patterns.
 
-Then compare the two periods to assess how the spatial structure of turbine siting has changed, including shifts in intensity, clustering, or spatial concentration. Ground this comparison in contextual changes, supported by external research on factors such as federal tax credits, utility investment, larger turbine technology, transmission expansion, or local siting rules. You may need additional visualizations (such as a tmap with a basemap) for the comparison.
+Then compare the two periods to assess how the spatial structure of turbine siting has changed, including shifts in intensity, clustering, or spatial concentration. Ground this comparison in contextual changes, supported by at least two external sources on factors such as federal tax credits, utility investment, larger turbine technology, transmission expansion, or local siting rules. You may need additional visualizations (such as a tmap with a basemap) for the comparison.
 
 Use the Iowa outline as the window for your point patterns (`as.owin(iowa)`). Both files are projected to UTM zone 15N, so distances are in meters.
 
@@ -45,11 +45,32 @@ early_period <- turbines |> filter(p_year < 2012)
 late_period <- turbines |> filter(p_year >= 2012)
 ```
 
-Submit your polished knitted .html to the Homework 6 assignment on Canvas.
+Start from the report template in [R Markdown Reports](command.qmd#r-markdown-reports), so that your report is easy to read and I can still open your code. Submit your polished knitted .html to the Homework 6 assignment on Canvas.
 
-## Rubric (10 Points)
+## Rubric (10 Points) {ai="based"}
 
-| Part | Points | Criteria |
-|---|---|---|
-| Analysis and visualizations | 4 | Correctly applies point pattern analysis to both periods, with clear interpretation of first-order and second-order structure for each (2); appropriate, well-designed visualizations that support interpretation and comparison (2) |
-| Discussion | 6 | Explains turbine siting patterns and change over time in plain language for a policy audience (2); compares the periods with plausible, evidence-based explanations grounded in Iowa context and external research (2); integrates analysis, visualizations and interpretation into a cohesive, well-structured report with citations (2) |
+### Required for Analysis
+
+- A kernel density map and a quadrat test for each period (first-order structure)
+- A nearest neighbor analysis and the L function, L(r) − r, with an envelope for each period (second-order structure)
+- Shared coordinates handled before the second-order analysis
+
+### Required for Conclusions and Evidence
+
+- A hypothesis about the process behind the pattern in each period
+- An explanation of the change between periods supported by at least two external sources
+
+### Points
+
+::: {.rubric}
+| Part | Strong | Solid | Developing | Beginning |
+|---|---|---|---|---|
+| **Analysis** (3 points) | **3**<br>Every required piece is there and correct, and choices such as class breaks or the type of test fit the data. | **2.5**<br>Every required piece is there, with a small error that does not change a conclusion. | **2**<br>One required piece is missing, or an error changes a conclusion. | **1**<br>Several required pieces are missing or wrong. |
+| **Writing that shows understanding** (3 points) | **3**<br>Every result is explained in your own words, with the number, its units and the place it describes, and you say why the result makes sense. | **2.5**<br>Results are explained correctly, but one or two are reported without saying what they mean. | **2**<br>The writing mostly repeats numbers or describes what a figure is, or one explanation is wrong. | **1**<br>Output appears with little explanation, or the explanations show a misunderstanding of the method. |
+| **Conclusions and evidence** (2 points) | **2**<br>The conclusion or recommendation follows from specific results in the report and includes everything required. | **1.5**<br>The conclusion fits the results, but one link to the evidence is loose or one required part is only mentioned. | **1**<br>The conclusion is general and could have been written without the analysis, or a required part is missing. | **0.5**<br>A conclusion is stated without evidence. |
+| **Design of the .html** (2 points) | **2**<br>Headings guide the reader, every figure has a plain title and labels, and each figure sits next to the text about it. | **1.5**<br>The report is clean and readable, with one or two things to fix, such as a variable name left in a legend. | **1**<br>The reader has to work to follow it because of messages, raw output, unlabeled figures or missing headings. | **0.5**<br>The report looks like an unedited script. |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+:::
+
+A part that is missing earns 0.
