@@ -349,6 +349,18 @@ def main():
     out.append("</div>")
     (GEN / "homework.md").write_text(raw("\n".join(out)), encoding="utf-8")
 
+    # ---- Report template code (report_templates.qmd) -----------------------
+    # Escaped by hand so that knitr does not run the chunks inside the templates.
+    for name, label in (("report_template", "report template"), ("report_template_themes", "theme template"),
+                        ("example_report", "example report")):
+        code = esc((ROOT / "assets" / f"{name}.Rmd").read_text(encoding="utf-8")).replace("`", "&#96;")
+        (GEN / f"{name}.md").write_text(raw(
+            f'<div class="rmd-actions"><a class="rmd-button" href="assets/{name}.Rmd" download>Download the {label}</a>'
+            f'<button type="button" class="rmd-button" data-copy="{name}-code">Copy the {label}</button>'
+            f'<span class="rmd-msg" role="status"></span></div>\n'
+            f'<pre class="ai-template rmd-code" id="{name}-code" tabindex="0" role="region" '
+            f'aria-label="Code for the {label}">{code}</pre>'), encoding="utf-8")
+
     # ---- Case study legend boxes -----------------------------------------
     for c in cases:
         box = (f'<div class="legend-box"><div class="legend-title">Test {c["n"]}</div>'

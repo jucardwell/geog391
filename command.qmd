@@ -90,10 +90,10 @@ table(DATA$VARIABLE)
 
 Tutorial 1 covers opening an .Rmd, adding a chunk and knitting. These entries help you turn a knitted .html into a report that someone else can read.
 
-- [Example report (.html)](assets/example_report.html), a short finished report on the age of homes in North Carolina
-- [Code for the example report (.Rmd)](assets/example_report.Rmd)
-- [Report template (.Rmd)](assets/report_template.Rmd), with the header, colors, setup chunk and sections already in place
-- [Theme template (.Rmd)](assets/report_template_themes.Rmd), the same report for trying the themes that come with R Markdown
+- [Example report](assets/example_report.html){target="_blank" rel="noopener"} (opens in a new tab), a short finished report on the age of homes in North Carolina
+- [Code for the example report](report_templates.qmd#example-report-code)
+- [Report template](report_templates.qmd#report-template), with the header, colors, setup chunk and sections already in place
+- [Theme template](report_templates.qmd#theme-template), the same report for trying the themes that come with R Markdown
 
 Start your homework from the template. The example shows how much to write around each figure, and your own report may need more sections.
 
@@ -170,7 +170,7 @@ tm_shape(DATASET) +
 
 ### Themes
 
-A theme is a set of fonts and heading styles that comes with R Markdown. The CSS in the report template replaces most of what a theme does, so changing the theme there makes very little difference. To try themes, start from the [theme template (.Rmd)](assets/report_template_themes.Rmd) and change the name after `theme:` in the header.
+A theme is a set of fonts and heading styles that comes with R Markdown. The CSS in the report template replaces most of what a theme does, so changing the theme there makes very little difference. To try themes, start from the [theme template](report_templates.qmd#theme-template) and change the name after `theme:` in the header.
 
 ```yaml
     theme: journal
